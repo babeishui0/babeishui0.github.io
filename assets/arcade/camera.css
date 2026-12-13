@@ -1,20 +1,30 @@
 :root {
-  --focus-ease:cubic-bezier(.32,.035,.16,1);
-  --flight:710ms var(--focus-ease);
+  --focus-ease:cubic-bezier(.36,.04,.24,1);
+  --flight:740ms var(--focus-ease);
 }
-:root[data-reading] {--flight:890ms var(--focus-ease)}
-:root[data-lens] {overflow:hidden;overscroll-behavior:none}
+:root[data-reading] {--flight:840ms var(--focus-ease)}
+:root[data-lens] {overflow:hidden;overscroll-behavior:none;overflow-anchor:none}
 [data-lens] :is(.hud img,.glints i,.save button i) {animation-play-state:paused}
-[data-lens] main {transition:transform var(--flight);will-change:transform;transform:translate3d(0,0,0) scale(1)}
-[data-reading] main {transform:var(--dolly)}
+/* Pan and zoom the same layer around the LCD, including on reversal. */
+[data-lens] main {
+  translate:0 0;scale:1;
+  transition:translate var(--flight),scale var(--flight);
+  will-change:translate,scale;
+}
+[data-reading] main {translate:var(--pan);scale:var(--zoom)}
 [data-lens] .under,[data-lens] header {transition:opacity .38s}
 [data-reading] .under,[data-reading] header {opacity:0;pointer-events:none}
 
-/* Keep the actual bezel, reflections and plastic case in the shot. */
-.grip,.device-label,.sign,.base,.printer {transition:filter .52s ease}
-[data-reading] :is(.grip,.device-label,.base,.printer,.sign) {filter:blur(2.8px) saturate(.84)}
+/* Keep the actual bezel and case in the shot. */
+.grip,.device-label,.sign,.base,.printer {transition:filter .38s ease}
+/* Keep the visible device and its moving parts composited across camera changes. */
+@media (prefers-reduced-motion:no-preference) {
+  .machine,.console,.rack,.start {will-change:transform,opacity}
+  .console>.grip,.device-label,.sign,.base,.printer {will-change:filter}
+}
+[data-reading] :is(.grip,.device-label,.base,.printer,.sign) {filter:blur(2.6px)}
 [data-reading] :is(.grip,.base):is(:hover,:focus-within) {filter:none;transition-duration:.22s}
-[data-reading] .machine .sign {filter:blur(3.4px) saturate(.8) brightness(.94)}
+[data-reading] .machine .sign {filter:blur(3.1px)}
 [data-reading] :is(.grip,.base) {cursor:default}
 [data-reading] .grip button,[data-reading] .base button {cursor:pointer}
 [data-reading] main {cursor:zoom-out}
@@ -27,19 +37,19 @@
 [data-reading] .screen {pointer-events:auto}
 .screen:not(:empty):after {
   content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
-  box-shadow:inset 0 0 .8em #0c071f80,inset 0 0 0 1px #120924aa;
+  box-shadow:inset 0 0 0 1px #120924aa;
 }
 .reader {
   position:absolute;top:0;left:0;overflow:hidden;
   width:calc(100% * var(--resolution));height:calc(100% * var(--resolution));
   transform-origin:0 0;transform:scale(calc(1 / var(--resolution)));
-  opacity:0;transition:opacity .26s ease .15s;
+  opacity:0;transition:opacity .32s ease .16s;
 }
-[data-reading] .reader {opacity:1;transition:opacity .32s ease .13s}
-.reader .leaf {opacity:0;transition:opacity .16s .04s}
-[data-reading] .reader .leaf {opacity:1;transition:opacity .35s .29s}
-[data-reading] .start,[data-reading] .rack {opacity:0;transition:opacity .2s ease-in .03s}
-.start,.rack {transition:opacity .25s .23s}
+[data-reading] .reader {opacity:1;transition:opacity .34s ease .12s}
+.reader .leaf {opacity:0;transition:opacity .18s ease}
+[data-reading] .reader .leaf {opacity:1;transition:opacity .34s ease .32s}
+[data-reading] :is(.start,.rack) {opacity:0;transition:opacity .3s ease .08s}
+.start,.rack {transition:opacity .32s ease .2s}
 @media(max-width:760px) and (orientation:portrait) {
   .console {height:clamp(143em,68svh,165em)}
   [data-reading] :is(.grip,.base,.sign) {filter:blur(2px)}

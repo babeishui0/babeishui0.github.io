@@ -1,0 +1,117 @@
+/* A third destination next to the two hardware controls. */
+.switch {--width:110px}
+.switch button,.switch .academic-link {width:var(--width)}
+.switch:before {width:var(--width)}
+.switch .academic-link,.visit-launch,.ticket-actions,.ticket-actions :is(button,a) {
+  display:flex;align-items:center;justify-content:center;gap:7px;
+}
+.switch .academic-link {font-size:14px;font-weight:600;color:inherit;text-decoration:none;border-radius:32px;height:37px}
+.switch .academic-link:hover {background:#fff4}
+.switch .academic-link .i {width:1.15em}
+.visit-launch {padding:7px 11px;gap:6px;font:650 13px/1.25 DM,system-ui,sans-serif;white-space:nowrap;border-radius:22px}
+.mast .visit-launch {background:#5e3e7710;color:#62487f;font-size:max(12px,.92em);border:1px dashed #745f8a87;padding:6px 9px}
+.mast .visit-launch:hover {background:#fff2b0;color:#5a3934}
+@media(max-width:1100px){
+  .switch {--width:96px}
+  .switch .academic-link,.switch button {font-size:13px;gap:5px}
+}
+@media(min-width:761px) and (max-width:900px){
+  .switch {--width:87px}
+  .switch .academic-link,.switch button {font-size:12px}
+}
+@media(max-width:760px) and (orientation:portrait) {
+  .switch {--width:min(30vw,105px)}
+  .switch .academic-link {height:34px}
+  .hints {display:none}
+}
+@media(max-width:760px) and (orientation:landscape) {
+  .switch {--width:82px}
+  .switch .academic-link,.switch button {height:26px;font-size:12px}
+}
+@media(max-width:664px) and (orientation:landscape){
+  .switch {--width:70px}
+  .switch .i {display:none}
+  .home .i {display:none}
+  .social a {width:26px}
+}
+@media(max-width:550px) and (orientation:landscape){
+  .switch {top:43px}
+  header {margin-bottom:45px}
+}
+@media(max-width:358px) {
+  .switch .i {display:none}
+  .mast .visit-launch {font-size:11.5px}
+}
+
+/* Only the paper moves through the slot. The two canvas faces double as print artwork. */
+html:has(.souvenir[open]) {overflow:hidden;overscroll-behavior:none}
+.souvenir {
+  --paper-w:min(84vw,38.5svh,365px);--cut:conic-gradient(from -45deg at 50% 100%,#000 90deg,transparent 0);
+  position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+  border:0;margin:0;padding:14px 8px;overflow:auto;background:transparent;
+  color:white;font:500 14px/1.3 DM,system-ui,sans-serif;text-align:center;
+}
+.souvenir[open] {display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:18px}
+.souvenir::backdrop {background:#151128a3;-webkit-backdrop-filter:blur(13px);backdrop-filter:blur(13px)}
+.ticket-stage {position:relative;width:var(--paper-w);padding-top:14px;flex:none}
+.ticket-slot {
+  position:absolute;inset:0 -6% auto;height:25px;border-radius:24px;background:linear-gradient(#fbf7fb,#aaa1ba);
+  box-shadow:inset 0 2px 2px white,0 4px 0 #787084,0 7px 12px #120c29a6;transition:transform .32s,opacity .32s;
+}
+.ticket-slot:before {content:"";position:absolute;inset:7px 3.6%;border-radius:10px;background:linear-gradient(#0e1020,#40304c)}
+.ticket-slot:after {content:"";position:absolute;top:10px;left:1.6%;width:5px;height:5px;border-radius:50%;background:#7dffd6;box-shadow:0 0 6px #46fe9d}
+.ticket-window {perspective:960px;filter:drop-shadow(0 15px 16px #0a031a54);clip-path:inset(0 -50% -40%)}
+.ticket-stock {position:relative;aspect-ratio:2/3;transform-style:preserve-3d;transition:transform .59s cubic-bezier(.27,.1,.14,1);touch-action:pan-x;cursor:grab}
+.souvenir[open]:not(.torn) .ticket-stock {animation:receipt-out .85s cubic-bezier(.16,.47,.23,.99) both}
+@keyframes receipt-out {from {translate:0 -100%} 33% {translate:0 -42%} 41% {translate:0 -42%} to {translate:0 0}}
+.ticket-stock canvas {
+  position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  mask:var(--cut) bottom/10px 5px repeat-x,linear-gradient(black 0 0) top/100% calc(100% - 4.7px) no-repeat;
+}
+.ticket-reverse {transform:rotateY(180deg)}
+.torn .ticket-window {clip-path:none}
+.torn .ticket-slot {transform:translateY(-20px);opacity:0}
+.torn .ticket-stock {cursor:pointer}
+.torn .ticket-stock canvas {
+  mask:var(--cut) bottom/10px 5px repeat-x,conic-gradient(from 135deg at 50% 0%,#000 90deg,transparent 0) top/10px 5px repeat-x,
+    linear-gradient(black 0 0) center/100% calc(100% - 9px) no-repeat;
+}
+.torn.reversed .ticket-stock {transform:rotateY(180deg)}
+.ticket-actions {width:max-content;max-width:100%;flex-wrap:wrap;padding:5px;gap:4px;color:#f9f5ff;border-radius:26px;background:#241d3eec;box-shadow:inset 0 1px #fff5,0 6px 15px #13052744}
+.ticket-actions :is(button,a) {min-height:40px;min-width:40px;padding:0 11px;border-radius:24px;font-weight:650;text-decoration:none;white-space:nowrap}
+.ticket-actions :is(button,a):hover {background:#fff2}
+.ticket-actions :is(.take-ticket,.turn-ticket) {background:#ffdf95;color:#452338}
+.ticket-actions :is(.take-ticket,.turn-ticket):hover {background:#ffedc0}
+.ticket-actions :is(.close-ticket,.print-ticket) {padding:0}
+.ticket-actions .save-ticket:not([href]) {opacity:.5;pointer-events:none}
+.souvenir.torn .take-ticket,.souvenir:not(.torn) .turn-ticket,.souvenir:not(.saving) .back-ticket,
+.souvenir.saving :is(.take-ticket,.turn-ticket,.ticket-stage) {display:none}
+.souvenir .ticket-image {width:min(95vw,95svh,770px);height:auto;border-radius:12px;box-shadow:0 10px 36px #160e2c66;-webkit-touch-callout:default}
+.souvenir .ticket-image[hidden] {display:none}
+.ticket-note {font-size:13px;color:#f3eeff;margin-top:-8px}
+@media (prefers-reduced-motion:reduce){
+  .souvenir * {animation:none!important;transition:none!important}
+}
+@media (max-width:375px){
+  .ticket-actions {font-size:12px;gap:0}
+  .ticket-actions :is(button,a) {padding:0 6px}
+  .ticket-actions :is(.close-ticket,.print-ticket) {min-width:36px;padding:0}
+}
+@media(max-height:540px) and (orientation:landscape){
+  .souvenir {--paper-w:min(54svh,41vw)}
+  .souvenir[open] {display:grid;grid-template-columns:auto auto;grid-template-rows:1fr 1fr;column-gap:8vw;align-content:center}
+  .ticket-stage,.souvenir .ticket-image {grid-row:1/3}
+  .souvenir .ticket-image {width:min(50vw,108svh)}
+  .ticket-actions {align-self:end;max-width:210px;border-radius:20px;justify-self:center}
+  .ticket-note {align-self:start}
+}
+@media print {
+  html:has(.souvenir[open]),body:has(.souvenir[open]) {display:block!important;overflow:visible;min-height:0;background:white;padding:0!important}
+  body:has(.souvenir[open])>*:not(.souvenir),body:has(.souvenir[open])::before,body:has(.souvenir[open])::after,
+  .souvenir::backdrop,.souvenir .ticket-actions,.souvenir .ticket-image,.souvenir .ticket-slot,.souvenir .ticket-note {display:none!important}
+  .souvenir[open] {display:block;position:static;overflow:visible;padding:0;--paper-w:76mm}
+  .souvenir .ticket-stage {margin:auto;display:block!important}
+  .ticket-window {overflow:visible;clip-path:none;filter:none;perspective:none}
+  .souvenir .ticket-stock,.souvenir .ticket-stock canvas {animation:none!important;mask:none;transform:none!important;transition:none}
+  .ticket-reverse {top:102%!important}
+}

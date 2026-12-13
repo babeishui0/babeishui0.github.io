@@ -29,8 +29,6 @@
 .sign {
   grid-area:profile;padding:1.8em 3.6em;min-height:17.8em;
   display:flex;align-items:center;border-radius:2.8em 2.8em 1em 1em;
-  background:linear-gradient(96deg,#221848de,#292051bd 45%,#2c1e4b94 61%,transparent 78%),
-    var(--station-scene) 50% 55%/cover;
 }
 .sign .hud {gap:2.65em;width:73%;position:relative;z-index:1}
 .sign .hud img {width:10.1em;height:10.1em;border-radius:2.1em;box-shadow:0 .4em #322348aa,0 1em 1.4em #1710304d}
@@ -60,13 +58,19 @@
 .flavor0 {--top:#ffda75;--base:#ff6c19;--label:#883517}
 .flavor1 {--top:#72e4fc;--base:#4466ed;--label:#142775}
 .flavor2 {--top:#ffb4c9;--base:#f22458;--label:#921836}
-.flavor3 {--top:#b4fbb4;--base:#18b788;--label:#005d4d}
 .flavor5 {--top:#fff9a4;--base:#f9b713;--label:#91510d}
 .product {
   display:grid;grid-template-rows:73% 27%;min-height:0;min-width:0;position:relative;
   align-items:center;justify-items:center;
 }
 .product:focus-visible {outline-offset:-.48em;outline-color:#fffccd;border-radius:1.15em}
+.book-slot {text-decoration:none;white-space:nowrap}
+.book-slot .volume {
+  width:69%;height:90%;max-height:15em;overflow:visible;
+  filter:drop-shadow(.42em .46em .38em #321b4166);
+  transform:rotate(-5deg);transition:transform .48s var(--ease);
+}
+.book-slot[aria-current=true] .volume {transform:translateY(-5%) rotate(1deg)}
 .bay {
   display:flex;align-items:flex-end;justify-content:center;gap:1.5em;
   width:100%;height:100%;padding-bottom:.59em;
@@ -105,8 +109,8 @@
 .product[aria-current=true] .reserve {transform:translateY(-.23em) rotate(4deg)}
 .product[aria-current=true] .key {background:linear-gradient(#fff6be,#ffcf67);box-shadow:inset 0 .13em #fff9df,0 .17em #bb7339,0 0 .72em #ffae3c99}
 .product[aria-current=true] .key i {background:#fc5d1b}
-.product.ordered .tin:first-child {animation:tumble .43s cubic-bezier(.38,.02,.95,.56) forwards}
-@keyframes tumble {0% {transform:translateY(-.84em) rotate(-6deg)} 24% {transform:translateY(-1.9em) rotate(5deg)} 100% {transform:translateY(122%) rotate(39deg)}}
+.product.ordered .tin:first-child {animation:tumble .39s cubic-bezier(.38,.02,.95,.56) forwards}
+@keyframes tumble {24% {transform:translateY(-1.3em) rotate(2deg)} 100% {transform:translateY(122%) rotate(25deg)}}
 .base {grid-area:controls;display:flex;align-items:stretch;gap:1.8em;height:7.5em}
 .pickup {
   flex:1;background:#161527;position:relative;
@@ -118,16 +122,23 @@
   background:linear-gradient(#201a31,#3c3350 38%,#504764);
   border-radius:.34em;box-shadow:inset 0 -.17em #756b84,0 .28em .12em #0c0b12;
   font:1.55em Pixel;letter-spacing:.3em;color:#eee5ff;transform-origin:top;
+  transform:perspective(10em) rotateX(0);
+  transition:transform .36s var(--ease) .1s;
 }
-.tray {position:absolute;inset:0;display:grid;place-items:center;font-size:.72em;transform:translateY(-155%)}
+.tray {
+  position:absolute;inset:0;display:grid;place-items:center;font-size:.72em;
+  transform:translateY(5%);translate:0 110%;opacity:0;
+  transition:translate .27s ease-in,opacity .22s ease;
+}
 .tray .tin {position:absolute;rotate:90deg}
-.dispensing .pickup>span {animation:lift .45s .19s ease both}
-.dispensing .tray {animation:deliver .52s .36s both}
-[data-reading] .tray {transform:translateY(5%)}
-[data-reading] .pickup>span {visibility:hidden}
-[data-reading] .tray .tin {animation:restock .4s var(--ease)}
-@keyframes restock {from {opacity:0;translate:0 -85%}}
-@keyframes lift {to {transform:perspective(10em) rotateX(-89deg)}}
+.dispensing .pickup>span,[data-reading] .pickup:has(.tin)>span {
+  transform:perspective(10em) rotateX(89deg);
+  transition:transform .34s ease .12s;
+}
+.dispensing .tray,[data-reading] .tray {translate:0 0;opacity:1;transition:none}
+.dispensing .tray {animation:deliver .47s .29s both}
+[data-reading] .machine:not(.dispensing) .tray .tin {animation:restock .33s var(--ease)}
+@keyframes restock {from {opacity:0;translate:0 -40%}}
 @keyframes deliver {
   0% {transform:translateY(-155%) rotate(-10deg)}
   54% {transform:translateY(12%) rotate(2deg)}
@@ -182,7 +193,7 @@
 .receipt {
   position:absolute;top:2.58em;inset-inline:3.05em;z-index:1;
   cursor:grab;user-select:none;-webkit-user-select:none;
-  filter:drop-shadow(0 .4em .25em #41304526) drop-shadow(.37em .98em .62em #30193220);
+  box-shadow:.16em .6em .8em #30193235;
 }
 .paper {
   font:500 max(13px,1.56em)/1.32 DM,sans-serif;color:#39313f;
@@ -202,12 +213,6 @@
 .mast {padding:1.06em 0 .6em;border-bottom:1.5px dashed #6d646a}
 .mast h2 {font:400 1.55em/1 Pixel;letter-spacing:-.06em;gap:.32em}
 .mast .i {width:1.14em;height:1.14em;stroke-width:2}
-.barcode {
-  width:5.8em;height:1.35em;
-  background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 3px,currentColor 3px 4px,
-   transparent 4px 7px,currentColor 7px 10px,transparent 10px 11px,currentColor 11px 12px,
-   transparent 12px 14px,currentColor 14px 15px,transparent 15px 17px);
-}
 .receipt.pulling,.receipt.pulling * {cursor:grabbing}
 .paper-roll {overflow:clip;overflow-anchor:none}
 .paper-roll ol {will-change:transform}
@@ -243,7 +248,6 @@
   .rack .tin {font-size:.79em}
   .machine .key {height:min(2.2em,4.3vw)}
   .paper {font-size:13px;padding-inline:.9em}
-  .sign {background-image:linear-gradient(96deg,#221848de,#292051be 54%,#2c1e4b94 71%,transparent 88%),var(--station-scene)}
   .vents {bottom:1.5em}
 }
 @media (min-width:761px) and (max-width:930px) {
@@ -264,8 +268,6 @@
   }
   .sign {
     padding:2.7em;min-height:0;
-    background:linear-gradient(#241e5654,#23194677 25%,#231946db 57%,#20193dfa),
-      var(--station-scene) 67% 48%/cover;
   }
   .sign .hud {display:grid;grid-template-columns:auto 1fr;gap:1.35em 1.8em;width:100%}
   .sign .hud img {width:7.9em;height:7.9em;border-width:2px;border-radius:1.45em}
@@ -312,4 +314,11 @@
   .printer {padding-inline:1em}
   .receipt {inset-inline:3em}
   .paper {padding-inline:.8em}
+}
+@media (max-width:550px) {
+  .book-slot .key {font-size:clamp(10px,3.05vw,16px)}
+  .book-slot .key i {display:none}
+}
+@media (max-width:550px) and (orientation:portrait) {
+  .book-slot .key {height:2.47em}
 }

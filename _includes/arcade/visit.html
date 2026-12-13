@@ -1,0 +1,22 @@
+<dialog class="souvenir" aria-label="Your Juice Station receipt">
+  <div class="ticket-stage">
+    <div class="ticket-slot" aria-hidden="true"></div>
+    <div class="ticket-window">
+      <div class="ticket-stock">
+        <canvas class="ticket-face" role="img" width="960" height="1440"></canvas>
+        <canvas class="ticket-reverse" role="img" width="960" height="1440" aria-label="Postcard from Macau with a QR code for Jing Zhang’s homepage"></canvas>
+      </div>
+    </div>
+  </div>
+  <img class="ticket-image" alt="Both sides of your Juice Station souvenir" hidden>
+  <div class="ticket-actions">
+    <button type="button" class="back-ticket"><svg class="i" aria-hidden="true"><use href="#left"/></svg>Back</button>
+    <button type="button" class="take-ticket"><svg class="i" aria-hidden="true"><use href="#tear"/></svg>Tear off</button>
+    <button type="button" class="turn-ticket"><svg class="i" aria-hidden="true"><use href="#turn"/></svg>Flip</button>
+    <a class="save-ticket" download="Juice-Station.png"><svg class="i" aria-hidden="true"><use href="#down"/></svg>Save PNG</a>
+    <button type="button" class="print-ticket" aria-label="Print receipt" title="Print receipt"><svg class="i" aria-hidden="true"><use href="#print"/></svg></button>
+    <button type="button" class="close-ticket" aria-label="Close receipt" title="Close receipt" autofocus><svg class="i" aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <div class="ticket-note">Visit history stays in this tab.</div>
+  <template id="home-qr">{% include arcade/home-qr.svg %}</template>
+</dialog>

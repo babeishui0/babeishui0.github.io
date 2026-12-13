@@ -3,12 +3,12 @@
 @font-face {font-family:Sign;src:url("script.woff2");font-display:swap}
 * {box-sizing:border-box}
 :root {
-  --station-scene:url("bay.jpg");
-  --pocket-scene:url("pixel.jpg");
+  --station-scene:url("bay.webp");
+  --pocket-scene:url("pixel.webp");
   --ease:cubic-bezier(.18,.78,.25,1);
   --purple:#4c3d71;--orange:#ff763e;--ink:#282039;
   --plastic:linear-gradient(125deg,#fffef9 3%,#eeebed 40%,#f1ebf1 81%,#ded9e4);
-  font:16px/1.42 DM,system-ui,sans-serif;color:var(--ink);background:#e7dffa;
+  font:16px/1.42 DM,system-ui,sans-serif;color:var(--ink);background:var(--sky-bottom);
   -webkit-font-smoothing:antialiased;
 }
 body {
@@ -20,10 +20,8 @@ body {
 }
 body:before,body:after {
   content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(ellipse at 57% 64%,#ffdfb0 0%,#fbd7dc 39%,transparent 75%),linear-gradient(155deg,#e9e4ff,#c1b0eb);
 }
 body:after {
-  background:radial-gradient(ellipse at 48% 54%,#ffd494 0%,#ffcfc4 34%,transparent 77%),linear-gradient(152deg,#f7e6ff,#e2cdf5 68%,#b9b5f7);
   opacity:0;transition:opacity .65s;
 }
 [data-view=station] body:after {opacity:1}

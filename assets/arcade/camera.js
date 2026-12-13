@@ -1,4 +1,4 @@
-// The reader lives inside the original LCD. Only the device stage travels.
+// The reader stays inside the original LCD throughout the camera move.
 const camera=(()=>{
   const stage=document.querySelector('main');
   const reader=document.querySelector('.reader');
@@ -10,7 +10,7 @@ const camera=(()=>{
     station:document.querySelector('.window .screen')
   };
   const menus=[...document.querySelectorAll('.start,.rack,.sign,.printer')];
-  let mode,finishTimer,restY;
+  let mode,leaving,restY;
   function align(){
     const source=displays[mode];
     const w=source.offsetWidth,h=source.offsetHeight;
@@ -30,25 +30,28 @@ const camera=(()=>{
     const offset=portrait&&pocket ? Math.min(vh*.076,(vh-h*scale)*.23) : 0;
     const dx=vw/2+window.scrollX-x,dy=vh/2+window.scrollY-y-offset;
     stage.style.transformOrigin=(x-stage.offsetLeft)+'px '+(y-stage.offsetTop)+'px';
-    stage.style.setProperty('--dolly','translate3d('+dx+'px,'+dy+'px,0) scale('+scale+')');
+    stage.style.setProperty('--pan',dx+'px '+dy+'px');
+    stage.style.setProperty('--zoom',scale);
     // Lay out type at its final pixel size. This reciprocal is constant during
     // the move, so the reading surface always fills its parent edge to edge.
     source.style.setProperty('--resolution',scale);
   }
   function release(){
-    clearTimeout(finishTimer);
+    leaving=null;
     reader.hidden=true;
     root.removeAttribute('data-lens');
     root.removeAttribute('data-reading');
     for(const el of [...chrome,...menus])el.inert=false;
-    stage.style.removeProperty('transform-origin');
-    stage.style.removeProperty('--dolly');
+    for(const property of ['transform-origin','--pan','--zoom']){
+      stage.style.removeProperty(property);
+    }
   }
   function enter(view){
-    clearTimeout(finishTimer);
+    leaving=null;
     mode=view;
     if(reader.hidden){
       restY=window.scrollY;
+      root.setAttribute('data-arrived','');
       root.setAttribute('data-lens','');
       displays[mode].append(reader);
       reader.hidden=false;
@@ -56,6 +59,7 @@ const camera=(()=>{
     align();
     for(const el of [...chrome,...menus])el.inert=true;
     reader.inert=false;
+    // Establish the resting values before changing the transition target.
     stage.getBoundingClientRect();
     root.setAttribute('data-reading','');
   }
@@ -65,12 +69,17 @@ const camera=(()=>{
     for(const el of [...chrome,...menus])el.inert=false;
     target?.focus({preventScroll:true});
     const finish=()=>{
+      if(leaving!==finish)return;
       release();
       if(restY!==window.scrollY)window.scrollTo({top:restY,behavior:'instant'});
       onEnd();
     };
-    if(reduced.matches)finish();
-    else finishTimer=setTimeout(finish,740);
+    leaving=finish;
+    if(reduced.matches)return finish();
+    // A reversed or interrupted flight may be shorter than its CSS duration.
+    const moves=stage.getAnimations().filter(a=>['translate','scale'].includes(a.transitionProperty));
+    if(!moves.length)return finish();
+    Promise.allSettled(moves.map(a=>a.finished)).then(finish);
   }
   function realign(){
     if(!reader.hidden&&root.hasAttribute('data-reading'))align();

@@ -4,7 +4,7 @@ const root=document.documentElement;
 const reader=one('.reader');
 const menu=all('.save button');
 const products=all('.product');
-const drinks=products.filter(item=>!item.dataset.device);
+const drinks=products.filter(item=>item.querySelector('.tin'));
 const ids=menu.map(b=>b.dataset.section);
 const labels=menu.map(b=>b.textContent);
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
@@ -144,7 +144,7 @@ function select(i,sound=false){
   cursor[active]=next;
   const list=active==='station'?products:menu;
   list.forEach((b,k)=>b.setAttribute('aria-current',String(k===next)));
-  const label=active==='station'&&!current&&products[next].dataset.device?
+  const label=active==='station'&&!current?
     products[next].querySelector('.key').textContent:labels[next];
   if(active==='pocket'){
     one('.save').style.setProperty('--row',next);
@@ -164,7 +164,7 @@ function clearOrder(){
   pending=null;
   devices.station.classList.remove('dispensing');
   products.forEach(b=>b.classList.remove('ordered'));
-  one('.tray').replaceChildren();
+  // Leave the can in the tray while the door closes. stock() replaces it.
   one('.led').textContent='Select item';
 }
 function stock(i){
@@ -177,6 +177,7 @@ function stock(i){
 function vend(i){
   if(pending||page>=0||active!=='station'||root.hasAttribute('data-transfer'))return;
   select(i);
+  if(products[i].matches('a')){products[i].click();return}
   const device=products[i].dataset.device;
   if(device){transfer.change(device);return}
   music.cue('vend');
@@ -185,10 +186,11 @@ function vend(i){
   one('.led').textContent='Serving 0'+(i+1);
   devices.station.classList.add('dispensing');
   if(reduced.matches){go(active,ids[i]);return}
+  // Start the camera as the can lands, while the tray settles.
   pending=setTimeout(()=>{
     pending=null;
     go('station',ids[i]);
-  },860);
+  },560);
 }
 one('.tray').addEventListener('animationstart',e=>{if(e.animationName==='deliver')music.cue('drop')});
 function randomCan(){
@@ -243,7 +245,7 @@ let direction=0,visibleDepth=0;
 function openPage(doc,old,step){
   if(active==='station'){
     if(!devices.station.classList.contains('dispensing')||old)stock(page);
-    one('.led').textContent=products[page].dataset.device?labels[page]:'No. 0'+(page+1);
+    one('.led').textContent=drinks.includes(products[page])?'No. 0'+(page+1):labels[page];
   }
   if(!old)camera.enter(active);
   bookmarks.restoreSaved(doc);
@@ -328,6 +330,7 @@ function render(){
   page=index;
   current=next;
   root.dataset.view=mode;
+  visit.record(mode,next?.path);
   if(changed)window.scrollTo({top:0,behavior:'instant'});
   select(next?index:cursor[mode]);
   if(!next&&mode==='station')one('.led').textContent='Select item';
@@ -426,7 +429,7 @@ one('.home').onclick=()=>current||pending?back():select(0,true);
 menu.forEach((b,i)=>{
   b.onclick=()=>{press(one('.a'));go('pocket',ids[i])};
 });
-products.forEach((b,i)=>b.onclick=()=>vend(i));
+products.forEach((b,i)=>{if(b.matches('button'))b.onclick=()=>vend(i)});
 for(const list of [menu,products])list.forEach((button,i)=>{
   button.onpointermove=e=>{
     if(e.pointerType==='mouse'&&!pending&&page<0&&cursor[active]!==i)select(i,true);
@@ -445,6 +448,7 @@ one('.prev').onclick=()=>move('left');
 one('.next').onclick=()=>move('right');
 
 window.addEventListener('keydown',e=>{
+  if(visit.isOpen())return;
   if(e.metaKey||e.ctrlKey||e.altKey||e.defaultPrevented||e.target.matches('select'))return;
   if(root.hasAttribute('data-transfer'))return;
   const k=e.key.toLowerCase();

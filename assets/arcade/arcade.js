@@ -208,7 +208,7 @@ for(const button of all('[data-dir]')){
 }
 let bonusTimer;
 function bonus(){
-  if(current||pending||transfer.running())return;
+  if(current||pending||transfer.running()||visit.isOpen())return;
   const badge=one('.bonus');
   clearTimeout(bonusTimer);
   badge.hidden=false;
@@ -223,7 +223,7 @@ function bonus(){
 all('.secret').forEach(b=>b.onclick=bonus);
 let sequence='';
 window.addEventListener('keydown',e=>{
-  if(current||e.repeat||e.metaKey||e.ctrlKey||e.altKey||e.target.matches('select,textarea'))return;
+  if(visit.isOpen()||current||e.repeat||e.metaKey||e.ctrlKey||e.altKey||e.target.matches('select,textarea'))return;
   sequence=(sequence+e.key.toLowerCase()).slice(-5);
   if(sequence==='juice')bonus();
 });

@@ -14,7 +14,6 @@
   box-shadow:0 .25em .13em #fff,0 -.14em .15em #94909e,inset .12em .12em .22em #837d8f,inset -.1em -.1em .23em #514557}
 .pixels {
   width:100%;height:100%;border-radius:1.75em;position:relative;overflow:hidden;
-  background:linear-gradient(103deg,#1e133f78,#20124122 52%,transparent 70%),var(--pocket-scene) center/cover;
   box-shadow:inset 0 0 1.1em .2em #0d091da6,0 0 0 .26em #191727;
   color:white;padding:2.9em 3.3em;
 }
@@ -33,7 +32,6 @@
 .save {
   display:flex;flex-direction:column;align-items:stretch;position:absolute;bottom:2.6em;left:3.35em;
   width:25.6em;padding:.6em;background:#1913389c;border:1px solid #ffedd575;border-radius:1.4em;
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
 }
 .save button {
   text-align:left;display:flex;align-items:center;font-weight:600;letter-spacing:-.015em;

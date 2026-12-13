@@ -9,15 +9,10 @@
   <div class="introduction"></div>
   <h3>Research interests</h3>
   <ul class="interests">
-    <li>Digital ICs</li><li>Compute-in-Memory</li><li>Computer Architecture</li><li>HW/SW Co-design</li><li>LLMs</li>
+    {% for field in site.data.interests %}<li>{{ field | escape }}</li>{% endfor %}
   </ul>
-  <h3>Research &amp; experience</h3>
-  <p>I work on hardware for AI, from digital circuits to the way processors and software work together. As a research assistant at the University of Macau, I studied wafer-scale chips for large language models. At Pony.ai, I worked on functional safety and high-temperature testing for autonomous driving hardware.</p>
-  {% if papers.size > 0 %}
-  <p>My ISCAS 2026 papers explore
-    <a data-route="publications/infp" href="#station/publications/infp">BF16 computing in SRAM</a>
-    and <a data-route="publications/cim-sift" href="#station/publications/cim-sift">real-time feature extraction with CIM-SIFT</a>.</p>
-  {% endif %}
+  <h3>Outside the lab</h3>
+  <p>I love playing tennis and singing, and I go skiing whenever I get the chance.</p>
   <a class="out shortcut" data-route="cv" href="#pocket/cv">Education &amp; CV {{ right }}</a>
 </template>
 
@@ -79,7 +74,10 @@
 <template data-path="cv" data-label="Education &amp; CV" data-title="Education &amp; CV" data-group="section">
   <div class="person about-head">{{ portrait }}<div>Jing Zhang<small>Ph.D. student · University of Macau</small></div></div>
   <div class="timeline"></div>
-  <a class="out primary" data-route="cv/full" href="#pocket/cv/full">View full CV {{ right }}</a>
+  <div class="actions">
+    <a class="out primary" data-route="cv/full" href="#pocket/cv/full">View full CV {{ right }}</a>
+    <a class="out" href="output/pdf/Jing-Zhang-CV.pdf" download="Jing-Zhang-CV.pdf"><svg class="i" aria-hidden="true"><use href="#down"/></svg> Download PDF</a>
+  </div>
 </template>
 <template data-path="cv/full" data-label="Full CV" data-title="Curriculum vitae">
   {% capture base_include %}{% raw %}{% include base_path %}{% endraw %}{% endcapture %}

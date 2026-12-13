@@ -9,7 +9,6 @@
   <symbol id="sky" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
   <symbol id="night" viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3 9 9 0 1 0 20.5 14Z"/><path d="M17 3v5m-2.5-2.5h5M21 9v2m-1-1h2"/></symbol>
   <symbol id="resume" viewBox="0 0 24 24"><path d="M4 6v5h5M5 11a8 8 0 1 1 2 7M12 8v5l3 2"/></symbol>
-  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
   <symbol id="menu-about" viewBox="0 0 16 16">
     <path fill="#ea8164" d="M4 1h8v2h2v6h-2v2h2v2h1v2H1v-2h1v-2h2V9H2V3h2z"/>
     <path fill="#ffdb9a" d="M4 5h3V4h2V3h2v2h1v4h-2v1H6V9H4z"/>

@@ -27,22 +27,24 @@ layout: null
   <link rel="canonical" href="{{ '/' | absolute_url }}">
   <link rel="icon" href="images/favicon.svg">
   <link rel="preload" as="font" href="assets/arcade/pixel.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/arcade/dm-sans.woff2" type="font/woff2" crossorigin>
   {% assign release = site.time | date: '%s' %}
-  {% assign styles = 'base,pocket,station,camera,reading,arcade,library' | split: ',' %}
-  {% for sheet in styles %}<link rel="stylesheet" href="assets/arcade/{{ sheet }}.css?v={{ release }}">
-  {% endfor %}
+  <link rel="stylesheet" href="assets/arcade/juice.css?v={{ release }}">
+  <link rel="stylesheet" href="assets/arcade/shared.css?v={{ release }}">
+  <script defer src="assets/arcade/shared.js?v={{ release }}"></script>
+  <script defer src="assets/arcade/juice.js?v={{ release }}"></script>
 </head>
 <body>
   {% assign author = site.author %}
   {% assign sections = 'about,publications,blog,cv,news,contact' | split: ',' %}
   {% assign names = 'About Me,Publications,Blog Posts,Education & CV,News,Contact' | split: ',' %}
-  {% assign stock = 'Orange,Blueberry,Cherry,Melon,Pocket,Lemon' | split: ',' %}
+  {% assign stock = 'Orange,Blueberry,Cherry,Academic,Pocket,Lemon' | split: ',' %}
   {% include arcade/icons.svg %}
   {% include arcade/sprites.svg %}
   {% capture crown %}<svg aria-hidden="true" class="crown" viewBox="0 0 24 18"><use href="#crown"/></svg>{% endcapture %}
   {% capture splash %}<span class="splash" aria-hidden="true">{{ crown }}<b>Juice</b></span>{% endcapture %}
   {% capture role %}Ph.D. student · <a href="https://www.um.edu.mo/">University of Macau</a>{% endcapture %}
-  {% capture portrait %}<img src="images/{{ author.avatar | escape }}" alt="{{ author.name | escape }}" fetchpriority="high">{% endcapture %}
+  {% capture portrait %}<img src="{% if author.avatar == 'mudie.png' %}assets/arcade/mudie.webp{% else %}images/{{ author.avatar | escape }}{% endif %}" alt="{{ author.name | escape }}" fetchpriority="high" decoding="async">{% endcapture %}
   {% capture identity %}<div class="hud">{{ portrait }}<div><h1>Jing Zhang</h1><p>{{ role }}</p></div></div>{% endcapture %}
   <header>
     <button class="home" aria-label="Home"><span class="pad-only"><svg class="i" aria-hidden="true"><use href="#pad"/></svg> Juice Pocket</span><span class="vend-only"><svg class="i" aria-hidden="true"><use href="#machine"/></svg> Juice Station</span></button>
@@ -74,7 +76,10 @@ layout: null
               {% for key in sections %}<button data-section="{{ key }}"><i></i><svg class="sprite" aria-hidden="true"><use href="#menu-{{ key }}"/></svg>{{ names[forloop.index0] | escape }}</button>
               {% endfor %}
             </nav>
-            <button class="resume" hidden><svg class="i" aria-hidden="true"><use href="#resume"/></svg>Continue</button>
+            <div class="pocket-actions">
+              <button class="resume" hidden><svg class="i" aria-hidden="true"><use href="#resume"/></svg>Continue</button>
+              {% include arcade/print-button.html %}
+            </div>
             <div class="level"><svg class="i" aria-hidden="true"><use href="#pin"/></svg> Macau</div>
           </div>
           <div class="boot" aria-hidden="true">{{ crown }}<span>Juice</span><b>POCKET</b><i></i></div>
@@ -110,7 +115,7 @@ layout: null
               {{ portrait }}
               <div class="bio"><h1>Jing Zhang</h1>
                 <p>{{ role }}</p>
-                <div class="fields"><span>Digital ICs</span><span>Compute-in-Memory</span><span>Computer Architecture</span><span>HW/SW Co-design</span><span>LLMs</span></div>
+                <div class="fields">{% for field in site.data.interests %}<span>{{ field | escape }}</span>{% endfor %}</div>
               </div>
             </div>
             <div class="credentials" inert></div>
@@ -119,10 +124,15 @@ layout: null
           <div class="glints" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         </div>
         <div class="window">
-          <nav class="rack" aria-label="Choose a drink or play Juice Pocket">
+          <nav class="rack" aria-label="Choose a drink, read Academic View or play Juice Pocket">
             {% for flavor in stock %}
               {% assign slot = forloop.index0 %}
-              {% if flavor == 'Pocket' %}
+              {% if flavor == 'Academic' %}
+              <a class="product book-slot" data-slot="{{ slot }}" href="academic/" aria-label="Open Academic View">
+                <span class="bay" aria-hidden="true">{% include arcade/book.svg %}</span>
+                <span class="key"><i></i>Academic View</span>
+              </a>
+              {% elsif flavor == 'Pocket' %}
               <button class="product pocket-slot" data-slot="{{ slot }}" data-device="pocket" aria-label="Open Juice Pocket">
                 <span class="bay" aria-hidden="true">
                   <span class="mini">
@@ -148,7 +158,7 @@ layout: null
                   <span class="tin">{{ can }}</span>
                   <span class="tin reserve">{{ can }}</span>
                 </span>
-                <span class="key"><i></i>{% if slot == 3 %}CV{% else %}{{ names[slot] | escape }}{% endif %}</span>
+                <span class="key"><i></i>{{ names[slot] | escape }}</span>
               </button>
               {% endif %}
             {% endfor %}
@@ -171,7 +181,7 @@ layout: null
             <div class="paper">
               <div class="mast">
                 <h2><svg class="i" aria-hidden="true"><use href="#machine"/></svg>News</h2>
-                <span class="barcode" aria-hidden="true"></span>
+                {% include arcade/print-button.html %}
               </div>
               <div class="paper-roll" id="news-roll">
                 <ol></ol>
@@ -192,6 +202,7 @@ layout: null
     <nav class="switch" aria-label="Switch device">
       <button data-mode="station"><svg class="i" aria-hidden="true"><use href="#machine"/></svg>Station</button>
       <button data-mode="pocket"><svg class="i" aria-hidden="true"><use href="#pad"/></svg>Pocket</button>
+      <a class="academic-link" href="academic/" aria-label="Academic View" title="Academic View"><svg class="i" aria-hidden="true"><use href="#book"/></svg>Academic</a>
     </nav>
   </div>
   <div class="bonus" aria-hidden="true" hidden>{{ crown }}<span>Juice King</span></div>
@@ -217,11 +228,6 @@ layout: null
       <nav><a href="publications/">Publications</a> · <a href="year-archive/">Blog Posts</a> · <a href="cv/">CV</a></nav>
     </div>
   </noscript>
-  <script src="assets/arcade/audio.js?v={{ release }}"></script>
-  <script src="assets/arcade/camera.js?v={{ release }}"></script>
-  <script src="assets/arcade/receipt.js?v={{ release }}"></script>
-  <script src="assets/arcade/scenery.js?v={{ release }}"></script>
-  <script src="assets/arcade/app.js?v={{ release }}"></script>
-  <script src="assets/arcade/arcade.js?v={{ release }}"></script>
+  {% include arcade/visit.html %}
 </body>
 </html>

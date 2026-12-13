@@ -1,0 +1,10 @@
+{%- assign entry = include.paper -%}
+{%- assign authors = entry.Authors | remove: '**' | replace: ', and ', ', ' | replace: ' and ', ', ' | replace: ', ', ' and ' -%}
+{%- assign brace = '{' -%}
+@inproceedings{{ brace }}{{ entry.title | split: ":" | first | slugify }}{{ entry.date | date: '%Y' }},
+  author = {{ brace }}{{ authors }}},
+  title = {{ brace }}{{ brace }}{{ entry.title }}}},
+  booktitle = {{ brace }}{{ entry.venue }}},
+  year = {{ brace }}{{ entry.date | date: "%Y" }}}{% if entry.doi %},
+  doi = {{ brace }}{{ entry.doi }}}{% endif %}
+}

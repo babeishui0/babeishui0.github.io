@@ -11,6 +11,7 @@
   if(!control.value)control.value='auto';
   function setLight(){
     html.dataset.light=control.value==='auto'?daylight():control.value;
+    document.querySelector('meta[name="theme-color"]').content=getComputedStyle(html).backgroundColor;
     icon.setAttribute('href',html.dataset.light==='night'?'#night':'#sky');
     control.parentNode.title='Lighting · '+control.value+' ('+html.dataset.light+')';
     refresh();
@@ -23,8 +24,10 @@
     const {canvas,station}=view;
     const w=canvas.clientWidth,h=canvas.clientHeight;
     if(!w||!h)return;
-    canvas.width=station?496:320;
-    canvas.height=Math.round(canvas.width*h/w);
+    const width=station?496:320;
+    const height=Math.round(width*h/w);
+    if(canvas.width!==width)canvas.width=width;
+    if(canvas.height!==height)canvas.height=height;
     const aspect=station?3:1672/941;
     const W=Math.max(canvas.width,canvas.height*aspect);
     const H=W/aspect;
@@ -92,18 +95,21 @@
     }
     c.globalAlpha=1;
   }
-  let timer;
+  let timer,frame;
+  const dialog=document.querySelector('.souvenir');
   function tick(){
     clearTimeout(timer);
-    if(document.hidden||html.hasAttribute('data-lens'))return;
+    cancelAnimationFrame(frame);
+    if(document.hidden||html.matches('[data-lens],[data-transfer]')||dialog.open)return;
     const view=views.find(v=>v.station===(html.dataset.view==='station'));
     draw(view,still.matches?0:performance.now()/1000);
-    if(!still.matches)timer=setTimeout(tick,83);
+    if(!still.matches)timer=setTimeout(()=>frame=requestAnimationFrame(tick),75);
   }
   function refresh(){views.forEach(resize);tick()}
   const observer=new ResizeObserver(refresh);
   views.forEach(view=>observer.observe(view.canvas));
-  new MutationObserver(refresh).observe(html,{attributes:true,attributeFilter:['data-lens','data-view']});
+  new MutationObserver(tick).observe(html,{attributes:true,attributeFilter:['data-lens','data-view','data-transfer']});
+  new MutationObserver(tick).observe(dialog,{attributes:true,attributeFilter:['open']});
   document.addEventListener('visibilitychange',refresh);
   still.addEventListener('change',refresh);
   setInterval(()=>{if(control.value==='auto'&&html.dataset.light!==daylight())setLight()},60000);
