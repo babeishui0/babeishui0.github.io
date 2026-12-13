@@ -10,7 +10,7 @@ const camera=(()=>{
     station:document.querySelector('.window .screen')
   };
   const menus=[...document.querySelectorAll('.start,.rack,.sign,.printer')];
-  let mode,leaving,restY;
+  let mode,leaving,restY,closing;
   function align(){
     const source=displays[mode];
     const w=source.offsetWidth,h=source.offsetHeight;
@@ -83,12 +83,12 @@ const camera=(()=>{
     const moves=[...stage.getAnimations(),...reader.getAnimations()]
       .filter(a=>['translate','scale','opacity'].includes(a.transitionProperty));
     if(!moves.length)return finish();
-    Promise.allSettled(moves.map(a=>a.finished)).then(finish);
+    return closing=Promise.allSettled(moves.map(a=>a.finished)).then(finish);
   }
   function realign(){
     if(!reader.hidden&&root.hasAttribute('data-reading'))align();
   }
   window.addEventListener('resize',realign);
   new ResizeObserver(realign).observe(document.querySelector('.shell'));
-  return {enter,leave,release};
+  return {enter,leave,release,settled:()=>leaving?closing:null};
 })();

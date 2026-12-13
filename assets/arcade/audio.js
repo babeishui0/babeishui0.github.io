@@ -58,7 +58,7 @@ const music = (() => {
   }
   function cue(kind) {
     if (!active || !ctx || ctx.state!=='running') return;
-    const seq={move:[74],open:[72,79],back:[67,60],vend:[60,67,72,76],zoom:[74,77],boot:[60,64,67,79],bonus:[72,76,79,84,88,91],paper:[47,50],drop:[42,36]}[kind];
+    const seq={jump:[67,76],fruit:[84,91],move:[74],open:[72,79],back:[67,60],vend:[60,67,72,76],zoom:[74,77],boot:[60,64,67,79],bonus:[72,76,79,84,88,91],paper:[47,50],drop:[42,36]}[kind];
     const click=kind==='paper'||kind==='drop';
     seq.forEach((pitch,i)=>note(pitch,ctx.currentTime+.01+i*(click?.04:.067),click?.075:.14,click?.09:.078,kind==='boot'?'square':'triangle'));
   }

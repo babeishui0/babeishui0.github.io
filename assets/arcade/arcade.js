@@ -64,128 +64,22 @@ function boot(){
   if(reduced.matches||current){skipBoot();return}
   root.setAttribute('data-boot','');
   music.cue('boot');
-  bootTimer=setTimeout(()=>root.removeAttribute('data-boot'),1370);
+  bootTimer=setTimeout(skipBoot,2200);
 }
 function skipBoot(){
   clearTimeout(bootTimer);
   root.removeAttribute('data-boot');
 }
+one('.boot').addEventListener('animationend',e=>{if(e.animationName==='boot-screen')skipBoot()});
 one('.console').addEventListener('pointerdown',skipBoot,{capture:true});
 
-// Use the actual Pocket as the travelling object. Only its title screen
-// fades, so the controls stay attached throughout both directions.
-const transfer=(()=>{
-  const main=one('main');
-  const shelf=one('.mini');
-  const pocket=devices.pocket;
-  const station=devices.station;
-  const controls=one('.under');
-  let animations=[],source,savedY=0;
-  const running=()=>!!source;
-  function reset(){
-    if(!source)return;
-    for(const animation of animations)animation.cancel();
-    animations=[];
-    source.style.removeProperty('--from-x');
-    source.style.removeProperty('--from-y');
-    source=null;
-    root.removeAttribute('data-transfer');
-    main.inert=controls.inert=false;
-  }
-  function move(el,frames,duration,easing='ease-in-out',delay=0){
-    const anim=el.animate(frames,{duration,easing,delay,fill:'both'});
-    animations.push(anim);
-    return anim;
-  }
-  function showShelf(){
-    const rect=shelf.getBoundingClientRect();
-    if(rect.top<0||rect.bottom>innerHeight){
-      const top=window.scrollY+rect.top+(rect.height-innerHeight)/2;
-      window.scrollTo({top,behavior:'instant'});
-    }
-  }
-  function change(mode,fromHistory=false){
-    if(active===mode||pending||current||running())return;
-    skipBoot();
-    const opening=mode==='pocket';
-    const animate=!reduced.matches&&main.animate&&!root.hasAttribute('data-lens');
-    root.setAttribute('data-arrived','');
-    if(opening){
-      showShelf();
-      savedY=window.scrollY;
-    }
-    if(animate){
-      source=devices[active];
-      const rect=source.getBoundingClientRect();
-      source.style.setProperty('--from-x',rect.left+'px');
-      source.style.setProperty('--from-y',rect.top+'px');
-      main.inert=controls.inert=true;
-      root.dataset.transfer=mode;
-    }
-    if(fromHistory)render();
-    else go(mode);
-    if(!opening){
-      window.scrollTo({top:savedY,behavior:'instant'});
-      showShelf();
-    }
-    const target=one('[data-mode="'+mode+'"]');
-    if(!animate||active!==mode){
-      reset();
-      if(active===mode)target.focus({preventScroll:true});
-      return;
-    }
-    const small=shelf.getBoundingClientRect();
-    const full=pocket.getBoundingClientRect();
-    const cabinet=station.getBoundingClientRect();
-    const x=small.left-full.left,y=small.top-full.top;
-    const sx=small.width/full.width,sy=small.height/full.height;
-    const dock='translate3d('+x+'px,'+y+'px,0) scale('+sx+','+sy+')';
-    const origin=(small.left+small.width/2-cabinet.left)+'px '+(small.top+small.height/2-cabinet.top)+'px';
-    const duration=opening?950:850;
-    const frames=[{transform:dock},{transform:'translate3d(0,0,0) scale(1)'}];
-    const backdrop=[
-      {transformOrigin:origin,transform:'scale(1)',opacity:1},
-      {transformOrigin:origin,transform:'scale(1.08)',opacity:0}
-    ];
-    move(station,opening?backdrop:backdrop.reverse(),opening?720:660);
-    const splash=one('.pixels>.splash');
-    const menu=one('.start');
-    const fadeIn=[{opacity:0},{opacity:1}];
-    move(opening?splash:menu,[{opacity:1},{opacity:0}],opening?195:150,'ease-in-out',opening?375:0);
-    move(opening?menu:splash,fadeIn,opening?345:185,'ease-out',opening?565:145);
-    move(one('.hints'),fadeIn,320,'ease-out',duration-320);
-    music.cue(opening?'boot':'back');
-    const flight=move(pocket,opening?frames:frames.reverse(),duration,opening?'cubic-bezier(.32,.04,.15,1)':'cubic-bezier(.42,.02,.19,1)');
-    flight.onfinish=()=>{
-      if(!animations.includes(flight))return;
-      reset();
-      target.focus({preventScroll:true});
-    };
-  }
-  return {change,reset,running};
-})();
-all('[data-mode]').forEach(b=>b.onclick=()=>{
-  if(root.hasAttribute('data-academic'))return academic.exit(b.dataset.mode);
-  sheetMotion.finish();
-  transfer.change(b.dataset.mode);
-});
-function navigate(){
-  if(academic.sync())return;
-  const mode=edition();
-  if(active===mode&&!location.hash.includes('/')&&!current)return;
-  sheetMotion.finish();
-  transfer.reset();
-  if(mode!==active&&!current&&!pending&&!location.hash.includes('/'))transfer.change(mode,true);
-  else render();
-}
-window.addEventListener('popstate',navigate);
-window.addEventListener('hashchange',navigate);
-window.addEventListener('pagehide',transfer.reset);
-window.addEventListener('resize',transfer.reset);
+all('[data-mode]').forEach(b=>b.onclick=()=>transfer.change(b.dataset.mode));
+window.addEventListener('popstate',transfer.sync);
+window.addEventListener('hashchange',transfer.sync);
 window.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&transfer.running()){
-    transfer.reset();
     e.preventDefault();
+    transfer.change('station');
   }
   if(e.key.startsWith('Arrow'))skipBoot();
 },true);
@@ -198,7 +92,7 @@ for(const button of all('[data-dir]')){
     button.classList.remove('pressed');
   };
   button.onpointerdown=e=>{
-    if(e.button!==0||!e.isPrimary)return;
+    if(e.button!==0||!e.isPrimary||game.active())return;
     held=false;
     button.setPointerCapture(e.pointerId);
     delay=setTimeout(()=>{
@@ -214,7 +108,7 @@ for(const button of all('[data-dir]')){
 }
 let bonusTimer;
 function bonus(){
-  if(current||pending||transfer.running()||visit.isOpen()||root.hasAttribute('data-sheet-motion'))return;
+  if(current||pending||game.active()||transfer.running()||visit.isOpen())return;
   const badge=one('.bonus');
   clearTimeout(bonusTimer);
   badge.hidden=false;
@@ -229,10 +123,9 @@ function bonus(){
 all('.secret').forEach(b=>b.onclick=bonus);
 let sequence='';
 window.addEventListener('keydown',e=>{
-  if(root.hasAttribute('data-academic')||visit.isOpen()||current||e.repeat||e.metaKey||e.ctrlKey||e.altKey||e.target.matches('select,textarea'))return;
+  if(transfer.running()||root.hasAttribute('data-academic')||visit.isOpen()||current||e.repeat||e.metaKey||e.ctrlKey||e.altKey||e.target.matches('select,textarea'))return;
   sequence=(sequence+e.key.toLowerCase()).slice(-5);
   if(sequence==='juice')bonus();
 });
-render();
-academic.sync(true);
+transfer.start();
 if(root.hasAttribute('data-boot'))boot();

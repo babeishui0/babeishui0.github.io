@@ -1,0 +1,49 @@
+.game {
+  position:absolute;inset:0;z-index:3;opacity:0;visibility:hidden;user-select:none;-webkit-user-select:none;
+  transition:opacity .19s ease,visibility 0s .19s;
+  background:linear-gradient(#261d454d,transparent 52%,#452b6152);
+}
+[data-game] .game {opacity:1;visibility:visible;transition-delay:0s}
+[data-game] .pixels .start {opacity:0;pointer-events:none}
+[data-game] .pixels .glints {visibility:hidden}
+[data-game] .pixels:after {background:repeating-linear-gradient(#16092d0d 0 1px,transparent 1px 3px)}
+[data-game] .action button,.game canvas {touch-action:none}
+.game canvas {display:block;width:100%;height:100%;image-rendering:pixelated;outline:none}
+.game-bar {
+  position:absolute;inset:4% 3.5% auto;display:flex;align-items:center;justify-content:space-between;
+  font:clamp(10px,1.35em,18px) Pixel,monospace;pointer-events:none;text-shadow:0 2px #25162b;
+}
+.game-bar span,.game-bar button {
+  background:#1c163cd9;box-shadow:inset 0 0 0 1px #fff5,0 2px #321b4880;
+  border-radius:1.2em;display:flex;align-items:center;justify-content:center;height:2.3em;
+}
+.game-bar span {gap:.42em;padding:0 .9em 0 .55em}
+.game-bar b {font-weight:400}
+.game-bar .sprite {height:1.6em;width:1.6em}
+.game-bar button {position:relative;font:800 1em DM,sans-serif;width:2.3em;pointer-events:auto}
+.game-bar button:before {content:"";position:absolute;inset:-6px}
+.course {border-radius:1em;background:#24194499;width:43%;height:.58em;box-shadow:0 0 0 1px #fff7}
+.course i {display:block;border-radius:inherit;height:100%;background:#ffdb74;transform-origin:left;transform:scaleX(0)}
+.game-message {
+  position:absolute;top:19%;left:0;right:0;text-align:center;
+  display:grid;justify-items:center;gap:.36em;pointer-events:none;
+  font:650 clamp(11px,1.55em,20px)/1.35 DM,system-ui,sans-serif;
+  color:#fff6d8;text-shadow:0 .12em #33204d,0 2px 7px #170e38;
+}
+.game-message b {
+  font:400 2.13em/1.28 Pixel,monospace;letter-spacing:-.045em;
+  text-shadow:0 .085em #f47836,0 .16em #542555,0 .19em .3em #33204d;
+}
+.game-message span {background:#201638c9;padding:.33em 1em;border-radius:1em}
+.game-message button {
+  background:#ffe69b;color:#492742;font-weight:750;border-radius:.65em;padding:.4em 1.2em;
+  box-shadow:inset 0 .1em #fff5c2,0 .2em #b96836;pointer-events:auto;
+}
+.game-message:has(button:not([hidden])) {top:0;bottom:0;align-content:center;gap:.8em;background:#1b143788;pointer-events:auto}
+@media (max-width:760px) and (orientation:portrait){
+  .game-bar {font-size:max(10px,3em)}
+  .game-bar button {font-size:1.26em}
+  .game-message {font-size:max(11px,3.6em);top:22%}
+  .game-message b {font-size:1.68em}
+  [data-game] .dpad button:before {content:"";position:absolute;inset:-14%}
+}

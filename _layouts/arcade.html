@@ -28,7 +28,7 @@ layout: null
       return null;
     }
     function edition(){
-      const source=academicRoute()!==null?history.state?.device:location.hash.slice(1).split('/')[0];
+      const source=location.hash.slice(1).split('/')[0];
       return source==='pocket'?'pocket':'station';
     }
     function daylight(){
@@ -51,8 +51,6 @@ layout: null
   <link rel="preload" as="font" href="{{ prefix }}assets/arcade/dm-sans.woff2" type="font/woff2" crossorigin>
   {% assign release = site.time | date: '%s' %}
   <link rel="stylesheet" href="{{ prefix }}assets/arcade/juice.css?v={{ release }}">
-  <link rel="stylesheet" href="{{ prefix }}assets/arcade/shared.css?v={{ release }}">
-  <script defer src="{{ prefix }}assets/arcade/shared.js?v={{ release }}"></script>
   <script defer src="{{ prefix }}assets/arcade/juice.js?v={{ release }}"></script>
 </head>
 <body>
@@ -95,6 +93,7 @@ layout: null
           <div class="start">
             {{ identity }}
             <nav class="save" aria-label="Main menu"><span class="highlight" aria-hidden="true"></span>
+              <button data-game-src="{{ prefix }}assets/arcade/runing.js?v={{ release }}"><i></i><svg class="sprite" aria-hidden="true"><use href="#menu-game"/></svg>Runing Juice</button>
               {% for key in sections %}<button data-section="{{ key }}"><i></i><svg class="sprite" aria-hidden="true"><use href="#menu-{{ key }}"/></svg>{{ names[forloop.index0] | escape }}</button>
               {% endfor %}
             </nav>
@@ -103,6 +102,18 @@ layout: null
               {% include arcade/print-button.html %}
             </div>
             <div class="level"><svg class="i" aria-hidden="true"><use href="#pin"/></svg> Macau</div>
+          </div>
+          <div class="game" inert role="group" aria-label="Runing Juice">
+            <canvas tabindex="0" aria-label="Runing Juice. Move with left and right. Jump with A, Space or Up. Collect oranges and reach Juice Station. P to pause, B to exit."></canvas>
+            <div class="game-bar">
+              <span><svg aria-hidden="true" class="sprite"><use href="#fruit0"/></svg><b class="score"></b></span>
+              <div class="course" aria-hidden="true"><i></i></div>
+              <button class="pause" aria-label="Pause game" title="Pause (P)">Ⅱ</button>
+            </div>
+            <div class="game-message" role="status">
+              <b></b><span></span>
+              <button class="again" hidden></button>
+            </div>
           </div>
           <div class="boot" aria-hidden="true">{{ crown }}<span>Juice</span><b>POCKET</b><i></i></div>
           {{ splash }}

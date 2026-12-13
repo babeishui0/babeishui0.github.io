@@ -12,7 +12,7 @@ const visit=(()=>{
   const key='juice.visit.1';
   const items=[
     ['station','Juice Station'],['pocket','Juice Pocket'],['academic','Academic View'],
-    ['about','Original Juice'],['publications','Blue Silicon'],['blog','Cherry Bytes'],
+    ['runing-juice','Runing Juice'],['about','Original Juice'],['publications','Blue Silicon'],['blog','Cherry Bytes'],
     ['cv','Education & CV'],['news','News roll'],['contact','Lemon Link']
   ];
   const titles={station:'JUICE STATION',pocket:'JUICE POCKET',academic:'ACADEMIC VIEW'};
@@ -40,7 +40,7 @@ const visit=(()=>{
   const pad=n=>String(n).padStart(2,'0');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const qr=find('#home-qr').content.querySelector('svg');
-  const qrPath=new Path2D(qr.querySelector('path').getAttribute('d'));
+  let qrPath;
   function sheet(canvas){
     const c=canvas.getContext('2d');
     c.setTransform(3,0,0,3,0,0);
@@ -143,6 +143,7 @@ const visit=(()=>{
     const size=qr.viewBox.baseVal.width;
     r.translate((320-size*4)/2,241);
     r.scale(4,4);
+    qrPath??=new Path2D(qr.querySelector('path').getAttribute('d'));
     r.fillStyle=ink;r.fill(qrPath);
     r.restore();
     text(r,'Jing Zhang',160,420,'18px Pixel,monospace','center');

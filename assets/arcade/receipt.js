@@ -47,7 +47,8 @@ function mountReceipt(printer,news,open){
     if(!printer.clientWidth)return;
     const fraction=limit?position/limit:0;
     const goal=limit?target/limit:0;
-    bounds=rows.map(row=>({row,top:row.offsetTop,bottom:row.offsetTop+row.offsetHeight}));
+    // Fractional line heights can leave an earlier story focusable above the slot.
+    bounds=rows.map((row,i)=>({row,top:row.offsetTop,bottom:rows[i+1]?.offsetTop??list.offsetHeight}));
     limit=bounds[rows.length-2]?.top??0;
     initial=list.offsetHeight-limit;
     const trim=receipt.offsetHeight-roll.offsetHeight;
@@ -137,4 +138,5 @@ function mountReceipt(printer,news,open){
   window.addEventListener('resize',measure);
   document.fonts.ready.then(measure);
   measure();
+  return measure;
 }

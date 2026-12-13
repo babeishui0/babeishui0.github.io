@@ -14,7 +14,9 @@ const academic=(()=>{
   for(const link of surface.querySelectorAll('a[href^="#"]')){
     if(section(link.hash.slice(1)))link.href=address(link.hash.slice(1));
   }
-  function show(id,initialLoad){
+  function show(id,entering=false){
+    if(!entering&&id===route)return;
+    route=id;
     const target=section(id);
     const previous=article;
     article=target?.matches('.focus')?target:null;
@@ -27,55 +29,32 @@ const academic=(()=>{
     document.title=title?title+' · Jing Zhang':'Jing Zhang · Academic View · University of Macau';
     visit.record('academic',article?.dataset.path||sections[id]);
     const saved=history.state?.readingTop;
-    const top=Number.isFinite(saved)?saved:target&&!article?target.offsetTop-30:0;
-    scroller.scrollTo({top,behavior:'instant'});
+    const top=Number.isFinite(saved)?saved:target&&!article?
+      target.getBoundingClientRect().top-scroller.getBoundingClientRect().top+scroller.scrollTop-30:0;
+    scroller.scrollTo({top,behavior:entering||article||previous||reduced.matches?'instant':'smooth'});
     const focus=article?.querySelector('.leave')||(previous&&one('.profile a[href="'+address(previous.id)+'"]'))||home;
-    if(!initialLoad)focus.focus({preventScroll:true});
+    if(!entering){
+      if(previous!==article)animate(one('.sheet-ink'),[{opacity:.2,transform:'translateY(5px)'},{opacity:1,transform:'none'}],210);
+      focus.focus({preventScroll:true});
+    }
   }
-  function sync(initial=false){
-    const id=academicRoute();
-    if(id===route)return id!==null;
-    const entering=route===null;
-    route=id;
-    if(visit.isOpen())one('.souvenir').close();
-    sheetMotion.finish();
-    transfer.reset();
-    skipBoot();
-    if(pending)clearOrder();
-    if(id===null){
-      render();
-      if(!current){
-        document.title='Jing Zhang · Juice '+(active==='pocket'?'Pocket':'Station');
-        visit.record(active);
-      }
-      sheetMotion.change(false,!!current);
-      return true;
-    }
-    if(entering){
-      if(active!==edition()||current||root.hasAttribute('data-lens'))render();
-      sheetMotion.change(true,initial);
-    }
-    show(id,initial);
-    return true;
+  function exit(mode='station'){
+    if(mode==='station'&&history.state?.fromDevice==='station')history.back();
+    else transfer.change(mode);
   }
   function change(hash,state,replace=false){
     try{
       history[replace?'replaceState':'pushState'](state,'',hash);
-    }catch{
+      transfer.sync();
+    }catch(error){
+      if(error.name!=='SecurityError')throw error;
       location.hash=hash;
-      return;
     }
-    sync();
-  }
-  function exit(mode=active){
-    if(route===null)return;
-    if(mode===active&&history.state?.fromDevice)history.back();
-    else change('#'+mode,{depth:0},true);
   }
   function up(){
     if(!article)return exit();
     if(history.state?.fromProfile)return history.back();
-    change(article.querySelector('.leave').hash,{device:active},true);
+    change(article.querySelector('.leave').hash,{},true);
   }
   document.addEventListener('click',e=>{
     if(e.defaultPrevented||e.button||e.metaKey||e.shiftKey||e.altKey||e.ctrlKey)return;
@@ -83,11 +62,12 @@ const academic=(()=>{
     if(!link)return;
     if(link.matches('.sheet-slot,.academic-link')){
       e.preventDefault();
-      if(route!==null)return article?up():scroller.scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'});
-      if(!current&&!pending&&!transfer.running()&&!visit.isOpen()){
-        change(address(),{device:active,fromDevice:true});
+      if(!transfer.running()&&root.hasAttribute('data-academic')){
+        if(article)return up();
+        if(route)return change(address(),{fromDevice:history.state?.fromDevice},true);
+        return scroller.scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'});
       }
-      return;
+      return transfer.change('academic');
     }
     if(!surface.contains(link)||!link.hash||link.origin!==location.origin)return;
     if(link.matches('.wordmark,footer a')){
@@ -99,15 +79,15 @@ const academic=(()=>{
       const detail=section(link.hash.slice(10))?.matches('.focus');
       if(detail){
         history.replaceState({...history.state,readingTop:scroller.scrollTop},'');
-        change(link.hash,{device:active,fromProfile:true});
+        change(link.hash,{fromProfile:true});
       }else{
-        if(link.hash===location.hash)section(route)?.scrollIntoView({block:'start',behavior:'instant'});
-        else change(link.hash,{device:active,fromDevice:history.state?.fromDevice},true);
+        if(link.hash===location.hash)section(route)?.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
+        else change(link.hash,{fromDevice:history.state?.fromDevice},true);
       }
     }
   });
   window.addEventListener('keydown',e=>{
-    if(route===null||e.defaultPrevented||visit.isOpen()||e.key!=='Escape'||e.repeat)return;
+    if(!root.hasAttribute('data-academic')||transfer.running()||e.defaultPrevented||visit.isOpen()||e.key!=='Escape'||e.repeat)return;
     e.preventDefault();
     up();
   });
@@ -138,5 +118,5 @@ const academic=(()=>{
       line.replaceChildren(link);
     }
   }
-  return {sync,exit};
+  return {show,exit};
 })();

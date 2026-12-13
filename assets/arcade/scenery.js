@@ -115,7 +115,7 @@
   function tick(){
     clearTimeout(timer);
     cancelAnimationFrame(frame);
-    if(document.hidden||html.matches('[data-lens],[data-transfer],[data-academic],[data-sheet-motion]')||dialog.open)return;
+    if(document.hidden||html.matches('[data-lens],[data-transfer],[data-academic],[data-game]')||dialog.open)return;
     const view=views.find(v=>v.station===(html.dataset.view==='station'));
     draw(view,still.matches?0:performance.now()/1000);
     if(!still.matches)timer=setTimeout(()=>frame=requestAnimationFrame(tick),75);
@@ -123,7 +123,7 @@
   function refresh(){views.forEach(resize);tick()}
   const observer=new ResizeObserver(refresh);
   views.forEach(view=>observer.observe(view.canvas));
-  new MutationObserver(tick).observe(html,{attributes:true,attributeFilter:['data-lens','data-view','data-transfer','data-academic','data-sheet-motion']});
+  new MutationObserver(tick).observe(html,{attributes:true,attributeFilter:['data-lens','data-view','data-transfer','data-academic','data-game']});
   new MutationObserver(tick).observe(dialog,{attributes:true,attributeFilter:['open']});
   function updateDaylight(){
     if(control.value!=='auto'||html.dataset.light===daylight())return false;

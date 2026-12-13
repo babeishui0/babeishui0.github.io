@@ -215,7 +215,7 @@
 .mast .i {width:1.14em;height:1.14em;stroke-width:2}
 .receipt.pulling,.receipt.pulling * {cursor:grabbing}
 .paper-roll {overflow:clip;overflow-anchor:none}
-.paper-roll ol {will-change:transform}
+.printing .paper-roll ol {will-change:transform}
 .feed {touch-action:none;cursor:grab}
 .receipt .feed:active {cursor:grabbing;scale:1}
 .paper ol {padding:0;margin:0;list-style:none;counter-reset:line var(--number);position:relative}

@@ -19,10 +19,10 @@
 
 /* Keep the actual bezel and case in the shot. */
 .grip,.device-label,.sign,.base,.printer {transition:filter .24s ease}
-/* Keep the visible device and its moving parts composited across camera changes. */
+/* Reserve extra layers only while the device moves. */
 @media (prefers-reduced-motion:no-preference) {
-  .machine,.console,.rack,.start {will-change:transform,opacity}
-  .console>.grip,.device-label,.sign,.base,.printer {will-change:filter}
+  [data-transfer] :is(.machine,.console) {will-change:transform,opacity}
+  [data-lens] :is(.console>.grip,.device-label,.sign,.base,.printer) {will-change:filter}
 }
 [data-reading] :is(.grip,.device-label,.base,.printer,.sign) {filter:blur(2.6px)}
 [data-reading] :is(.grip,.base):is(:hover,:focus-within) {filter:none;transition-duration:.22s}
