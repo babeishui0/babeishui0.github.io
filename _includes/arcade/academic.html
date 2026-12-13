@@ -3,8 +3,8 @@
 {% capture book %}<svg class="i" aria-hidden="true"><use href="#book"/></svg>{% endcapture %}
 <div class="academic" role="region" aria-label="Academic View">
   <div class="sheet-cover" aria-hidden="true">{% include arcade/sheet.svg %}</div>
-  <div class="academic-pages" tabindex="0" aria-label="Academic papers and profile">
-    <div class="sheet-ink">
+  <div class="academic-pages">
+    <div class="sheet-ink" tabindex="0" aria-label="Academic papers and profile">
       <div class="academic-nav">
         <nav aria-label="Primary">
           <a class="wordmark" href="{{ prefix | default: './' }}#station" title="Back to Juice" aria-label="Back to Juice">
@@ -73,6 +73,7 @@
         </section>
         <footer><span>Jing Zhang · Macau</span><a href="{{ prefix | default: './' }}#station">Juice Station</a><a href="{{ prefix | default: './' }}#pocket">Juice Pocket</a></footer>
       </div>
+    </div>
       {% for paper in papers %}
         {% assign slug = paper.title | split: ':' | first | slugify %}
         <article class="focus" id="read-{{ slug }}" data-path="publications/{{ slug }}" aria-labelledby="heading-{{ slug }}">
@@ -98,6 +99,5 @@
           <div class="prose">{{ post.content | markdownify }}</div>
         </article>
       {% endfor %}
-    </div>
   </div>
 </div>

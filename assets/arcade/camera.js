@@ -58,14 +58,16 @@ const camera=(()=>{
       root.style.setProperty('--rest-top',-restY+'px');
       root.setAttribute('data-arrived','');
       root.setAttribute('data-lens','');
+      // Set the resolution before the first layout of the reader. Otherwise
+      // its initial translate resolves to zero on the first visit to a device.
+      align();
       displays[mode].append(reader);
       reader.hidden=false;
-    }
-    align();
+    }else align();
     for(const el of [...chrome,...menus])el.inert=true;
     reader.inert=false;
     // Establish the resting values before changing the transition target.
-    stage.getBoundingClientRect();
+    reader.getBoundingClientRect();
     root.setAttribute('data-reading','');
   }
   function leave(target,onEnd){
@@ -81,9 +83,9 @@ const camera=(()=>{
     if(reduced.matches)return finish();
     // A reversed or interrupted flight may be shorter than its CSS duration.
     const moves=[...stage.getAnimations(),...reader.getAnimations()]
-      .filter(a=>['translate','scale','opacity'].includes(a.transitionProperty));
+      .filter(a=>['translate','scale'].includes(a.transitionProperty));
     if(!moves.length)return finish();
-    return closing=Promise.allSettled(moves.map(a=>a.finished)).then(finish);
+    closing=Promise.allSettled(moves.map(a=>a.finished)).then(finish);
   }
   function realign(){
     if(!reader.hidden&&root.hasAttribute('data-reading'))align();

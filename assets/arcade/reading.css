@@ -43,7 +43,7 @@
 .count {color:#ffe9b5;font:13px Pixel;white-space:nowrap;text-shadow:0 2px 3px #221430;padding-right:.35em}
 .meter {background:#efe2ff21}
 .meter>div {height:100%;background:linear-gradient(90deg,#ff9259,#ffe097);transform-origin:left;transition:transform .14s linear}
-.leaf {position:relative;overflow:hidden;touch-action:pan-y pinch-zoom}
+.leaf {position:relative;overflow:hidden;overflow:clip;touch-action:pan-y pinch-zoom}
 .page {
   position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
   scrollbar-color:#ffdea887 transparent;padding:calc(var(--pad)*.82) max(var(--pad),calc((100% - 46em)/2)) var(--pad);

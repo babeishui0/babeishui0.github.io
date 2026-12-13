@@ -11,9 +11,10 @@
 [data-lens] main {
   translate:0 0;scale:1;
   transition:translate var(--flight),scale var(--flight);
+  transition-delay:120ms;
   will-change:translate,scale;
 }
-[data-reading] main {translate:var(--pan);scale:var(--zoom)}
+[data-reading] main {translate:var(--pan);scale:var(--zoom);transition-delay:0s}
 [data-lens] .under,[data-lens] header {transition:opacity .23s}
 [data-reading] .under,[data-reading] header {opacity:0;pointer-events:none}
 
@@ -32,7 +33,7 @@
 [data-reading] main {cursor:zoom-out}
 [data-reading] .screen {cursor:auto}
 .screen {
-  position:absolute;inset:0;overflow:hidden;border-radius:inherit;
+  position:absolute;inset:0;overflow:hidden;overflow:clip;border-radius:inherit;
   pointer-events:none;z-index:1;
 }
 .window .screen {inset:.79em;border-radius:.5em .5em 1.6em 1.6em}
@@ -45,15 +46,12 @@
   position:absolute;top:0;left:0;overflow:hidden;
   width:calc(100% * var(--resolution));height:calc(100% * var(--resolution));
   transform-origin:0 0;transform:scale(calc(1 / var(--resolution)));
-  opacity:0;transition:opacity 230ms ease-in-out 40ms;
+  /* The LCD is narrower than its high-resolution reading surface. */
+  translate:calc(100% / var(--resolution) + 1px) 0;
+  transition:translate 320ms var(--focus-ease);
 }
-/* Crossfade over the intact shelf. Never fade both layers to the empty bezel. */
-[data-reading] .reader {opacity:1;transition:opacity 245ms ease-in-out 75ms}
-.reader .leaf {opacity:0;transform:translateY(6px);transition:opacity 135ms ease,transform 190ms ease}
-[data-reading] .reader .leaf {opacity:1;transform:none;transition:opacity 185ms ease 145ms,transform 275ms var(--ease) 135ms}
-[data-reading] :is(.start,.rack) {visibility:hidden;transition:visibility 0s 335ms}
-.machine .window:after {transition:opacity .2s}
-[data-reading] .machine .window:after {opacity:0}
+/* Slide an opaque page over the intact shelf as the camera settles. */
+[data-reading] .reader {translate:0 0;transition:translate 390ms var(--focus-ease) 250ms}
 @media(max-width:760px) and (orientation:portrait) {
   .console {height:clamp(143em,68svh,165em)}
   [data-reading] :is(.grip,.base,.sign) {filter:blur(2px)}

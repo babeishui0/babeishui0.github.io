@@ -1,7 +1,9 @@
 // The /academic/ permalink and the two device routes share this document.
 const academic=(()=>{
   const surface=one('.academic');
-  const scroller=one('.academic-pages');
+  const scroller=one('.sheet-ink');
+  const slides=pageSlider(el=>el.hidden=true);
+  for(const page of all('.academic .focus'))page.hidden=true;
   const home=one('.wordmark');
   const sections={publications:'publications',background:'cv',writing:'blog'};
   let route=null,article;
@@ -23,7 +25,10 @@ const academic=(()=>{
     previous?.classList.remove('is-current');
     article?.classList.add('is-current');
     surface.classList.add('ready');
-    surface.classList.toggle('detail',!!article);
+    const page=article||scroller;
+    page.hidden=false;
+    if(entering)scroller.hidden=!!article;
+    slides.show(page,article?1:-1,entering);
     home.href='#'+active;
     const title=article?.querySelector('h1').textContent;
     document.title=title?title+' · Jing Zhang':'Jing Zhang · Academic View · University of Macau';
@@ -31,10 +36,9 @@ const academic=(()=>{
     const saved=history.state?.readingTop;
     const top=Number.isFinite(saved)?saved:target&&!article?
       target.getBoundingClientRect().top-scroller.getBoundingClientRect().top+scroller.scrollTop-30:0;
-    scroller.scrollTo({top,behavior:entering||article||previous||reduced.matches?'instant':'smooth'});
+    page.scrollTo({top,behavior:entering||article||previous||reduced.matches?'instant':'smooth'});
     const focus=article?.querySelector('.leave')||(previous&&one('.profile a[href="'+address(previous.id)+'"]'))||home;
     if(!entering){
-      if(previous!==article)animate(one('.sheet-ink'),[{opacity:.2,transform:'translateY(5px)'},{opacity:1,transform:'none'}],210);
       focus.focus({preventScroll:true});
     }
   }

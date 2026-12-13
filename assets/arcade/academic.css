@@ -85,9 +85,9 @@
 .line p {margin-top:3px}
 .academic footer {border-top:1px solid var(--line);font-size:14px;padding:26px 0 46px;gap:12px 22px;flex-wrap:wrap;color:var(--muted)}
 .academic footer span {margin-right:auto}
-.focus {display:none;max-width:710px;padding:45px 0 88px}
-.focus.is-current,.academic:not(.ready) .focus:target {display:block}
-.academic.detail :is(.profile,.academic-nav),.academic:not(.ready):has(.focus:target) :is(.profile,.academic-nav) {display:none}
+.focus {display:none;padding-block:45px 88px}
+.academic.ready .focus:not([hidden]),.academic:not(.ready) .focus:target {display:block}
+.academic:not(.ready):has(.focus:target) .sheet-ink {display:none}
 .leave {width:max-content;font-size:15px;margin-bottom:48px;font-weight:640}
 .focus h1 {font-size:clamp(29px,4.3vw,42px);line-height:1.21;margin:12px 0 20px}
 .focus .authors {padding-bottom:28px;border-bottom:1px solid var(--line)}
@@ -117,7 +117,7 @@
   .topics ul {gap:6px}
   .paper-actions {gap:2px 15px}
   .paper-actions :is(button,a) {min-height:40px}
-  .focus {padding:26px 0 56px}
+  .focus {padding-block:26px 56px}
   .leave {margin-bottom:26px}
   .focus .prose {font-size:18px}
   .academic footer span {width:100%}
