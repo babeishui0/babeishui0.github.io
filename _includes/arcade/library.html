@@ -1,0 +1,85 @@
+{% capture arrow %}<svg class="i" aria-hidden="true"><use href="#arrow"/></svg>{% endcapture %}
+{% capture right %}<svg class="i" aria-hidden="true"><use href="#right"/></svg>{% endcapture %}
+{% capture copy %}<svg class="i" aria-hidden="true"><use href="#copy"/></svg>{% endcapture %}
+{% assign papers = site.publications | sort: 'date' | reverse %}
+{% assign cv = site.pages | where: 'url', '/cv/' | first %}
+
+<template data-path="about" data-label="About Me" data-title="About Me" data-group="section">
+  <h3>Research interests</h3>
+  <ul class="interests">
+    <li>Digital ICs</li><li>Compute-in-Memory</li><li>Computer Architecture</li><li>HW/SW Co-design</li><li>LLMs</li>
+  </ul>
+  <a class="out shortcut" data-route="cv" href="#pocket/cv">Education &amp; CV {{ right }}</a>
+</template>
+
+<template data-path="publications" data-label="Publications" data-title="Publications" data-group="section">
+  {% for paper in papers %}
+    {% assign slug = paper.title | split: ':' | first | slugify %}
+    <a class="record" data-route="publications/{{ slug }}" href="#pocket/publications/{{ slug }}">
+      <span class="stamp"><svg class="i" aria-hidden="true"><use href="#tech-0"/></svg></span>
+      <span class="listing"><small>{{ paper.venue | escape }} · {{ paper.date | date: '%b %d, %Y' }}</small>
+        <b>{{ paper.title | escape }}</b>
+        <span>{{ paper.Authors | markdownify | remove: '<p>' | remove: '</p>' }}</span>
+      </span>{{ right }}
+    </a>
+  {% endfor %}
+</template>
+
+{% for paper in papers %}
+  {% assign slug = paper.title | split: ':' | first | slugify %}
+  <template data-path="publications/{{ slug }}" data-label="Paper" data-title="{{ paper.title | escape }}" data-group="paper">
+    <small class="meta">{{ paper.venue | escape }} · {{ paper.date | date: '%b %d, %Y' }}</small>
+    <h3 class="headline">{{ paper.title | escape }}</h3>
+    <p class="byline">{{ paper.Authors | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+    <div class="actions">
+      {% if paper.doiurl %}<a class="out primary" href="{{ paper.doiurl | escape }}">View DOI {{ arrow }}</a>{% endif %}
+      <button class="out" data-copy="{{ paper.title | escape }}&#10;{{ paper.url | absolute_url | escape }}">{{ copy }} Copy link</button>
+      <output class="feedback"></output>
+    </div>
+    <div class="abstract">{{ paper.content | markdownify }}</div>
+  </template>
+{% endfor %}
+
+<template data-path="blog" data-label="Blog Posts" data-title="Blog Posts" data-group="section">
+  {% for post in site.posts %}{% include arcade/post-row.html %}{% endfor %}
+</template>
+{% for post in site.posts %}
+  <template data-path="blog/{{ post.date | date: '%Y-%m-%d' }}" data-label="Blog post" data-title="{{ post.title | escape }}" data-group="post">
+    <small class="meta">{{ post.date | date: '%b %d, %Y' }}</small>
+    <h3 class="headline">{{ post.title | escape }}</h3>
+    <p class="dek">{{ post.excerpt | strip_html | escape }}</p>
+    <nav class="tags" aria-label="Topics">
+      {% for tag in post.tags %}
+        <a class="chip" data-route="blog/tag-{{ tag | slugify }}" href="#pocket/blog/tag-{{ tag | slugify }}">{{ tag | escape }}</a>
+      {% endfor %}
+    </nav>
+    <div class="post-content">{{ post.content | markdownify }}</div>
+    <div class="actions">
+      <button class="out" data-copy="{{ post.title | escape }}&#10;{{ post.url | absolute_url | escape }}">{{ copy }} Copy link</button>
+      <output class="feedback"></output>
+    </div>
+  </template>
+{% endfor %}
+{% for tag in site.tags %}
+  <template data-path="blog/tag-{{ tag[0] | slugify }}" data-label="Topic" data-title="{{ tag[0] | escape }}">
+    <h3 class="headline">{{ tag[0] | escape }}</h3>
+    {% for post in tag[1] %}{% include arcade/post-row.html %}{% endfor %}
+  </template>
+{% endfor %}
+
+<template data-path="cv" data-label="Education &amp; CV" data-title="Education &amp; CV" data-group="section">
+  <a class="out primary" data-route="cv/full" href="#pocket/cv/full">View full CV {{ right }}</a>
+</template>
+<template data-path="cv/full" data-label="Full CV" data-title="Curriculum vitae">
+  {% capture base_include %}{% raw %}{% include base_path %}{% endraw %}{% endcapture %}
+  {{ cv.content | split: '<!--' | first | remove: base_include | markdownify }}
+</template>
+<template data-path="news" data-label="News" data-title="News" data-group="section"></template>
+<template data-path="contact" data-label="Contact" data-title="Contact" data-group="section">
+  <div class="person">{{ portrait }}<div>{{ author.name | escape }}<small>{{ role }}</small></div></div>
+  <div class="addresses">
+    <a href="mailto:{{ author.email }}"><svg class="i" aria-hidden="true"><use href="#mail"/></svg>{{ author.email }}{{ arrow }}</a>
+    <a href="{{ author.googlescholar | escape }}"><svg class="i" aria-hidden="true"><use href="#scholar"/></svg>Google Scholar{{ arrow }}</a>
+    <a href="https://github.com/{{ author.github }}"><svg class="i" aria-hidden="true"><use href="#git"/></svg>GitHub{{ arrow }}</a>
+  </div>
+</template>

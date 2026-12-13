@@ -1,0 +1,7 @@
+{% assign slug = post.date | date: '%Y-%m-%d' %}
+<a class="record" data-route="blog/{{ slug }}" href="#pocket/blog/{{ slug }}">
+  <span class="stamp"><svg class="i" aria-hidden="true"><use href="#pen"/></svg></span>
+  <span class="listing"><small>{{ post.date | date: '%b %d, %Y' }}</small>
+    <b>{{ post.title | escape }}</b><span>{{ post.excerpt | strip_html | escape }}</span>
+  </span>{{ right }}
+</a>

@@ -2,7 +2,7 @@
 permalink: /
 title: "Jing ZHANG / Home"
 author_profile: false
-home_gsap: true
+layout: arcade
 redirect_from:
   - /about/
   - /about.html
