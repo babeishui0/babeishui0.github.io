@@ -43,14 +43,16 @@ header,.hints {color:var(--ambient)}
 .lighting:after {content:"";position:absolute;right:12px;width:5px;height:5px;rotate:45deg;border:solid currentColor;border-width:0 1.5px 1.5px 0;pointer-events:none}
 .lighting select:focus-visible {outline:2px solid currentColor;outline-offset:4px;border-radius:6px}
 .sign,.pixels {background:#342857;isolation:isolate}
-.sign:before,.pixels:before,.scenery {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.sign:before,.pixels:before {content:"";z-index:-3;filter:var(--scene-grade);transition:filter .7s}
-.sign:before {background:var(--station-scene) 50% 55%/cover}
-.pixels:before {background:var(--pocket-scene) center/cover}
-.scenery {image-rendering:pixelated;z-index:-2}
-.sign:after {background:var(--station-shade);box-shadow:inset 0 0 1em #100d31bb,inset 0 0 0 .35em #2e2741;z-index:-1}
-.pixels:after {background:linear-gradient(100deg,#1a1349ae,#170c3b36 57%,transparent 80%),repeating-linear-gradient(#0b07310b 0 1px,transparent 1px 3px);z-index:-1;box-shadow:inset 0 0 1.1em .2em #0d091da6}
-[data-light=night] .sign:before {filter:brightness(.67) saturate(1.24) hue-rotate(-28deg)}
+.panorama,.scenery {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.panorama {object-fit:cover;filter:var(--scene-grade);transition:filter .7s}
+.sign .panorama {object-position:50% 55%}
+.scenery {image-rendering:pixelated}
+.sign:after,.pixels:after {z-index:1}
+.sign .badge-faces,.pixels .start,.sign .glints,.pixels .glints {z-index:2}
+.sign .flip,.pixels .boot,.pixels>.splash,.pixels .screen {z-index:3}
+.sign:after {background:var(--station-shade);box-shadow:inset 0 0 1em #100d31bb,inset 0 0 0 .35em #2e2741}
+.pixels:after {background:linear-gradient(100deg,#1a1349ae,#170c3b36 57%,transparent 80%),repeating-linear-gradient(#0b07310b 0 1px,transparent 1px 3px);box-shadow:inset 0 0 1.1em .2em #0d091da6}
+[data-light=night] .sign .panorama {filter:brightness(.8) saturate(1.24) hue-rotate(-28deg)}
 [data-light=night] .sign:after {background:linear-gradient(90deg,#17143877,#10134564 48%,#15114520 74%,#ffd07216)}
 [data-light=night] .pixels:after {background:linear-gradient(110deg,#150d39ad,#1d1c6755 58%,#08175d22)}
 .crown,.sprite {shape-rendering:crispEdges;pointer-events:none}
@@ -122,7 +124,7 @@ header,.hints {color:var(--ambient)}
 .tin .i {width:5.35em;height:5.35em;margin:.12em 0;filter:drop-shadow(.14em .18em #fff9)}
 .tin small {font-weight:800;font-size:.85em;letter-spacing:.01em;background:#fff9dfdc}
 .product.ordered .reserve {transform:translateX(-56%);transition-delay:.19s}
-.dispensing .tray .tin {animation:roll-in .47s .29s both}
+.dispensing .tray .tin {animation:roll-in .35s .19s both}
 @keyframes roll-in {
   0% {transform:translateY(-5.7em) rotate(-60deg)}
   60% {transform:translateY(.65em) rotate(7deg)}
@@ -260,7 +262,7 @@ header,.hints {color:var(--ambient)}
   .lighting select {position:absolute;inset:0;width:100%;opacity:0}
   .lighting:after {display:none}
   .lighting:focus-within {outline:2px solid currentColor}
-  .sign:before {background-position:67% 55%}
+  .sign .panorama {object-position:67% 55%}
   .sign:after {background:linear-gradient(104deg,#1e1745df 0,#21194db5 51%,#160e4524)}
   .sign .hud {display:flex;align-items:center;gap:1.6em}
   .sign .hud img {width:8em;height:8em;border-width:.28em;border-radius:1.65em}
@@ -279,7 +281,7 @@ header,.hints {color:var(--ambient)}
   .panel .coin {font-size:2.1em}
 }
 @media(max-width:760px) and (orientation:portrait){
-  .pixels:before {background-position:65% center}
+  .pixels .panorama {object-position:65% center}
   .console .save {width:53em}
   .save button {font-size:3.9em;gap:.43em}
   .pocket-actions {right:3.4em;bottom:11em;width:19em;gap:2.7em}

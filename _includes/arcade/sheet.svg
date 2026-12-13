@@ -1,0 +1,14 @@
+<svg class="mini-sheet" aria-hidden="true" viewBox="0 0 110 142" fill="none" preserveAspectRatio="none">
+  <path d="M4 2h74l28 28v109H4Z" fill="var(--crease)" stroke="var(--muted)" stroke-linejoin="round" stroke-width="2"/>
+  <path d="M4 2h74l28 28v106H4Z" fill="var(--paper)"/>
+  <path d="M76 3v29l30 5v-7Z" fill="var(--crease)"/>
+  <path d="M78 2v28h28Z" fill="var(--fold-dark)" stroke="var(--muted)" stroke-linejoin="round"/>
+  <path d="M16 2v134" stroke="var(--accent)" stroke-opacity=".45"/>
+  <path d="M25 21h11l-2 8h-7Zm0 0-1-4 4 2 3-5 3 5 4-2-2 4" fill="#eb7846"/>
+  <text x="24" y="55" fill="var(--accent)" font-family="Sign,cursive" font-size="30" transform="rotate(-5 24 55)">Juice</text>
+  <path stroke="var(--muted)" stroke-width="4" d="M25 67h67M25 77h54M25 87h64M25 97h46"/>
+  <path stroke="var(--link)" stroke-opacity=".65" stroke-width="3.5" d="M25 112h24M25 120h34"/>
+  <g transform="rotate(-13 84 116)" stroke="var(--accent)" stroke-width="2.4">
+    <circle cx="84" cy="116" r="13.5"/><path d="m77 116 5 5 9-10" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

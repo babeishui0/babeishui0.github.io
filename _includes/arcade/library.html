@@ -1,7 +1,6 @@
 {% capture arrow %}<svg class="i" aria-hidden="true"><use href="#arrow"/></svg>{% endcapture %}
 {% capture right %}<svg class="i" aria-hidden="true"><use href="#right"/></svg>{% endcapture %}
 {% capture copy %}<svg class="i" aria-hidden="true"><use href="#copy"/></svg>{% endcapture %}
-{% assign papers = site.publications | sort: 'date' | reverse %}
 {% assign cv = site.pages | where: 'url', '/cv/' | first %}
 
 <template data-path="about" data-label="About Me" data-title="About Me" data-group="section">
@@ -76,7 +75,7 @@
   <div class="timeline"></div>
   <div class="actions">
     <a class="out primary" data-route="cv/full" href="#pocket/cv/full">View full CV {{ right }}</a>
-    <a class="out" href="output/pdf/Jing-Zhang-CV.pdf" download="Jing-Zhang-CV.pdf"><svg class="i" aria-hidden="true"><use href="#down"/></svg> Download PDF</a>
+    <a class="out" href="{{ prefix }}output/pdf/Jing-Zhang-CV.pdf" download="Jing-Zhang-CV.pdf"><svg class="i" aria-hidden="true"><use href="#down"/></svg> Download PDF</a>
   </div>
 </template>
 <template data-path="cv/full" data-label="Full CV" data-title="Curriculum vitae">
@@ -87,7 +86,7 @@
 <template data-path="contact" data-label="Contact" data-title="Contact" data-group="section">
   <div class="contact-card">
     <div><div class="person">{{ portrait }}<div>{{ author.name | escape }}<small>{{ role }}</small></div></div>
-    <a class="out primary" download="Jing-Zhang.vcf" href="assets/arcade/jing-zhang.vcf"><svg class="i" aria-hidden="true"><use href="#down"/></svg> Save contact</a></div>
+    <a class="out primary" download="Jing-Zhang.vcf" href="{{ prefix }}assets/arcade/jing-zhang.vcf"><svg class="i" aria-hidden="true"><use href="#down"/></svg> Save contact</a></div>
     <div class="scan">{% include arcade/contact.svg %}<small>Scan to save</small></div>
   </div>
   <div class="addresses">

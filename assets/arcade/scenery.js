@@ -1,6 +1,21 @@
 // Pixel overlays use the same crop as the static panorama behind each display.
 (()=>{
   const html=document.documentElement;
+  // Retry the original JPEG or PNG if a compressed image fails to load or decode.
+  function fallback(image){
+    if(!image.matches?.('img[data-fallback]'))return;
+    const src=image.dataset.fallback;
+    delete image.dataset.fallback;
+    image.src=src;
+    if(image.classList.contains('panorama')){
+      const key=image.closest('.sign')?'--station-scene':'--pocket-scene';
+      html.style.setProperty(key,'url("'+image.src+'")');
+    }
+  }
+  document.addEventListener('error',event=>fallback(event.target),true);
+  for(const image of document.querySelectorAll('img[data-fallback]')){
+    if(image.complete&&!image.naturalWidth)fallback(image);
+  }
   const control=document.querySelector('.lighting select');
   const icon=document.querySelector('.lighting use');
   const still=matchMedia('(prefers-reduced-motion:reduce)');
@@ -32,7 +47,7 @@
     const W=Math.max(canvas.width,canvas.height*aspect);
     const H=W/aspect;
     const mobile=matchMedia('(max-width:760px) and (orientation:portrait)').matches;
-    view.crop=[W,H,(canvas.width-W)*(station ? .67 : mobile ? .65 : .5),(canvas.height-H)*(station ? .55 : .5)];
+    view.crop=[W,H,(canvas.width-W)*(station ? (matchMedia('(max-width:760px)').matches ? .67 : .5) : mobile ? .65 : .5),(canvas.height-H)*(station ? .55 : .5)];
   }
   function draw(view,t){
     const {canvas,ctx:c,station,crop}=view;
@@ -100,7 +115,7 @@
   function tick(){
     clearTimeout(timer);
     cancelAnimationFrame(frame);
-    if(document.hidden||html.matches('[data-lens],[data-transfer]')||dialog.open)return;
+    if(document.hidden||html.matches('[data-lens],[data-transfer],[data-academic],[data-sheet-motion]')||dialog.open)return;
     const view=views.find(v=>v.station===(html.dataset.view==='station'));
     draw(view,still.matches?0:performance.now()/1000);
     if(!still.matches)timer=setTimeout(()=>frame=requestAnimationFrame(tick),75);
@@ -108,10 +123,17 @@
   function refresh(){views.forEach(resize);tick()}
   const observer=new ResizeObserver(refresh);
   views.forEach(view=>observer.observe(view.canvas));
-  new MutationObserver(tick).observe(html,{attributes:true,attributeFilter:['data-lens','data-view','data-transfer']});
+  new MutationObserver(tick).observe(html,{attributes:true,attributeFilter:['data-lens','data-view','data-transfer','data-academic','data-sheet-motion']});
   new MutationObserver(tick).observe(dialog,{attributes:true,attributeFilter:['open']});
-  document.addEventListener('visibilitychange',refresh);
+  function updateDaylight(){
+    if(control.value!=='auto'||html.dataset.light===daylight())return false;
+    setLight();
+    return true;
+  }
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden||!updateDaylight())refresh();
+  });
   still.addEventListener('change',refresh);
-  setInterval(()=>{if(control.value==='auto'&&html.dataset.light!==daylight())setLight()},60000);
+  setInterval(updateDaylight,60000);
   setLight();
 })();

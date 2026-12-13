@@ -1,5 +1,6 @@
 <svg class="symbols" width="0" height="0" aria-hidden="true">
   <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="sheet" viewBox="0 0 24 24"><path d="M5 2.5h9.5L20 8v13.5H5zM14 3v5.5h5.5M8.5 12h8m-8 3.5h6"/></symbol>
   <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></symbol>
   <symbol id="print" viewBox="0 0 24 24"><path d="M6 8V3h12v5m0 9h2q2 0 2-2v-5q0-2-2-2H4q-2 0-2 2v5q0 2 2 2h2m0-3h12v7H6zm12-3h1"/></symbol>
   <symbol id="tear" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8 8l13 13M8 16 21 3"/></symbol>

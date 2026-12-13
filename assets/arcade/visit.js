@@ -5,6 +5,9 @@ const visit=(()=>{
   const front=find('.ticket-face'),reverse=find('.ticket-reverse');
   const stock=find('.ticket-stock'),save=find('.save-ticket');
   const preview=find('.ticket-image'),note=find('.ticket-note');
+  const handheld=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||
+    (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(handheld)save.querySelector('span').textContent='Save image';
   const privacy=note.textContent;
   const key='juice.visit.1';
   const items=[
@@ -26,7 +29,6 @@ const visit=(()=>{
     if(path)historyData[path]=(historyData[path]||0)+1;
     try{
       sessionStorage.setItem(key,JSON.stringify(historyData));
-      if(mode!=='academic')sessionStorage.setItem('juice.return',mode);
     }catch{}
   }
   load();
@@ -146,14 +148,14 @@ const visit=(()=>{
     text(r,'Jing Zhang',160,420,'18px Pixel,monospace','center');
     text(r,'babeishui0.github.io',160,442,'600 13px monospace','center',accent);
     text(r,'University of Macau',160,460,'12px monospace','center',soft);
-    save.download='Juice-Macau-'+stamp.replaceAll(' ','-')+'.png';
+    filename='Juice-Macau-'+stamp.replaceAll(' ','-')+'.png';
     const version=++exportVersion;
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
       if(dialog.open&&version===exportVersion)prepareDownload(version);
     }));
   }
   // Save both faces as one high-resolution souvenir without a network request.
-  let exportVersion=0,downloadURL;
+  let exportVersion=0,downloadURL,filename,imageFile;
   function prepareDownload(version){
     const out=document.createElement('canvas');
     out.width=2100;out.height=1560;
@@ -173,7 +175,14 @@ const visit=(()=>{
       if(!blob||!dialog.open||version!==exportVersion)return;
       if(downloadURL)URL.revokeObjectURL(downloadURL);
       downloadURL=URL.createObjectURL(blob);
-      save.href=downloadURL;
+      imageFile=null;
+      if(handheld&&navigator.share&&navigator.canShare){
+        try{
+          const file=new File([blob],filename,{type:blob.type});
+          if(navigator.canShare({files:[file]}))imageFile=file;
+        }catch{}
+      }
+      save.disabled=false;
       if(!preview.hidden)preview.src=downloadURL;
     },'image/png');
   }
@@ -225,12 +234,30 @@ const visit=(()=>{
   stock.onclick=()=>{if(wasTorn)turn()};
   find('.take-ticket').onclick=tear;
   find('.turn-ticket').onclick=turn;
-  save.onclick=()=>{
+  save.onclick=async()=>{
     if(!downloadURL)return;
     dialog.classList.add('saving','torn');
     preview.src=downloadURL;
     preview.hidden=false;
-    note.textContent='You can also long-press or right-click the image to save it.';
+    if(!handheld){
+      const link=document.createElement('a');
+      link.href=downloadURL;
+      link.download=filename;
+      link.click();
+      note.textContent='You can also right-click the image to save it.';
+      return;
+    }
+    // Share the prepared PNG in the tap handler while user activation is live.
+    const hint='Touch and hold the image to save it to Photos.';
+    note.textContent=hint;
+    if(!imageFile)return;
+    note.textContent='Choose “Save Image” in the share sheet, or touch and hold the image.';
+    try{
+      await navigator.share({files:[imageFile]});
+    }catch{
+      // Cancelling the sheet must never start a download.
+      if(dialog.open&&!preview.hidden)note.textContent=hint;
+    }
   };
   find('.back-ticket').onclick=()=>{
     dialog.classList.remove('saving');
@@ -244,7 +271,8 @@ const visit=(()=>{
   dialog.onclose=()=>{
     drag=null;stock.style.transform='';
     exportVersion++;
-    save.removeAttribute('href');
+    save.disabled=true;
+    imageFile=null;
     preview.removeAttribute('src');
     if(downloadURL)URL.revokeObjectURL(downloadURL);
     downloadURL=null;

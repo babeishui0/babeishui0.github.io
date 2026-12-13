@@ -20,6 +20,7 @@ const music = (() => {
     osc.stop(when+length+.01);
   }
   function schedule() {
+    if (!active || ctx.state!=='running' || document.hidden) return;
     if (start < ctx.currentTime - step) start = ctx.currentTime + .06;
     while (start < ctx.currentTime+.24) {
       const pocket=document.documentElement.dataset.view==='pocket';
@@ -33,6 +34,9 @@ const music = (() => {
       beat++;
     }
   }
+  function audioMode(type){
+    try{if(navigator.audioSession)navigator.audioSession.type=type}catch{}
+  }
   function update() {
     switches.forEach(button=>{
       button.setAttribute('aria-pressed',String(active));
@@ -43,11 +47,12 @@ const music = (() => {
   function stop() {
     active = false;
     clearInterval(timer);
+    audioMode('auto');
     update();
     if (ctx) {
       const old = ctx;
-      master.gain.setTargetAtTime(0,ctx.currentTime,.03);
-      setTimeout(()=>old.close(),200);
+      if(master)master.gain.setTargetAtTime(0,ctx.currentTime,.03);
+      setTimeout(()=>{if(old.state!=='closed')old.close().catch(()=>{})},200);
       ctx = null;
     }
   }
@@ -57,33 +62,49 @@ const music = (() => {
     const click=kind==='paper'||kind==='drop';
     seq.forEach((pitch,i)=>note(pitch,ctx.currentTime+.01+i*(click?.04:.067),click?.075:.14,click?.09:.078,kind==='boot'?'square':'triangle'));
   }
-  async function toggle() {
+  function unavailable(){
+    stop();
+    switches.forEach(button=>button.title='Tap to retry sound');
+    document.querySelector('#notice').textContent='Audio unavailable. Tap the sound button to retry.';
+  }
+  // Keep creation, resume and the first scheduled notes inside the user gesture.
+  function toggle() {
     if (active) return stop();
     try {
-      const audio = new (window.AudioContext || window.webkitAudioContext)();
-      ctx = audio;
-      active = true;
-      master = ctx.createGain();
-      master.gain.value = .32;
-      master.connect(ctx.destination);
-      await audio.resume();
-      if (!active || audio !== ctx) return;
+      audioMode('playback');
+      const audio=new (window.AudioContext || window.webkitAudioContext)();
+      ctx=audio;
+      master=audio.createGain();
+      master.gain.value=.42;
+      master.connect(audio.destination);
       beat=0;
-      start=ctx.currentTime+.04;
-      schedule();
-      timer = setInterval(schedule,100);
+      start=audio.currentTime+.04;
+      active=true;
       update();
-    } catch {
-      stop();
-      switches.forEach(button=>button.title='Playback unavailable in this browser');
-      document.querySelector('#notice').textContent='Audio unavailable in this browser';
-    }
+      const ready=audio.resume();
+      note(72,audio.currentTime+.01,.14,.12,'triangle');
+      note(79,audio.currentTime+.09,.19,.12,'triangle');
+      schedule();
+      timer=setInterval(schedule,100);
+      ready.catch(()=>{if(ctx===audio&&!document.hidden)unavailable()});
+    }catch{unavailable()}
+  }
+  function resume(){
+    if(!active||document.hidden||ctx.state==='running')return;
+    if(ctx.state==='closed')return stop();
+    ctx.resume().catch(()=>{});
   }
   update();
   switches.forEach(button=>button.addEventListener('click',toggle));
   document.addEventListener('visibilitychange',()=>{
-    if (document.hidden && active) stop();
+    if(!active)return;
+    if(document.hidden)ctx.suspend().catch(()=>{});
+    else resume();
   });
-  window.addEventListener('pagehide',stop);
+  // Safari may wait for another gesture after a call, the share sheet or a lock.
+  document.addEventListener('click',resume,true);
+  window.addEventListener('keydown',resume,true);
+  window.addEventListener('pageshow',resume);
+  window.addEventListener('pagehide',event=>{if(!event.persisted&&active)stop()});
   return {cue,toggle};
 })();

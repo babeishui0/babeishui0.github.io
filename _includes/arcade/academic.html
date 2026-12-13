@@ -1,0 +1,103 @@
+{% capture download %}<svg class="i" aria-hidden="true"><use href="#down"/></svg>{% endcapture %}
+{% capture arrow %}<svg class="i" aria-hidden="true"><use href="#arrow"/></svg>{% endcapture %}
+{% capture book %}<svg class="i" aria-hidden="true"><use href="#book"/></svg>{% endcapture %}
+<div class="academic" role="region" aria-label="Academic View">
+  <div class="academic-pages" tabindex="0" aria-label="Academic papers and profile">
+    <div class="sheet-ink">
+      <div class="academic-nav">
+        <nav aria-label="Primary">
+          <a class="wordmark" href="{{ prefix | default: './' }}#station" title="Back to Juice" aria-label="Back to Juice">
+            <svg class="i" aria-hidden="true"><use href="#left"/></svg><span>Juice</span>
+          </a>
+          <div class="jump"><a href="#publications">Publications</a><a href="#background">CV</a><a href="#writing">Notes</a></div>
+          {% include arcade/print-button.html %}
+        </nav>
+      </div>
+      <div class="profile">
+        <div class="academic-bio">
+          <img src="{{ prefix }}{% if author.avatar == 'mudie.png' %}assets/arcade/mudie.webp{% else %}images/{{ author.avatar | escape }}{% endif %}" {% if author.avatar == 'mudie.png' %}data-fallback="{{ prefix }}images/mudie.png"{% endif %} alt="Jing Zhang" width="104" height="104" decoding="async">
+          <div class="identity">
+            <h1>Jing Zhang <span lang="zh-Hans">张弪</span></h1>
+            <p>Ph.D. student at the <a href="https://www.um.edu.mo/">University of Macau</a></p>
+          </div>
+          <a class="download" href="{{ prefix }}output/pdf/Jing-Zhang-CV.pdf" download="Jing-Zhang-CV.pdf">{{ download }} Download CV</a>
+          <p class="intro">{% include arcade/intro.html %}</p>
+          <section class="topics" aria-labelledby="interests-label">
+            <h2 id="interests-label">Research interests</h2>
+            <ul>{% for field in site.data.interests %}<li>{{ field | escape }}</li>{% endfor %}</ul>
+          </section>
+          <div class="social-links">
+            <a href="mailto:{{ author.email }}" title="{{ author.email | escape }}"><svg class="i" aria-hidden="true"><use href="#mail"/></svg><span class="address">{{ author.email | escape }}</span><span class="email-label">Email</span></a>
+            <a href="{{ author.googlescholar | escape }}"><svg class="i" aria-hidden="true"><use href="#scholar"/></svg>Google Scholar</a>
+            <a href="https://github.com/{{ author.github }}"><svg class="i" aria-hidden="true"><use href="#git"/></svg>GitHub</a>
+          </div>
+        </div>
+        <section id="publications" aria-labelledby="publication-label">
+          <h2 id="publication-label">Publications</h2>
+          {% for paper in papers %}
+            {% assign slug = paper.title | split: ':' | first | slugify %}
+            {% capture citation %}{% include arcade/bibtex.html paper=paper %}{% endcapture %}
+            <article class="publication" id="paper-{{ slug }}">
+              <div class="academic-stamp"><span>{{ paper.venue | escape }}</span> {{ paper.date | date: '%Y' }}</div>
+              <div>
+                <h3><a href="#read-{{ slug }}">{{ paper.title | escape }}</a></h3>
+                <div class="authors">{{ paper.Authors | markdownify }}</div>
+                <div class="paper-actions">
+                  <a href="#read-{{ slug }}">{{ book }} Abstract</a>
+                  {% if paper.doiurl %}<a href="{{ paper.doiurl | escape }}">DOI {{ arrow }}</a>{% endif %}
+                  <button type="button" data-citation="{{ citation | strip | escape }}"><svg class="i" aria-hidden="true"><use href="#copy"/></svg>Copy BibTeX</button>
+                  <output aria-live="polite"></output>
+                </div>
+              </div>
+            </article>
+          {% endfor %}
+        </section>
+        <section id="background" aria-label="Curriculum vitae">
+          <h2>Education</h2>
+          <div class="line"><time>2026 – Present</time><div><h3>University of Macau</h3><p>Ph.D. student</p></div></div>
+          <div class="line"><time>2026</time><div><h3>The Hong Kong University of Science and Technology (Guangzhou)</h3><p>M.Phil. in Microelectronics</p></div></div>
+          <div class="line"><time>2024</time><div><h3>Beijing Institute of Technology</h3><p>B.E. in Electronic Science and Technology</p></div></div>
+          <h2>Experience</h2>
+          <div class="line"><time>Apr – Jul 2026</time><div><h3>Research Assistant · University of Macau</h3><p>Studied wafer-scale chips for large language models with Prof. Jiawei Xu.</p></div></div>
+          <div class="line"><time>Dec 2023 – May 2024</time><div><h3>Hardware Development Intern · Pony.ai</h3><p>Evaluated functional safety for autonomous driving controllers under ISO 26262 and conducted high-temperature tests on dual-Orin hardware.</p></div></div>
+        </section>
+        <section id="writing" aria-labelledby="writing-label">
+          <h2 id="writing-label">Research notes</h2>
+          {% for post in site.posts %}
+            <div class="line">
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %Y' }}</time>
+              <h3><a href="#read-{{ post.date | date: '%Y-%m-%d' }}">{{ post.excerpt | strip_html | escape }} {{ arrow }}</a></h3>
+            </div>
+          {% endfor %}
+        </section>
+        <footer><span>Jing Zhang · Macau</span><a href="{{ prefix | default: './' }}#station">Juice Station</a><a href="{{ prefix | default: './' }}#pocket">Juice Pocket</a></footer>
+      </div>
+      {% for paper in papers %}
+        {% assign slug = paper.title | split: ':' | first | slugify %}
+        <article class="focus" id="read-{{ slug }}" data-path="publications/{{ slug }}" aria-labelledby="heading-{{ slug }}">
+          <a class="leave" href="#paper-{{ slug }}"><svg class="i" aria-hidden="true"><use href="#left"/></svg> Publications</a>
+          <div class="academic-stamp">{{ paper.venue }} · {{ paper.date | date: '%Y' }}</div>
+          <h1 id="heading-{{ slug }}">{{ paper.title | escape }}</h1>
+          <div class="authors">{{ paper.Authors | markdownify }}</div>
+          <div class="prose">{{ paper.content | markdownify | remove: ' id="abstract"' }}</div>
+          <div class="paper-actions">
+            {% if paper.doiurl %}<a href="{{ paper.doiurl | escape }}">View DOI {{ arrow }}</a>{% endif %}
+            {% capture citation %}{% include arcade/bibtex.html paper=paper %}{% endcapture %}
+            <button type="button" data-citation="{{ citation | strip | escape }}"><svg class="i" aria-hidden="true"><use href="#copy"/></svg>Copy BibTeX</button><output aria-live="polite"></output>
+          </div>
+        </article>
+      {% endfor %}
+      {% for post in site.posts %}
+        {% assign slug = post.date | date: '%Y-%m-%d' %}
+        <article class="focus" id="read-{{ slug }}" data-path="blog/{{ slug }}" aria-labelledby="heading-{{ slug }}">
+          <a class="leave" href="#writing"><svg class="i" aria-hidden="true"><use href="#left"/></svg> Research notes</a>
+          <div class="academic-stamp">{{ post.date | date: '%B %d, %Y' }}</div>
+          <h1 id="heading-{{ slug }}">{{ post.excerpt | strip_html | escape }}</h1>
+          <div class="authors">{{ post.tags | join: ' · ' }}</div>
+          <div class="prose">{{ post.content | markdownify }}</div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="sheet-art" aria-hidden="true">{% include arcade/sheet.svg %}</div>
+</div>

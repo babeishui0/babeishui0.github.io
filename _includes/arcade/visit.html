@@ -13,10 +13,10 @@
     <button type="button" class="back-ticket"><svg class="i" aria-hidden="true"><use href="#left"/></svg>Back</button>
     <button type="button" class="take-ticket"><svg class="i" aria-hidden="true"><use href="#tear"/></svg>Tear off</button>
     <button type="button" class="turn-ticket"><svg class="i" aria-hidden="true"><use href="#turn"/></svg>Flip</button>
-    <a class="save-ticket" download="Juice-Station.png"><svg class="i" aria-hidden="true"><use href="#down"/></svg>Save PNG</a>
+    <button class="save-ticket" type="button" disabled><svg class="i" aria-hidden="true"><use href="#down"/></svg><span>Save PNG</span></button>
     <button type="button" class="print-ticket" aria-label="Print receipt" title="Print receipt"><svg class="i" aria-hidden="true"><use href="#print"/></svg></button>
     <button type="button" class="close-ticket" aria-label="Close receipt" title="Close receipt" autofocus><svg class="i" aria-hidden="true"><use href="#close"/></svg></button>
   </div>
-  <div class="ticket-note">Visit history stays in this tab.</div>
+  <div class="ticket-note" role="status">Visit history stays in this tab.</div>
   <template id="home-qr">{% include arcade/home-qr.svg %}</template>
 </dialog>

@@ -1,9 +1,11 @@
 :root {
-  --focus-ease:cubic-bezier(.36,.04,.24,1);
-  --flight:740ms var(--focus-ease);
+  --focus-ease:cubic-bezier(.3,.04,.21,1);
+  --flight:390ms var(--focus-ease);
 }
-:root[data-reading] {--flight:840ms var(--focus-ease)}
+:root[data-reading] {--flight:460ms var(--focus-ease)}
 :root[data-lens] {overflow:hidden;overscroll-behavior:none;overflow-anchor:none}
+/* A fixed body prevents focus and history traversal from scrolling the camera. */
+[data-lens] body {position:fixed;top:var(--rest-top);left:0;width:100%}
 [data-lens] :is(.hud img,.glints i,.save button i) {animation-play-state:paused}
 /* Pan and zoom the same layer around the LCD, including on reversal. */
 [data-lens] main {
@@ -12,11 +14,11 @@
   will-change:translate,scale;
 }
 [data-reading] main {translate:var(--pan);scale:var(--zoom)}
-[data-lens] .under,[data-lens] header {transition:opacity .38s}
+[data-lens] .under,[data-lens] header {transition:opacity .23s}
 [data-reading] .under,[data-reading] header {opacity:0;pointer-events:none}
 
 /* Keep the actual bezel and case in the shot. */
-.grip,.device-label,.sign,.base,.printer {transition:filter .38s ease}
+.grip,.device-label,.sign,.base,.printer {transition:filter .24s ease}
 /* Keep the visible device and its moving parts composited across camera changes. */
 @media (prefers-reduced-motion:no-preference) {
   .machine,.console,.rack,.start {will-change:transform,opacity}
@@ -43,13 +45,15 @@
   position:absolute;top:0;left:0;overflow:hidden;
   width:calc(100% * var(--resolution));height:calc(100% * var(--resolution));
   transform-origin:0 0;transform:scale(calc(1 / var(--resolution)));
-  opacity:0;transition:opacity .32s ease .16s;
+  opacity:0;transition:opacity 230ms ease-in-out 40ms;
 }
-[data-reading] .reader {opacity:1;transition:opacity .34s ease .12s}
-.reader .leaf {opacity:0;transition:opacity .18s ease}
-[data-reading] .reader .leaf {opacity:1;transition:opacity .34s ease .32s}
-[data-reading] :is(.start,.rack) {opacity:0;transition:opacity .3s ease .08s}
-.start,.rack {transition:opacity .32s ease .2s}
+/* Crossfade over the intact shelf. Never fade both layers to the empty bezel. */
+[data-reading] .reader {opacity:1;transition:opacity 245ms ease-in-out 75ms}
+.reader .leaf {opacity:0;transform:translateY(6px);transition:opacity 135ms ease,transform 190ms ease}
+[data-reading] .reader .leaf {opacity:1;transform:none;transition:opacity 185ms ease 145ms,transform 275ms var(--ease) 135ms}
+[data-reading] :is(.start,.rack) {visibility:hidden;transition:visibility 0s 335ms}
+.machine .window:after {transition:opacity .2s}
+[data-reading] .machine .window:after {opacity:0}
 @media(max-width:760px) and (orientation:portrait) {
   .console {height:clamp(143em,68svh,165em)}
   [data-reading] :is(.grip,.base,.sign) {filter:blur(2px)}

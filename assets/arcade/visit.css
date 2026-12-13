@@ -2,7 +2,7 @@
 .switch {--width:110px}
 .switch button,.switch .academic-link {width:var(--width)}
 .switch:before {width:var(--width)}
-.switch .academic-link,.visit-launch,.ticket-actions,.ticket-actions :is(button,a) {
+.switch .academic-link,.visit-launch,.ticket-actions,.ticket-actions button {
   display:flex;align-items:center;justify-content:center;gap:7px;
 }
 .switch .academic-link {font-size:14px;font-weight:600;color:inherit;text-decoration:none;border-radius:32px;height:37px}
@@ -78,23 +78,23 @@ html:has(.souvenir[open]) {overflow:hidden;overscroll-behavior:none}
 }
 .torn.reversed .ticket-stock {transform:rotateY(180deg)}
 .ticket-actions {width:max-content;max-width:100%;flex-wrap:wrap;padding:5px;gap:4px;color:#f9f5ff;border-radius:26px;background:#241d3eec;box-shadow:inset 0 1px #fff5,0 6px 15px #13052744}
-.ticket-actions :is(button,a) {min-height:40px;min-width:40px;padding:0 11px;border-radius:24px;font-weight:650;text-decoration:none;white-space:nowrap}
-.ticket-actions :is(button,a):hover {background:#fff2}
+.ticket-actions button {min-height:40px;min-width:40px;padding:0 11px;border-radius:24px;font-weight:650;text-decoration:none;white-space:nowrap}
+.ticket-actions button:hover {background:#fff2}
 .ticket-actions :is(.take-ticket,.turn-ticket) {background:#ffdf95;color:#452338}
 .ticket-actions :is(.take-ticket,.turn-ticket):hover {background:#ffedc0}
 .ticket-actions :is(.close-ticket,.print-ticket) {padding:0}
-.ticket-actions .save-ticket:not([href]) {opacity:.5;pointer-events:none}
+.ticket-actions .save-ticket:disabled {opacity:.5;pointer-events:none}
 .souvenir.torn .take-ticket,.souvenir:not(.torn) .turn-ticket,.souvenir:not(.saving) .back-ticket,
 .souvenir.saving :is(.take-ticket,.turn-ticket,.ticket-stage) {display:none}
 .souvenir .ticket-image {width:min(95vw,95svh,770px);height:auto;border-radius:12px;box-shadow:0 10px 36px #160e2c66;-webkit-touch-callout:default}
 .souvenir .ticket-image[hidden] {display:none}
-.ticket-note {font-size:13px;color:#f3eeff;margin-top:-8px}
+.ticket-note {max-width:34em;text-wrap:balance;font-size:13px;color:#f3eeff;margin-top:-8px}
 @media (prefers-reduced-motion:reduce){
   .souvenir * {animation:none!important;transition:none!important}
 }
 @media (max-width:375px){
   .ticket-actions {font-size:12px;gap:0}
-  .ticket-actions :is(button,a) {padding:0 6px}
+  .ticket-actions button {padding:0 6px}
   .ticket-actions :is(.close-ticket,.print-ticket) {min-width:36px;padding:0}
 }
 @media(max-height:540px) and (orientation:landscape){

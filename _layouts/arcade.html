@@ -1,15 +1,36 @@
 ---
 layout: null
 ---
+{% assign author = site.author %}
+{% assign prefix = '' %}
+{% if page.academic %}{% assign prefix = '../' %}{% endif %}
 <!doctype html>
-<html lang="en">
+<html lang="en"{% if page.academic %} data-academic data-academic-entry{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#e7dffa">
+  {% if page.academic %}
+  <title>{{ page.title }} · University of Macau</title>
+  <meta name="description" content="Jing Zhang, Ph.D. student at the University of Macau. Publications, research notes and CV in digital circuits, compute-in-memory and computer architecture.">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Person","name":"Jing Zhang","alternateName":"张弪","url":{{ page.url | absolute_url | jsonify }},"image":{{ author.avatar | prepend: '/images/' | absolute_url | jsonify }},"jobTitle":"Ph.D. student","affiliation":{"@type":"CollegeOrUniversity","name":"University of Macau"},"sameAs":[{{ author.googlescholar | jsonify }},{{ author.github | prepend: 'https://github.com/' | jsonify }}]}
+  </script>
+  {% else %}
   <title>Jing Zhang · Juice Station</title>
+  <meta name="description" content="{{ site.description | escape }}">
+  {% endif %}
   <script>
-    function edition(){return location.hash.split('/')[0]==='#pocket'?'pocket':'station'}
+    function academicRoute(){
+      const hash=location.hash.slice(1);
+      if(hash==='academic'||hash.startsWith('academic/'))return hash.slice(9);
+      if('academicEntry' in scene&&!/^(station|pocket)(\/|$)/.test(hash))return hash;
+      return null;
+    }
+    function edition(){
+      const source=academicRoute()!==null?history.state?.device:location.hash.slice(1).split('/')[0];
+      return source==='pocket'?'pocket':'station';
+    }
     function daylight(){
       const h=new Date().getHours();
       return h<5||h>=20?'night':h<10?'dawn':h<17?'day':'sunset';
@@ -21,21 +42,21 @@ layout: null
       const savedLight=localStorage.getItem('juice.light');
       if(['dawn','day','sunset','night'].includes(savedLight))scene.light=savedLight;
     }catch{}
-    if(scene.view==='pocket'&&!location.hash.includes('/'))scene.boot='';
+    document.documentElement.toggleAttribute('data-academic',academicRoute()!==null);
+    if(academicRoute()===null&&scene.view==='pocket'&&!location.hash.includes('/'))scene.boot='';
   </script>
-  <meta name="description" content="{{ site.description | escape }}">
-  <link rel="canonical" href="{{ '/' | absolute_url }}">
-  <link rel="icon" href="images/favicon.svg">
-  <link rel="preload" as="font" href="assets/arcade/pixel.woff2" type="font/woff2" crossorigin>
-  <link rel="preload" as="font" href="assets/arcade/dm-sans.woff2" type="font/woff2" crossorigin>
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="{{ prefix }}images/favicon.svg">
+  <link rel="preload" as="font" href="{{ prefix }}assets/arcade/pixel.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="{{ prefix }}assets/arcade/dm-sans.woff2" type="font/woff2" crossorigin>
   {% assign release = site.time | date: '%s' %}
-  <link rel="stylesheet" href="assets/arcade/juice.css?v={{ release }}">
-  <link rel="stylesheet" href="assets/arcade/shared.css?v={{ release }}">
-  <script defer src="assets/arcade/shared.js?v={{ release }}"></script>
-  <script defer src="assets/arcade/juice.js?v={{ release }}"></script>
+  <link rel="stylesheet" href="{{ prefix }}assets/arcade/juice.css?v={{ release }}">
+  <link rel="stylesheet" href="{{ prefix }}assets/arcade/shared.css?v={{ release }}">
+  <script defer src="{{ prefix }}assets/arcade/shared.js?v={{ release }}"></script>
+  <script defer src="{{ prefix }}assets/arcade/juice.js?v={{ release }}"></script>
 </head>
 <body>
-  {% assign author = site.author %}
+  {% assign papers = site.publications | sort: 'date' | reverse %}
   {% assign sections = 'about,publications,blog,cv,news,contact' | split: ',' %}
   {% assign names = 'About Me,Publications,Blog Posts,Education & CV,News,Contact' | split: ',' %}
   {% assign stock = 'Orange,Blueberry,Cherry,Academic,Pocket,Lemon' | split: ',' %}
@@ -44,10 +65,10 @@ layout: null
   {% capture crown %}<svg aria-hidden="true" class="crown" viewBox="0 0 24 18"><use href="#crown"/></svg>{% endcapture %}
   {% capture splash %}<span class="splash" aria-hidden="true">{{ crown }}<b>Juice</b></span>{% endcapture %}
   {% capture role %}Ph.D. student · <a href="https://www.um.edu.mo/">University of Macau</a>{% endcapture %}
-  {% capture portrait %}<img src="{% if author.avatar == 'mudie.png' %}assets/arcade/mudie.webp{% else %}images/{{ author.avatar | escape }}{% endif %}" alt="{{ author.name | escape }}" fetchpriority="high" decoding="async">{% endcapture %}
+  {% capture portrait %}<img {% if author.avatar == 'mudie.png' %}data-fallback="{{ prefix }}images/mudie.png"{% endif %} src="{{ prefix }}{% if author.avatar == 'mudie.png' %}assets/arcade/mudie.webp{% else %}images/{{ author.avatar | escape }}{% endif %}" alt="{{ author.name | escape }}" fetchpriority="high" decoding="async">{% endcapture %}
   {% capture identity %}<div class="hud">{{ portrait }}<div><h1>Jing Zhang</h1><p>{{ role }}</p></div></div>{% endcapture %}
   <header>
-    <button class="home" aria-label="Home"><span class="pad-only"><svg class="i" aria-hidden="true"><use href="#pad"/></svg> Juice Pocket</span><span class="vend-only"><svg class="i" aria-hidden="true"><use href="#machine"/></svg> Juice Station</span></button>
+    <button class="home" aria-label="Home"><span class="pad-only"><svg class="i" aria-hidden="true"><use href="#pad"/></svg> Juice Pocket</span><span class="vend-only"><svg class="i" aria-hidden="true"><use href="#machine"/></svg> Juice Station</span><span class="academic-only"><svg class="i" aria-hidden="true"><use href="#sheet"/></svg> Academic View</span></button>
     <nav class="social" aria-label="Profile links">
       <label class="lighting" title="Scene lighting">
         <svg aria-hidden="true" class="i"><use href="#sky"/></svg>
@@ -68,6 +89,7 @@ layout: null
     <section class="console pad-only" aria-label="Juice Pocket">
       <div class="lcd">
         <div class="pixels">
+          <img class="panorama" src="{{ prefix }}assets/arcade/pixel.webp" data-fallback="{{ prefix }}assets/arcade/pixel.jpg" alt="" draggable="false">
           <canvas class="scenery" aria-hidden="true"></canvas>
           <div class="glints" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <div class="start">
@@ -109,6 +131,7 @@ layout: null
     <section class="machine vend-only" aria-label="Juice Station">
       <div class="shell">
         <div class="sign">
+          <img class="panorama" src="{{ prefix }}assets/arcade/bay.webp" data-fallback="{{ prefix }}assets/arcade/bay.jpg" alt="" draggable="false" fetchpriority="high">
           <canvas class="scenery" aria-hidden="true"></canvas>
           <div class="badge-faces">
             <div class="hud">
@@ -128,8 +151,8 @@ layout: null
             {% for flavor in stock %}
               {% assign slot = forloop.index0 %}
               {% if flavor == 'Academic' %}
-              <a class="product book-slot" data-slot="{{ slot }}" href="academic/" aria-label="Open Academic View">
-                <span class="bay" aria-hidden="true">{% include arcade/book.svg %}</span>
+              <a class="product sheet-slot" data-slot="{{ slot }}" href="{{ prefix }}academic/" aria-label="Open Academic View">
+                <span class="bay" aria-hidden="true">{% include arcade/sheet.svg %}</span>
                 <span class="key"><i></i>Academic View</span>
               </a>
               {% elsif flavor == 'Pocket' %}
@@ -196,16 +219,18 @@ layout: null
         </aside>
       </div>
     </section>
+    {% include arcade/academic.html %}
   </main>
   <div class="under">
     <div class="hints"></div>
+    <div class="academic-only hints-paper"><span><svg class="i" aria-hidden="true"><use href="#down"/></svg> Scroll to read</span><span><kbd>Esc</kbd> Back</span></div>
     <nav class="switch" aria-label="Switch device">
       <button data-mode="station"><svg class="i" aria-hidden="true"><use href="#machine"/></svg>Station</button>
       <button data-mode="pocket"><svg class="i" aria-hidden="true"><use href="#pad"/></svg>Pocket</button>
-      <a class="academic-link" href="academic/" aria-label="Academic View" title="Academic View"><svg class="i" aria-hidden="true"><use href="#book"/></svg>Academic</a>
+      <a class="academic-link" href="{{ prefix }}academic/" aria-label="Academic View" title="Academic View"><svg class="i" aria-hidden="true"><use href="#sheet"/></svg>Academic</a>
     </nav>
   </div>
-  <div class="bonus" aria-hidden="true" hidden>{{ crown }}<span>Juice King</span></div>
+  <div class="bonus" aria-hidden="true" hidden>{{ crown }}<span>King of Juice</span></div>
   <div class="sr" role="status" id="notice"></div>
   <section class="reader" aria-labelledby="title" hidden>
     <div class="tools">
@@ -220,14 +245,16 @@ layout: null
     <div class="meter"><div></div></div>
     <div class="leaf"></div>
   </section>
-  <template id="profile-source">{{ content }}</template>
+  <template id="profile-source">{% include arcade/profile.html %}</template>
   {% include arcade/library.html %}
+  {% unless page.academic %}
   <noscript>
     <style>main,.under {display:none} .fallback {max-width:42rem;margin:auto;padding:1rem}</style>
-    <div class="fallback">{{ content }}
+    <div class="fallback">{% include arcade/profile.html %}
       <nav><a href="publications/">Publications</a> · <a href="year-archive/">Blog Posts</a> · <a href="cv/">CV</a></nav>
     </div>
   </noscript>
+  {% endunless %}
   {% include arcade/visit.html %}
 </body>
 </html>

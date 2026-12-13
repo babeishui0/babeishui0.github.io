@@ -164,10 +164,16 @@ const transfer=(()=>{
   }
   return {change,reset,running};
 })();
-all('[data-mode]').forEach(b=>b.onclick=()=>transfer.change(b.dataset.mode));
+all('[data-mode]').forEach(b=>b.onclick=()=>{
+  if(root.hasAttribute('data-academic'))return academic.exit(b.dataset.mode);
+  sheetMotion.finish();
+  transfer.change(b.dataset.mode);
+});
 function navigate(){
+  if(academic.sync())return;
   const mode=edition();
   if(active===mode&&!location.hash.includes('/')&&!current)return;
+  sheetMotion.finish();
   transfer.reset();
   if(mode!==active&&!current&&!pending&&!location.hash.includes('/'))transfer.change(mode,true);
   else render();
@@ -208,7 +214,7 @@ for(const button of all('[data-dir]')){
 }
 let bonusTimer;
 function bonus(){
-  if(current||pending||transfer.running()||visit.isOpen())return;
+  if(current||pending||transfer.running()||visit.isOpen()||root.hasAttribute('data-sheet-motion'))return;
   const badge=one('.bonus');
   clearTimeout(bonusTimer);
   badge.hidden=false;
@@ -216,16 +222,17 @@ function bonus(){
     for(const a of badge.getAnimations())a.cancel();
     badge.animate([{transform:'translateY(10px) scale(.75)',opacity:0},{transform:'translateY(-8px) scale(1)',opacity:1,offset:.2},{transform:'translateY(-12px)',opacity:1,offset:.8},{transform:'translateY(-22px)',opacity:0}],{duration:1550,fill:'both'});
   }
-  one('#notice').textContent='Juice King!';
+  one('#notice').textContent='King of Juice!';
   music.cue('bonus');
   bonusTimer=setTimeout(()=>badge.hidden=true,1550);
 }
 all('.secret').forEach(b=>b.onclick=bonus);
 let sequence='';
 window.addEventListener('keydown',e=>{
-  if(visit.isOpen()||current||e.repeat||e.metaKey||e.ctrlKey||e.altKey||e.target.matches('select,textarea'))return;
+  if(root.hasAttribute('data-academic')||visit.isOpen()||current||e.repeat||e.metaKey||e.ctrlKey||e.altKey||e.target.matches('select,textarea'))return;
   sequence=(sequence+e.key.toLowerCase()).slice(-5);
   if(sequence==='juice')bonus();
 });
 render();
+academic.sync(true);
 if(root.hasAttribute('data-boot'))boot();

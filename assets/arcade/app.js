@@ -175,7 +175,7 @@ function stock(i){
   one('.tray').replaceChildren(tin);
 }
 function vend(i){
-  if(pending||page>=0||active!=='station'||root.hasAttribute('data-transfer'))return;
+  if(pending||page>=0||active!=='station'||root.matches('[data-transfer],[data-sheet-motion],[data-lens]'))return;
   select(i);
   if(products[i].matches('a')){products[i].click();return}
   const device=products[i].dataset.device;
@@ -190,7 +190,7 @@ function vend(i){
   pending=setTimeout(()=>{
     pending=null;
     go('station',ids[i]);
-  },560);
+  },330);
 }
 one('.tray').addEventListener('animationstart',e=>{if(e.animationName==='deliver')music.cue('drop')});
 function randomCan(){
@@ -285,7 +285,7 @@ function openPage(doc,old,step){
   updateMeter();
   music.cue(old?'move':'open');
 }
-function closePage(previous,changed){
+function closePage(previous,immediate){
   observer.disconnect();
   const target=receiptSource||(active==='pocket'?menu[previous]:
     products[previous].dataset.device?one('.feed'):products[previous]);
@@ -294,8 +294,7 @@ function closePage(previous,changed){
     leaf.replaceChildren();
     pane=null;
   };
-  if(changed){
-    root.removeAttribute('data-reading');
+  if(immediate){
     camera.release();
     clear();
   }else{
@@ -305,10 +304,11 @@ function closePage(previous,changed){
 }
 function render(){
   const mode=edition();
-  const path=location.hash.split('/').slice(1).join('/');
+  const sheet=academicRoute()!==null;
+  const path=sheet?'':location.hash.split('/').slice(1).join('/');
   const next=pages.get(path);
   const index=next?ids.indexOf(path.split('/')[0]):-1;
-  if(mode===active&&next===current)return;
+  if(mode===active&&next===current&&!(sheet&&root.hasAttribute('data-lens')))return;
   const changed=active!==mode;
   const old=current;
   const depth=history.state?.depth??(next?(next.group==='section'?1:2):0);
@@ -318,10 +318,10 @@ function render(){
   if(old){
     remember(old);
     bookmarks.save(old);
-    if(changed||!next)closePage(page,changed);
+    if(changed||!next)closePage(page,changed||sheet);
   }
   if(changed||!next||pending)clearOrder();
-  if(changed&&!old&&root.hasAttribute('data-lens')){
+  if((changed||sheet)&&!old&&root.hasAttribute('data-lens')){
     camera.release();
     leaf.replaceChildren();
     pane=null;
@@ -330,7 +330,7 @@ function render(){
   page=index;
   current=next;
   root.dataset.view=mode;
-  visit.record(mode,next?.path);
+  if(!sheet)visit.record(mode,next?.path);
   if(changed)window.scrollTo({top:0,behavior:'instant'});
   select(next?index:cursor[mode]);
   if(!next&&mode==='station')one('.led').textContent='Select item';
@@ -350,6 +350,7 @@ function render(){
 // Only siblings replace the current entry. Opening a child creates a step
 // so browser Back follows the same trail as the on-screen return key.
 function go(mode,path='',replace=false,step=1,up=false){
+  sheetMotion.finish();
   const hash='#'+mode+(path?'/'+path:'');
   if(hash===location.hash)return;
   direction=step;
@@ -371,6 +372,7 @@ function go(mode,path='',replace=false,step=1,up=false){
 function back(){
   if(pending){clearOrder();return}
   if(!current){
+    if(root.hasAttribute('data-lens'))return;
     if(active==='pocket')transfer.change('station');
     else select(0,true);
     return;
@@ -425,7 +427,11 @@ leaf.addEventListener('click',async e=>{
 });
 function showPressed(key){if(active==='pocket')press(one(key))}
 
-one('.home').onclick=()=>current||pending?back():select(0,true);
+one('.home').onclick=()=>{
+  if(root.hasAttribute('data-academic'))return academic.exit();
+  if(current||pending)back();
+  else select(0,true);
+};
 menu.forEach((b,i)=>{
   b.onclick=()=>{press(one('.a'));go('pocket',ids[i])};
 });
@@ -448,9 +454,9 @@ one('.prev').onclick=()=>move('left');
 one('.next').onclick=()=>move('right');
 
 window.addEventListener('keydown',e=>{
-  if(visit.isOpen())return;
+  if(visit.isOpen()||root.hasAttribute('data-academic'))return;
   if(e.metaKey||e.ctrlKey||e.altKey||e.defaultPrevented||e.target.matches('select'))return;
-  if(root.hasAttribute('data-transfer'))return;
+  if(root.matches('[data-transfer],[data-sheet-motion],[data-lens]:not([data-reading])'))return;
   const k=e.key.toLowerCase();
   if(e.target.matches('textarea')&&k!=='escape')return;
   if(k.startsWith('arrow')){
