@@ -1,0 +1,67 @@
+.about-head {margin-bottom:1.18em}
+.about-head img,.contact-card img {border-radius:24%;box-shadow:0 4px 0 #100d24ab}
+.page .about-head small,.page .contact-card .person small {display:block;margin:.28em 0 0;font-weight:450;color:var(--soft)}
+.page .shortcut {margin-top:.4em}
+.timeline {position:relative;margin:1em auto 1.5em;padding-left:1.5em}
+.timeline:before {content:"";position:absolute;inset:.6em auto .25em .25em;width:2px;background:linear-gradient(#92ecc8,#a694df 65%,transparent)}
+.timeline .entry {position:relative;margin-bottom:.9em;padding-bottom:1em;color:var(--soft);font-size:.97em}
+.timeline .entry b {color:white;line-height:1.25}
+.timeline .entry:before {
+  content:"";position:absolute;top:.2em;left:-1.55em;width:.58em;aspect-ratio:1;
+  border:.18em solid #2b2445;box-shadow:0 0 0 1px #afa1df;background:#bd9cea;
+}
+.timeline .entry:first-child:before {background:#71f4b8;box-shadow:0 0 13px #52ffb895}
+.page .cartridge {
+  width:5.4em;aspect-ratio:.94;display:grid;grid-template-rows:1fr auto;
+  flex:none;border-radius:.44em;padding:.63em .53em 0;
+  background:linear-gradient(114deg,#c2c3ed,#9085ae 67%,#6f6690);
+  box-shadow:inset 1px 2px 2px #e1dffd,0 3px #645982,0 7px 0 #160f2d;
+  transition:translate .28s var(--ease),rotate .35s var(--ease);
+}
+.cartridge span {display:grid;justify-items:center;align-content:center;border-radius:.23em;background:linear-gradient(125deg,#154064,#3873af);box-shadow:0 -2px 1px #51466d,0 1px #eee4ff99;font:1.01em Pixel;letter-spacing:-.09em}
+.cartridge .i {width:1.76em;height:1.76em;margin-bottom:.24em;color:#95f3f7}
+.research:nth-child(even) .cartridge span {background:linear-gradient(125deg,#3d2670,#9a599f)}
+.research:nth-child(even) .cartridge .i {color:#ffbe96}
+.cartridge i {height:.5em;margin:.54em .27em 0;background:repeating-linear-gradient(90deg,#4d3755 0 .1em,#ffca81 .1em .3em);box-shadow:0 0 0 .13em #5e526f}
+.record:hover .cartridge,.record:hover .diary {translate:0 -3px;rotate:-4deg}
+.page .journal {position:relative;align-items:center;padding:1.22em .6em 1.22em 1.6em!important;border-bottom:1px dashed #ffffff50}
+.journal:before {content:"";position:absolute;left:0;top:16%;bottom:16%;width:10px;background:radial-gradient(circle,#b0a5cc 0 2px,#130e2c 2.5px 4px,transparent 4.5px) 0 0/10px 21px}
+.diary {
+  display:grid;align-content:center;justify-items:center;flex:none;gap:.28em;
+  font:1em Pixel;line-height:1;width:4.2em;padding:.8em .2em;border-radius:.4em;
+  color:#ffe8bd;background:#fbb5bf15;border-left:3px solid #ec98ae;
+  transition:translate .28s var(--ease),rotate .35s var(--ease);
+}
+.diary b {font-size:.82em;color:#ffb1c7}
+.diary .sprite {margin-bottom:.28em}
+.post-content {margin:1.4em 0;padding:1.2em 0 1.2em 1.25em;border-left:2px solid #f6a78d;background:repeating-linear-gradient(transparent 0 1.8em,#d5b5ff12 1.8em calc(1.8em + 1px))}
+.post-content p:last-child {margin-bottom:0}
+.contact-card {
+  display:flex;gap:1em;align-items:center;justify-content:space-between;
+  padding:1.35em;background:linear-gradient(98deg,#261c42f9,#291940be),var(--station-scene) 50%/cover;
+  box-shadow:inset 0 1px #fff5,0 3px 9px #170e2d52;border-radius:1.15em;
+}
+[data-view=pocket] .contact-card {background-image:linear-gradient(98deg,#181b37fa,#1e2144bd),var(--pocket-scene)}
+.contact-card .out {margin-top:1em}
+.contact-card .person {font-size:1.15em}
+.scan {display:grid;justify-items:center;gap:.5em;font-size:.9em}
+.card-code {width:9.5em;height:9.5em;border-radius:6px}
+.page .scan small {margin:0}
+@container(max-width:540px){
+  .contact-card {padding:1em;gap:.66em}
+  .contact-card .person {flex-direction:column;align-items:start;font-size:1em}
+  .contact-card .person img {height:2.4em}
+  .contact-card .out {font-size:.78em;padding:7px 8px}
+  .card-code {width:7.9em;height:7.9em}
+  .cartridge {font-size:.74em}
+  .page .journal {padding:1em 0 1em .9em!important}
+  .diary {font-size:.83em}
+  .page .record>.i {display:none}
+  .page .listing b {word-break:break-word;font-size:1.03em}
+  .page .listing {min-width:0}
+}
+@container(max-width:335px){
+  .contact-card {display:grid;justify-items:center;justify-content:center}
+  .contact-card .person {flex-direction:row}
+  .page .cartridge,.diary {display:none}
+}

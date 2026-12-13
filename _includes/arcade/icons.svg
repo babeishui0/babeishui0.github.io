@@ -45,12 +45,6 @@
     <path fill="#f44d60" d="M2 5h16v4h-2v2h-2v2H6v-2H4V9H2z"/>
     <path fill="#512650" d="M5 7h1v2H5zm4 2h1v2H9zm5-2h1v2h-1z"/>
   </symbol>
-  <symbol id="fruit4" viewBox="0 0 20 20">
-    <path fill="#42692b" d="M10 6V2h2v1h4v1h-4v2zM9 5H4V4H2V1h5v1h2z"/>
-    <path fill="#512783" d="M4 5h12v1h2v5h-2v3h-3v3h-2v2H8v-2H6v-3H4v-3H2V6h2z"/>
-    <path fill="#a868ee" d="M3 6h4v4H3zm5 0h4v4H8zm5 0h4v4h-4zm-8 5h4v3H5zm6 0h4v3h-4zm-3 4h4v2H8z"/>
-    <path fill="#f8d8ff" d="M4 6h2v1H4zm5 0h2v1H9zm-3 5h2v1H6z"/>
-  </symbol>
   <symbol id="fruit5" viewBox="0 0 20 20">
     <path fill="#a55912" d="M13 3h5v6h-1v3h-2v2h-2v2H9v1H3v-5h1V8h2V6h3V4h4z"/>
     <path fill="#ffdd2b" d="M14 4h3v5h-1v2h-2v2h-2v2H8v1H4v-4h1V8h2V7h2V5h5z"/>

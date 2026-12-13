@@ -11,8 +11,8 @@
 [data-reading] .under,[data-reading] header {opacity:0;pointer-events:none}
 
 /* Keep the actual bezel, reflections and plastic case in the shot. */
-.grip,.device-label,.sign,.base,.vents {transition:filter .52s ease}
-[data-reading] :is(.grip,.device-label,.base,.vents,.sign) {filter:blur(2.8px) saturate(.84)}
+.grip,.device-label,.sign,.base,.printer {transition:filter .52s ease}
+[data-reading] :is(.grip,.device-label,.base,.printer,.sign) {filter:blur(2.8px) saturate(.84)}
 [data-reading] :is(.grip,.base):is(:hover,:focus-within) {filter:none;transition-duration:.22s}
 [data-reading] .machine .sign {filter:blur(3.4px) saturate(.8) brightness(.94)}
 [data-reading] :is(.grip,.base) {cursor:default}
@@ -42,12 +42,10 @@
 .start,.rack {transition:opacity .25s .23s}
 @media(max-width:760px) and (orientation:portrait) {
   .console {height:clamp(143em,68svh,165em)}
-  .machine .window {height:clamp(52em,44svh,62em)}
   [data-reading] :is(.grip,.base,.sign) {filter:blur(2px)}
 }
 @media(orientation:landscape) and (max-height:540px) {
   .console {font-size:min(.93vw,1.48svh)}
-  .machine {font-size:min(1.1vw,1.18svh)}
   body {gap:9px;padding-block:8px}
   .home span {font-size:14px}
   .social a {width:30px;height:28px}

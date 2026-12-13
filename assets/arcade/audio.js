@@ -3,6 +3,8 @@ const music = (() => {
   const switches = document.querySelectorAll('.play');
   const chords = [[50,57,60,65,69],[43,55,59,64,69],[48,55,59,62,64],[45,52,55,59,64]];
   const motif = [76,0,72,0,0,69,72,0, 71,0,0,67,0,0,64,0, 67,0,71,0,74,0,0,76, 72,0,0,71,0,64,67,0];
+  const pocketChords=[[48,55,59,62,64],[45,52,55,60,64],[41,48,52,57,60],[43,50,53,57,62]];
+  const pocketMelody=[72,0,76,0,79,83,0,76, 81,0,0,76,72,0,71,0, 69,72,76,0,79,0,0,76, 74,0,71,0,67,0,71,0];
   let ctx, master, timer, beat, start, active = false;
   const step = 60 / 85 / 2;
   function note(pitch, when, length, level, wave) {
@@ -20,11 +22,14 @@ const music = (() => {
   function schedule() {
     if (start < ctx.currentTime - step) start = ctx.currentTime + .06;
     while (start < ctx.currentTime+.24) {
-      const chord = chords[Math.floor(beat/8)%4];
+      const pocket=document.documentElement.dataset.view==='pocket';
+      const chord = (pocket?pocketChords:chords)[Math.floor(beat/8)%4];
+      const melody=(pocket?pocketMelody:motif)[beat%32];
       if (beat%8 === 0) chord.forEach((key,i)=>note(key,start+.018*i,3.2,.1,'sine'));
       if (beat%8 === 0 || beat%8 === 5) note(chord[0]-12,start,1,.17,'sine');
-      if (motif[beat%32]) note(motif[beat%32],start,1.25,.064,'triangle');
-      start+=step;
+      if (melody) note(melody,start,pocket?.39:1.25,pocket?.033:.064,pocket?'square':'triangle');
+      if (!pocket&&beat%4===2)note(89,start,.065,.035,'triangle');
+      start+=pocket?(beat%2?.32:.5):step;
       beat++;
     }
   }
@@ -48,8 +53,9 @@ const music = (() => {
   }
   function cue(kind) {
     if (!active || !ctx || ctx.state!=='running') return;
-    const seq={move:[74],open:[72,79],back:[67,60],vend:[60,67,72,76],zoom:[74,77]}[kind];
-    seq.forEach((pitch,i)=>note(pitch,ctx.currentTime+.01+i*.067,.14,.078,'triangle'));
+    const seq={move:[74],open:[72,79],back:[67,60],vend:[60,67,72,76],zoom:[74,77],boot:[60,64,67,79],bonus:[72,76,79,84,88,91],paper:[47,50],drop:[42,36]}[kind];
+    const click=kind==='paper'||kind==='drop';
+    seq.forEach((pitch,i)=>note(pitch,ctx.currentTime+.01+i*(click?.04:.067),click?.075:.14,click?.09:.078,kind==='boot'?'square':'triangle'));
   }
   async function toggle() {
     if (active) return stop();

@@ -1,0 +1,290 @@
+/* Ambient light and the two photographic lightboxes */
+:root {
+  --sky-top:#f9dcdf;--sky-bottom:#b9abe5;--glow:#ffd28a;
+  --scene-grade:saturate(1.1);--ambient:#291e42;--key-bg:#594681;
+  --station-shade:linear-gradient(95deg,#201748cc 0%,#291c53ad 34%,#241c4b5a 58%,transparent 75%);
+}
+[data-light=dawn] {
+  --sky-top:#c7e2fc;--sky-bottom:#f7c9ca;--glow:#fff3ce;
+  --scene-grade:hue-rotate(-13deg) saturate(.86) brightness(1.14);
+}
+[data-light=day] {
+  --sky-top:#b9def7;--sky-bottom:#c3deef;--glow:#fffbd8;
+  --scene-grade:brightness(1.15) saturate(1.16) hue-rotate(-24deg);
+}
+[data-light=night] {
+  --sky-top:#181936;--sky-bottom:#242045;--glow:#755c99;--ambient:#ffeffa;
+  --key-bg:#65568e;--scene-grade:brightness(.68) saturate(1.35) hue-rotate(-32deg);
+  --plastic:linear-gradient(135deg,#fffbfa,#e0dff1 31%,#d3cfe3 78%,#c2b9d0);
+}
+[data-light=night][data-view=pocket] {--sky-top:#0d1631;--sky-bottom:#222144;--glow:#424d93}
+body:before,body:after {
+  background:radial-gradient(ellipse at 50% 65%,var(--glow),transparent 66%),
+    linear-gradient(148deg,var(--sky-top),var(--sky-bottom) 87%);
+}
+body:after {background:radial-gradient(ellipse at 42% 60%,var(--glow),transparent 72%)}
+header,.hints {color:var(--ambient)}
+.hints b {background:var(--key-bg)}
+[data-light=night] .switch {background:#393459c4;color:#fff7ff;border-color:#9988ab66}
+.switch button[aria-pressed=true] {color:#352549}
+[data-light=night] .switch button[aria-pressed=false] {color:#eee1ff;opacity:1}
+[data-light=night] .social a:hover {background:#ffffff20}
+.lighting {
+  display:flex;align-items:center;gap:6px;position:relative;padding:6px 11px;
+  margin-right:10px;border-radius:24px;border:1px solid #fff6;background:#ffffff20;
+}
+.lighting .i {width:17px;height:17px}
+.lighting select {
+  appearance:none;-webkit-appearance:none;border:0;cursor:pointer;background:none;
+  color:inherit;padding:0 10px 0 23px;margin-left:-23px;
+  width:79px;font:600 13px DM;text-align:left;
+}
+.lighting option {background:#fff;color:#241735}
+.lighting:after {content:"";position:absolute;right:12px;width:5px;height:5px;rotate:45deg;border:solid currentColor;border-width:0 1.5px 1.5px 0;pointer-events:none}
+.lighting select:focus-visible {outline:2px solid currentColor;outline-offset:4px;border-radius:6px}
+.sign,.pixels {background:#342857;isolation:isolate}
+.sign:before,.pixels:before,.scenery {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sign:before,.pixels:before {content:"";z-index:-3;filter:var(--scene-grade);transition:filter .7s}
+.sign:before {background:var(--station-scene) 50% 55%/cover}
+.pixels:before {background:var(--pocket-scene) center/cover}
+.scenery {image-rendering:pixelated;z-index:-2}
+.sign:after {background:var(--station-shade);box-shadow:inset 0 0 1em #100d31bb,inset 0 0 0 .35em #2e2741;z-index:-1}
+.pixels:after {background:linear-gradient(100deg,#1a1349ae,#170c3b36 57%,transparent 80%),repeating-linear-gradient(#0b07310b 0 1px,transparent 1px 3px);z-index:-1;box-shadow:inset 0 0 1.1em .2em #0d091da6}
+[data-light=night] .sign:before {filter:brightness(.67) saturate(1.24) hue-rotate(-28deg)}
+[data-light=night] .sign:after {background:linear-gradient(90deg,#17143877,#10134564 48%,#15114520 74%,#ffd07216)}
+[data-light=night] .pixels:after {background:linear-gradient(110deg,#150d39ad,#1d1c6755 58%,#08175d22)}
+.crown,.sprite {shape-rendering:crispEdges;pointer-events:none}
+.crown {width:1.3em;height:1em;display:inline-block;vertical-align:middle}
+.sprite {height:1.25em;width:1.25em;flex:none;filter:drop-shadow(0 2px #1c114483)}
+
+/* The two faces occupy the same piece of glass. */
+.sign {perspective:1000px;cursor:pointer;user-select:none}
+.badge-faces {
+  width:100%;position:relative;display:grid;align-items:center;transform-style:preserve-3d;
+  transition:transform .65s cubic-bezier(.32,.03,.2,1);
+}
+.sign.flipped .badge-faces {transform:rotateX(180deg)}
+.sign .hud,.credentials {grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.sign .hud {width:100%;gap:2.45em}
+.sign .hud img {height:10.9em;width:10.9em;flex:none}
+.sign .hud h1 {font-size:3.85em}
+.sign .hud p {font-size:max(14px,1.87em);margin-top:.31em}
+.fields {display:flex;gap:.48em;flex-wrap:wrap;font-size:max(11px,1.34em);margin-top:.77em;font-weight:580}
+.fields span {
+  display:block;padding:.28em .73em;border-radius:.65em;background:#1a133e96;
+  box-shadow:inset 0 0 0 1px #fff5,inset 0 1px 3px #fff2;text-shadow:0 1px 2px #1e133f;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.credentials {
+  transform:rotateX(180deg);display:grid;align-items:start;width:78%;
+  grid-template-columns:1fr 1.55fr 1fr;font-size:max(12px,1.5em);line-height:1.36;gap:1em;
+  background:#221b49aa;padding:.95em 1.25em;border:1px solid #ffffff44;border-radius:1em;
+}
+.credentials .entry {margin:0;padding:0;border:0}
+.credentials small {font:1em Pixel;color:#ffe38e}
+.credentials b {font-size:1.06em;margin:.25em 0}
+.flip {
+  position:absolute;right:1.25em;bottom:1.15em;padding:.42em;font-size:max(13px,1.58em);border-radius:50%;
+  background:#21143e91;border:1px solid #ffffff70;display:grid;place-items:center;color:#fff;
+}
+.flip .i {transition:rotate .5s}
+.flip[aria-pressed=true] .i {rotate:180deg}
+.flip:hover {background:#342754}
+.serial {position:absolute;bottom:.48em;left:5.9em;font:1.06em Pixel;color:#76697f;text-shadow:0 1px white;letter-spacing:.08em}
+.shell:before,.shell:after {
+  content:"";position:absolute;top:50%;width:.86em;height:.86em;border-radius:50%;
+  background:linear-gradient(135deg,#dad9e1 40%,#8a7e97 42% 55%,#cdc5ce 57%);
+  box-shadow:inset 0 1px 2px #90879a,0 1px white;
+}
+.shell:before {left:.87em}
+.shell:after {right:.87em}
+.panel .coin {
+  position:relative;width:1.35em;height:2.4em;border-radius:.46em;font-size:1.8em;
+  background:linear-gradient(110deg,#a9a3b3,#fcf8fc 38%,#c3bbc8 62%,#e6e2e9);
+  box-shadow:inset 0 .06em .1em #fff,0 .09em .04em #9b91ad,0 0 0 1px #a9a3b8;
+}
+.coin i {position:absolute;inset:17% 39%;background:#2e263b;border-radius:.2em;box-shadow:0 1px 1px white,inset 1px 1px #171326}
+.coin:hover {filter:sepia(.48)}
+.window:after {background:linear-gradient(112deg,transparent 25%,#ffffff15 25% 33%,transparent 33% 68%,#ffffff16 68% 71%,transparent 71%);box-shadow:inset 0 0 .75em #0d0822}
+.key i {transition:background .12s,box-shadow .12s}
+.ordered .key i {animation:blink .17s steps(2) 5}
+@keyframes blink {50% {background:#fff8b2;box-shadow:0 0 9px #ff5e17}}
+.flavor0 {--art:repeating-conic-gradient(from 8deg at 60% 60%,#ffeb9b88 0 10deg,transparent 10deg 23deg)}
+.flavor1 {--art:radial-gradient(circle at 1em 1em,#b8ecff9e 0 .39em,transparent .41em) 0 0/2em 2em}
+.flavor2 {--art:repeating-linear-gradient(125deg,#fff1e854 0 .48em,transparent .5em 1.5em)}
+.flavor3 {--art:repeating-linear-gradient(78deg,#00615538 0 .42em,transparent .46em 1.36em)}
+.flavor5 {--art:conic-gradient(from 45deg,#fff79a77 25%,transparent 0 50%,#fff79a77 0 75%,transparent 0) 0 0/2.4em 2.4em}
+.tin {isolation:isolate;box-shadow:inset 0 -.6em .7em #56223b52,inset 0 .45em .25em #fff8,.4em .3em .58em #32224959}
+.tin .pattern {
+  position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  background:linear-gradient(90deg,#29113838,#fffa 11%,transparent 28% 78%,#fffa 85%,#19083344),var(--art);
+}
+.tin .crown {height:1.6em;width:2.3em;margin:0 0 -.42em;z-index:1;rotate:-7deg;filter:drop-shadow(0 .12em #fff7)}
+.tin b {font-size:2.95em;text-shadow:0 .06em var(--label),0 0 .11em var(--label)}
+.tin .i {width:5.35em;height:5.35em;margin:.12em 0;filter:drop-shadow(.14em .18em #fff9)}
+.tin small {font-weight:800;font-size:.85em;letter-spacing:.01em;background:#fff9dfdc}
+.product.ordered .reserve {transform:translateX(-56%)}
+.dispensing .tray {animation:deliver .55s .34s both}
+.dispensing .tray .tin {animation:roll-in .53s .36s both}
+@keyframes roll-in {
+  0% {transform:translateY(-5.7em) rotate(-60deg)}
+  60% {transform:translateY(.65em) rotate(7deg)}
+  82% {transform:translateY(-.34em) rotate(-3deg)}
+  100% {transform:translateY(0) rotate(0)}
+}
+.printing .feed .i {animation:feed-paper .18s steps(3) infinite alternate}
+@keyframes feed-paper {to {translate:0 3px}}
+.receipt {transition:filter .28s}
+.printing .receipt {filter:drop-shadow(.14em 1.2em .89em #30193247)}
+.paper:after {box-shadow:inset 1px 0 #fff8,inset -1px 0 #5f3b301a;background:repeating-linear-gradient(#58413707 0 1px,transparent 1px 3px),linear-gradient(177deg,transparent 78%,#f9f3e927 87%,#98482214 94%,#fff9 98%)}
+
+/* LCD, controls and boot sequence */
+.console .save {width:27.1em}
+.save button {gap:.6em;padding:0 .56em;line-height:1.85}
+.save .sprite {width:1.25em;height:1.25em;margin-left:-.12em}
+.pixels[data-highlight=publications] {--tint:#6ebcff}
+.pixels[data-highlight=blog] {--tint:#ff8ca8}
+.pixels[data-highlight=cv] {--tint:#66e5b7}
+.pixels[data-highlight=news] {--tint:#c990ff}
+.pixels[data-highlight=contact] {--tint:#ffe394}
+.pixels .glints i {background:var(--tint,#ffe7b5)}
+.pixels .glints:before {content:"";position:absolute;inset:0;box-shadow:inset 0 0 3.2em var(--tint,#ef9071);opacity:.27;transition:box-shadow .4s}
+.save [aria-current=true] .sprite {filter:drop-shadow(0 1px 1px #30162880);animation:icon-in .42s var(--ease)}
+@keyframes icon-in {from {transform:translateY(-4px) rotate(-10deg)}}
+.resume {
+  position:absolute;right:1.65em;bottom:3.3em;display:flex;gap:.42em;align-items:center;
+  font:600 1.53em DM;padding:.55em .83em;border-radius:1em;color:white;border:1px solid #fff7;
+  background:#201541b8;box-shadow:0 .2em #1d103b7a;
+}
+.resume:hover {background:#4f376a}
+.level {bottom:1.7em}
+.device-label .crown {width:1.5em;height:1.17em;vertical-align:-.12em}
+.device-label {white-space:nowrap}
+.device-label:hover .crown {translate:0 -2px}
+.dpad button {touch-action:none;transition:color .1s,translate .08s}
+.dpad,.action button {transition:translate .15s var(--ease),filter .15s}
+.boot {
+  position:absolute;inset:0;display:none;pointer-events:none;
+  align-items:center;justify-content:center;flex-direction:column;background:#21193b;
+}
+[data-boot] .boot {display:flex;animation:boot-screen 1.36s both}
+.boot .crown {width:7.3em;height:5.5em;animation:crown-enter .6s steps(8) .09s both}
+.boot span {font:7.2em/.98 Sign;text-shadow:0 .06em #e26040;animation:word-enter .4s .33s var(--ease) both}
+.boot b {font:1.6em Pixel;letter-spacing:.4em;margin:.58em 0 .74em .4em;color:#ffce82;animation:word-enter .4s .46s both}
+.boot i {width:13em;height:.55em;background:#ffeeba;transform-origin:left;animation:boot-line .66s steps(12) .33s both}
+@keyframes boot-screen {0% {clip-path:inset(49.6% 44%);background:#ffefc3} 14% {clip-path:inset(0);background:#21193b} 76% {opacity:1} 100% {opacity:0}}
+@keyframes crown-enter {0% {transform:translateY(-65%) scale(.25);opacity:0} 65% {transform:translateY(12%) scale(1.1)} 100% {transform:none;opacity:1}}
+@keyframes word-enter {from {opacity:0;transform:translateY(9px)}}
+@keyframes boot-line {from {transform:scaleX(0)}}
+[data-boot] .pixels {animation:none}
+[data-boot] .start {animation:reveal .3s 1s both}
+@keyframes reveal {from {opacity:0}}
+/* The shelf model and the full console share their casing, controls and title screen. */
+.pocket-slot .bay {container-type:size}
+.mini {
+  flex:none;pointer-events:none;font-size:.2em;font-size:min(.845cqw,1.79cqh);
+  transition:translate .4s var(--ease);margin-bottom:1.65em;
+}
+.mini .power i {box-shadow:0 0 1em #2bac89}
+.mini .speaker {width:3.5em;height:3.5em;border-radius:50%;background:#d2cddd;box-shadow:inset 0 -.4em #a59bb7}
+.mini .action span {display:grid;place-items:center}
+.mini .preview {
+  display:block;position:relative;overflow:hidden;width:100%;height:100%;
+  border-radius:1.75em;background:#342857;isolation:isolate;
+}
+.preview:before {
+  content:"";position:absolute;inset:0;background:var(--pocket-scene) center/cover;
+  filter:var(--scene-grade);z-index:-1;
+}
+.splash {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;position:absolute;inset:0;
+  background:linear-gradient(160deg,#45296154,#1c12475c);pointer-events:none;
+}
+.splash .crown {height:10em;width:14em;filter:drop-shadow(0 .65em #241b52a8);rotate:-6deg}
+.splash b {font:400 16em/1 Sign;color:#fff9db;rotate:-6deg;text-shadow:0 .07em #cb542a,0 .12em .14em #24103b}
+.pixels>.splash {display:none}
+.pocket-slot[aria-current=true] .mini {translate:0 -6%}
+@media (max-width:760px) and (orientation:portrait) {
+  .mini {font-size:.09em;font-size:min(.75cqw,.56cqh);height:155em}
+  .mini .preview {border-radius:3.4em}
+  .preview:before {background-position:65% center}
+  .mini .speaker {display:none}
+  .splash {font-size:1.7em}
+}
+
+/* Pin just the outgoing device. The destination keeps its natural layout. */
+[data-arrived] main>section,[data-arrived] .pixels {animation:none}
+:root[data-transfer] {overflow:hidden;overscroll-behavior:none}
+[data-transfer=pocket] .machine.vend-only,[data-transfer=station] .console.pad-only {
+  display:block!important;position:fixed;margin:0;left:var(--from-x);top:var(--from-y);
+}
+[data-transfer] .console {z-index:3;transform-origin:0 0}
+[data-transfer] .machine {z-index:2}
+[data-transfer] .mini {visibility:hidden}
+[data-transfer] .pixels>.splash {display:flex}
+[data-transfer] .glints {visibility:hidden}
+.bonus {
+  position:fixed;inset:0;z-index:5;pointer-events:none;display:grid;place-items:center;
+}
+.bonus {inset:20% auto auto 50%;translate:-50%;color:#fff9dd;filter:drop-shadow(0 4px 12px #34153299);text-shadow:0 3px #7f4023}
+.bonus .crown {width:100px;height:78px}
+.bonus span {font:clamp(30px,8vw,64px) Sign;white-space:nowrap}
+@media (max-width:1020px) {
+  .lighting {margin-right:4px}
+  .fields {max-width:54em}
+  .sign .hud h1 {font-size:max(23px,3.6em)}
+  .credentials {width:90%}
+  .sign .hud img {width:9.5em;height:9.5em}
+}
+@media (min-width:761px) and (max-width:910px) {
+  .lighting {width:34px;height:34px;padding:7px}
+  .lighting select {position:absolute;inset:0;width:100%;opacity:0}
+  .lighting:after {display:none}
+  .fields {font-size:11px;gap:.28em;max-width:48em}
+  .fields span {padding:.32em .4em}
+  .sign .hud {gap:1.8em}
+}
+@media (max-width:760px) {
+  .lighting {margin:0 4px 0 0;width:31px;height:31px;padding:6px}
+  .lighting select {position:absolute;inset:0;width:100%;opacity:0}
+  .lighting:after {display:none}
+  .lighting:focus-within {outline:2px solid currentColor}
+  .sign:before {background-position:67% 55%}
+  .sign:after {background:linear-gradient(104deg,#1e1745df 0,#21194db5 51%,#160e4524)}
+  .sign .hud {display:flex;align-items:center;gap:1.6em}
+  .sign .hud img {width:8em;height:8em;border-width:.28em;border-radius:1.65em}
+  .bio {display:block}
+  .sign .hud p {font-size:clamp(12px,2.9vw,15px);margin-top:.36em}
+  .fields {font-size:clamp(10.5px,2.5vw,13px);gap:.33em;margin-right:2em}
+  .fields span {padding:.28em .47em}
+  .sign {min-height:25em;padding:2.35em 2em}
+  .flip {bottom:.68em;right:.65em;font-size:12px}
+  .credentials {width:89%;font-size:clamp(11px,2.5vw,14px);display:flex;flex-direction:column;gap:.58em;padding:.75em}
+  .credentials .entry {display:block}
+  .credentials small {font-size:.98em}
+  .credentials b {display:inline;font-size:1em;margin-inline:.51em}
+  .serial {font-size:1.14em}
+  .panel {gap:.88em;padding-inline:.8em}
+  .panel .coin {font-size:2.1em}
+}
+@media(max-width:760px) and (orientation:portrait){
+  .pixels:before {background-position:65% center}
+  .console .save {width:53em}
+  .save button {font-size:3.9em;gap:.43em}
+  .resume {font-size:2.86em;right:1.32em;bottom:4.05em;flex-direction:column;gap:.2em}
+  .resume .i {width:1.6em;height:1.6em}
+  .boot {font-size:1.8em}
+  .device-label {bottom:9.65em}
+}
+@media(max-width:400px){
+  .social a {width:30px}
+  .home span {font-size:clamp(12px,3.75vw,15px)}
+  .sign .hud {display:grid;grid-template-columns:auto 1fr;gap:1.5em}
+  .sign .hud img {width:7.9em;height:7.9em}
+  .bio {display:contents}
+  .sign .hud h1 {align-self:end;font-size:3.7em;grid-column:2}
+  .sign .hud img {grid-row:1/3}
+  .sign .hud p {grid-column:2;align-self:start;margin:0}
+  .fields {grid-column:1/-1;margin:0 2.2em 0 0}
+  .panel .coin {font-size:1.92em}
+}

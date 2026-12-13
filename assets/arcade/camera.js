@@ -9,7 +9,7 @@ const camera=(()=>{
     pocket:document.querySelector('.console .screen'),
     station:document.querySelector('.window .screen')
   };
-  const menus=[document.querySelector('.start'),document.querySelector('.rack')];
+  const menus=[...document.querySelectorAll('.start,.rack,.sign,.printer')];
   let mode,finishTimer,restY;
   function align(){
     const source=displays[mode];
@@ -25,8 +25,8 @@ const camera=(()=>{
     const pocket=mode==='pocket';
     const portrait=matchMedia('(max-width:760px) and (orientation:portrait)').matches;
     const targetWidth=vw*(portrait ? .922 : pocket ? .735 : .928);
-    const targetHeight=vh*(portrait ? .74 : pocket ? .79 : .605);
-    const scale=Math.max(1.05,Math.min(targetWidth/w,targetHeight/h));
+    const targetHeight=vh*(portrait ? .74 : pocket ? .79 : .76);
+    const scale=Math.max(pocket?1.05:1,Math.min(targetWidth/w,targetHeight/h));
     const offset=portrait&&pocket ? Math.min(vh*.076,(vh-h*scale)*.23) : 0;
     const dx=vw/2+window.scrollX-x,dy=vh/2+window.scrollY-y-offset;
     stage.style.transformOrigin=(x-stage.offsetLeft)+'px '+(y-stage.offsetTop)+'px';
@@ -72,6 +72,10 @@ const camera=(()=>{
     if(reduced.matches)finish();
     else finishTimer=setTimeout(finish,740);
   }
-  window.addEventListener('resize',()=>{if(!reader.hidden)align()});
+  function realign(){
+    if(!reader.hidden&&root.hasAttribute('data-reading'))align();
+  }
+  window.addEventListener('resize',realign);
+  new ResizeObserver(realign).observe(document.querySelector('.shell'));
   return {enter,leave,release};
 })();

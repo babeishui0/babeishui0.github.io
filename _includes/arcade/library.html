@@ -5,18 +5,27 @@
 {% assign cv = site.pages | where: 'url', '/cv/' | first %}
 
 <template data-path="about" data-label="About Me" data-title="About Me" data-group="section">
+  <div class="person about-head">{{ portrait }}<div>{{ author.name | escape }}<small>{{ role }}</small></div></div>
+  <div class="introduction"></div>
   <h3>Research interests</h3>
   <ul class="interests">
     <li>Digital ICs</li><li>Compute-in-Memory</li><li>Computer Architecture</li><li>HW/SW Co-design</li><li>LLMs</li>
   </ul>
+  <h3>Research &amp; experience</h3>
+  <p>I work on hardware for AI, from digital circuits to the way processors and software work together. As a research assistant at the University of Macau, I studied wafer-scale chips for large language models. At Pony.ai, I worked on functional safety and high-temperature testing for autonomous driving hardware.</p>
+  {% if papers.size > 0 %}
+  <p>My ISCAS 2026 papers explore
+    <a data-route="publications/infp" href="#station/publications/infp">BF16 computing in SRAM</a>
+    and <a data-route="publications/cim-sift" href="#station/publications/cim-sift">real-time feature extraction with CIM-SIFT</a>.</p>
+  {% endif %}
   <a class="out shortcut" data-route="cv" href="#pocket/cv">Education &amp; CV {{ right }}</a>
 </template>
 
 <template data-path="publications" data-label="Publications" data-title="Publications" data-group="section">
   {% for paper in papers %}
     {% assign slug = paper.title | split: ':' | first | slugify %}
-    <a class="record" data-route="publications/{{ slug }}" href="#pocket/publications/{{ slug }}">
-      <span class="stamp"><svg class="i" aria-hidden="true"><use href="#tech-0"/></svg></span>
+    <a class="record research" data-route="publications/{{ slug }}" href="#pocket/publications/{{ slug }}">
+      <span class="cartridge" aria-hidden="true"><span><svg class="i"><use href="#tech-0"/></svg>{{ paper.title | split: ':' | first | escape }}</span><i></i></span>
       <span class="listing"><small>{{ paper.venue | escape }} · {{ paper.date | date: '%b %d, %Y' }}</small>
         <b>{{ paper.title | escape }}</b>
         <span>{{ paper.Authors | markdownify | remove: '<p>' | remove: '</p>' }}</span>
@@ -68,6 +77,8 @@
 {% endfor %}
 
 <template data-path="cv" data-label="Education &amp; CV" data-title="Education &amp; CV" data-group="section">
+  <div class="person about-head">{{ portrait }}<div>Jing Zhang<small>Ph.D. student · University of Macau</small></div></div>
+  <div class="timeline"></div>
   <a class="out primary" data-route="cv/full" href="#pocket/cv/full">View full CV {{ right }}</a>
 </template>
 <template data-path="cv/full" data-label="Full CV" data-title="Curriculum vitae">
@@ -76,7 +87,11 @@
 </template>
 <template data-path="news" data-label="News" data-title="News" data-group="section"></template>
 <template data-path="contact" data-label="Contact" data-title="Contact" data-group="section">
-  <div class="person">{{ portrait }}<div>{{ author.name | escape }}<small>{{ role }}</small></div></div>
+  <div class="contact-card">
+    <div><div class="person">{{ portrait }}<div>{{ author.name | escape }}<small>{{ role }}</small></div></div>
+    <a class="out primary" download="Jing-Zhang.vcf" href="assets/arcade/jing-zhang.vcf"><svg class="i" aria-hidden="true"><use href="#down"/></svg> Save contact</a></div>
+    <div class="scan">{% include arcade/contact.svg %}<small>Scan to save</small></div>
+  </div>
   <div class="addresses">
     <a href="mailto:{{ author.email }}"><svg class="i" aria-hidden="true"><use href="#mail"/></svg>{{ author.email }}{{ arrow }}</a>
     <a href="{{ author.googlescholar | escape }}"><svg class="i" aria-hidden="true"><use href="#scholar"/></svg>Google Scholar{{ arrow }}</a>

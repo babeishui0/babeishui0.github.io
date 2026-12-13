@@ -7,17 +7,28 @@ layout: null
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#e7dffa">
-  <title>Jing Zhang · Juice Pocket</title>
+  <title>Jing Zhang · Juice Station</title>
   <script>
-    function edition(){return location.hash.split('/')[0]==='#station'?'station':'pocket'}
-    document.documentElement.dataset.view=edition();
+    function edition(){return location.hash.split('/')[0]==='#pocket'?'pocket':'station'}
+    function daylight(){
+      const h=new Date().getHours();
+      return h<5||h>=20?'night':h<10?'dawn':h<17?'day':'sunset';
+    }
+    const scene=document.documentElement.dataset;
+    scene.view=edition();
+    scene.light=daylight();
+    try{
+      const savedLight=localStorage.getItem('juice.light');
+      if(['dawn','day','sunset','night'].includes(savedLight))scene.light=savedLight;
+    }catch{}
+    if(scene.view==='pocket'&&!location.hash.includes('/'))scene.boot='';
   </script>
   <meta name="description" content="{{ site.description | escape }}">
   <link rel="canonical" href="{{ '/' | absolute_url }}">
   <link rel="icon" href="images/favicon.svg">
   <link rel="preload" as="font" href="assets/arcade/pixel.woff2" type="font/woff2" crossorigin>
   {% assign release = site.time | date: '%s' %}
-  {% assign styles = 'base,pocket,station,camera,reading' | split: ',' %}
+  {% assign styles = 'base,pocket,station,camera,reading,arcade,library' | split: ',' %}
   {% for sheet in styles %}<link rel="stylesheet" href="assets/arcade/{{ sheet }}.css?v={{ release }}">
   {% endfor %}
 </head>
@@ -25,14 +36,27 @@ layout: null
   {% assign author = site.author %}
   {% assign sections = 'about,publications,blog,cv,news,contact' | split: ',' %}
   {% assign names = 'About Me,Publications,Blog Posts,Education & CV,News,Contact' | split: ',' %}
-  {% assign flavors = 'Orange,Blueberry,Cherry,Melon,Grape,Lemon' | split: ',' %}
+  {% assign stock = 'Orange,Blueberry,Cherry,Melon,Pocket,Lemon' | split: ',' %}
   {% include arcade/icons.svg %}
+  {% include arcade/sprites.svg %}
+  {% capture crown %}<svg aria-hidden="true" class="crown" viewBox="0 0 24 18"><use href="#crown"/></svg>{% endcapture %}
+  {% capture splash %}<span class="splash" aria-hidden="true">{{ crown }}<b>Juice</b></span>{% endcapture %}
   {% capture role %}Ph.D. student · <a href="https://www.um.edu.mo/">University of Macau</a>{% endcapture %}
   {% capture portrait %}<img src="images/{{ author.avatar | escape }}" alt="{{ author.name | escape }}" fetchpriority="high">{% endcapture %}
   {% capture identity %}<div class="hud">{{ portrait }}<div><h1>Jing Zhang</h1><p>{{ role }}</p></div></div>{% endcapture %}
   <header>
     <button class="home" aria-label="Home"><span class="pad-only"><svg class="i" aria-hidden="true"><use href="#pad"/></svg> Juice Pocket</span><span class="vend-only"><svg class="i" aria-hidden="true"><use href="#machine"/></svg> Juice Station</span></button>
     <nav class="social" aria-label="Profile links">
+      <label class="lighting" title="Scene lighting">
+        <svg aria-hidden="true" class="i"><use href="#sky"/></svg>
+        <select aria-label="Scene lighting">
+          <option value="auto">Auto</option>
+          <option value="dawn">Dawn</option>
+          <option value="day">Day</option>
+          <option value="sunset">Sunset</option>
+          <option value="night">Night</option>
+        </select>
+      </label>
       <a href="mailto:{{ author.email }}" aria-label="Email" title="Email"><svg class="i" aria-hidden="true"><use href="#mail"/></svg></a>
       <a href="{{ author.googlescholar | escape }}" aria-label="Google Scholar" title="Google Scholar"><svg class="i" aria-hidden="true"><use href="#scholar"/></svg></a>
       <a href="https://github.com/{{ author.github }}" aria-label="GitHub" title="GitHub"><svg class="i" aria-hidden="true"><use href="#git"/></svg></a>
@@ -42,15 +66,19 @@ layout: null
     <section class="console pad-only" aria-label="Juice Pocket">
       <div class="lcd">
         <div class="pixels">
+          <canvas class="scenery" aria-hidden="true"></canvas>
           <div class="glints" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <div class="start">
             {{ identity }}
             <nav class="save" aria-label="Main menu"><span class="highlight" aria-hidden="true"></span>
-              {% for key in sections %}<button data-section="{{ key }}"><i></i>{{ names[forloop.index0] | escape }}</button>
+              {% for key in sections %}<button data-section="{{ key }}"><i></i><svg class="sprite" aria-hidden="true"><use href="#menu-{{ key }}"/></svg>{{ names[forloop.index0] | escape }}</button>
               {% endfor %}
             </nav>
+            <button class="resume" hidden><svg class="i" aria-hidden="true"><use href="#resume"/></svg>Continue</button>
             <div class="level"><svg class="i" aria-hidden="true"><use href="#pin"/></svg> Macau</div>
           </div>
+          <div class="boot" aria-hidden="true">{{ crown }}<span>Juice</span><b>POCKET</b><i></i></div>
+          {{ splash }}
           <div class="screen"></div>
         </div>
       </div>
@@ -71,45 +99,102 @@ layout: null
         </div>
         <div class="lines"></div>
       </div>
-      <div class="device-label">JUICE <b>Pocket</b></div>
+      <button class="device-label secret" aria-label="Juice Pocket badge" title="Juice Pocket">{{ crown }} JUICE <b>Pocket</b></button>
     </section>
     <section class="machine vend-only" aria-label="Juice Station">
       <div class="shell">
         <div class="sign">
-          {{ identity }}
+          <canvas class="scenery" aria-hidden="true"></canvas>
+          <div class="badge-faces">
+            <div class="hud">
+              {{ portrait }}
+              <div class="bio"><h1>Jing Zhang</h1>
+                <p>{{ role }}</p>
+                <div class="fields"><span>Digital ICs</span><span>Compute-in-Memory</span><span>Computer Architecture</span><span>HW/SW Co-design</span><span>LLMs</span></div>
+              </div>
+            </div>
+            <div class="credentials" inert></div>
+          </div>
+          <button class="flip" aria-label="Show education" aria-pressed="false" title="Show education"><svg class="i" aria-hidden="true"><use href="#resume"/></svg></button>
           <div class="glints" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         </div>
         <div class="window">
-          <nav class="rack" aria-label="Choose a can">
-            {% for flavor in flavors %}
+          <nav class="rack" aria-label="Choose a drink or play Juice Pocket">
+            {% for flavor in stock %}
               {% assign slot = forloop.index0 %}
+              {% if flavor == 'Pocket' %}
+              <button class="product pocket-slot" data-slot="{{ slot }}" data-device="pocket" aria-label="Open Juice Pocket">
+                <span class="bay" aria-hidden="true">
+                  <span class="mini">
+                    <span class="lcd"><span class="preview">{{ splash }}</span></span>
+                    <span class="grip left">
+                      <span class="power"><i></i>Power</span>
+                      <span class="dpad"><i></i></span>
+                      <span class="lines"></span>
+                    </span>
+                    <span class="grip right">
+                      <span class="speaker"></span>
+                      <span class="action"><span class="purple">B</span><span>A</span></span>
+                      <span class="lines"></span>
+                    </span>
+                  </span>
+                </span>
+                <span class="key"><i></i>Juice Pocket</span>
+              </button>
+              {% else %}
               <button class="product flavor{{ slot }}" data-slot="{{ slot }}" aria-label="{{ names[slot] | escape }}">
-                <span class="bay"><span class="tin" aria-hidden="true"><b>Juice</b><svg class="i"><use href="#fruit{{ slot }}"/></svg><small>{{ flavor }}</small></span></span>
+                <span class="bay" aria-hidden="true">
+                  {% capture can %}<span class="pattern"></span>{{ crown }}<b>Juice</b><svg class="i"><use href="#fruit{{ slot }}"/></svg><small>{{ flavor }}</small>{% endcapture %}
+                  <span class="tin">{{ can }}</span>
+                  <span class="tin reserve">{{ can }}</span>
+                </span>
                 <span class="key"><i></i>{% if slot == 3 %}CV{% else %}{{ names[slot] | escape }}{% endif %}</span>
               </button>
+              {% endif %}
             {% endfor %}
           </nav>
           <div class="screen"></div>
         </div>
         <div class="base">
-          <div class="pickup"><div class="tray"></div><span>Push</span></div>
+          <div class="pickup" aria-hidden="true"><div class="tray"></div><span>Push</span></div>
           <div class="panel">
-            <div class="led" role="status">Select a can</div>
+            <div class="led" role="status">Select item</div>
+            <button class="coin secret" title="Insert a coin" aria-label="Insert a coin"><i></i></button>
             <button class="play" aria-pressed="false" aria-label="Turn on sound"><svg class="i" aria-hidden="true"><use href="#mute"/></svg><svg class="i" aria-hidden="true"><use href="#sound"/></svg></button>
             <button class="lucky" title="Random section (R)" aria-label="Random section"><svg class="i" aria-hidden="true"><use href="#shuffle"/></svg><svg class="i" aria-hidden="true"><use href="#back"/></svg></button>
           </div>
         </div>
-        <div class="vents"><i></i><span>Juice <b>Station</b></span><i></i></div>
+        <span class="serial" aria-hidden="true">JUICE-01</span>
+        <aside class="printer" aria-label="News receipt">
+          <div class="slot" aria-hidden="true"></div>
+          <div class="receipt">
+            <div class="paper">
+              <div class="mast">
+                <h2><svg class="i" aria-hidden="true"><use href="#machine"/></svg>News</h2>
+                <span class="barcode" aria-hidden="true"></span>
+              </div>
+              <div class="paper-roll" id="news-roll">
+                <ol></ol>
+              </div>
+              <button class="feed" type="button" aria-controls="news-roll" aria-expanded="false">
+                <span>Scroll for more</span>
+                <svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 6 5 5 5-5m-10 5 5 5 5-5"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="vents" aria-hidden="true"><i></i><span>Juice <b>Station</b></span><i></i></div>
+        </aside>
       </div>
     </section>
   </main>
   <div class="under">
     <div class="hints"></div>
     <nav class="switch" aria-label="Switch device">
-      <button data-mode="pocket"><svg class="i" aria-hidden="true"><use href="#pad"/></svg>Pocket</button>
       <button data-mode="station"><svg class="i" aria-hidden="true"><use href="#machine"/></svg>Station</button>
+      <button data-mode="pocket"><svg class="i" aria-hidden="true"><use href="#pad"/></svg>Pocket</button>
     </nav>
   </div>
+  <div class="bonus" aria-hidden="true" hidden>{{ crown }}<span>Juice King</span></div>
   <div class="sr" role="status" id="notice"></div>
   <section class="reader" aria-labelledby="title" hidden>
     <div class="tools">
@@ -134,6 +219,9 @@ layout: null
   </noscript>
   <script src="assets/arcade/audio.js?v={{ release }}"></script>
   <script src="assets/arcade/camera.js?v={{ release }}"></script>
+  <script src="assets/arcade/receipt.js?v={{ release }}"></script>
+  <script src="assets/arcade/scenery.js?v={{ release }}"></script>
   <script src="assets/arcade/app.js?v={{ release }}"></script>
+  <script src="assets/arcade/arcade.js?v={{ release }}"></script>
 </body>
 </html>
