@@ -1,0 +1,151 @@
+---
+layout: null
+permalink: /
+title: Jing Zhang | 张弪 | University of Macau
+redirect_from:
+  - /about/
+  - /about.html
+  - /research/
+---
+{% assign author = site.author %}
+{% assign home = site.data.home %}
+{% assign papers = site.publications | sort: 'date' | reverse %}
+{% if author.avatar == 'mudie.png' %}
+  {% assign avatar = '/assets/arcade/mudie.webp' | relative_url %}
+{% else %}
+  {% assign avatar = author.avatar | prepend: '/images/' | relative_url %}
+{% endif %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ home.meta.title | default: page.title | escape }}</title>
+  <meta name="description" content="{{ home.meta.description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="{{ avatar }}">
+  <script>
+    try {
+      if (localStorage.getItem('research.theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="{{ '/assets/research/profile.css' | relative_url }}">
+  <script defer src="{{ '/assets/research/profile.js' | relative_url }}"></script>
+</head>
+<body id="about">
+  {% include arcade/icons.svg %}
+  <a class="skip" href="#bio">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="home" href="#about">Homepage</a>
+      <button type="button" hidden class="menu" aria-expanded="false" aria-controls="sections">Menu</button>
+      <div id="sections">
+        {% for item in home.nav %}
+          {% assign first_char = item.href | slice: 0, 1 %}
+          {% if first_char == '#' %}
+            <a href="{{ item.href }}">{{ item.label | escape }}</a>
+          {% else %}
+            <a href="{{ item.href | relative_url }}">{{ item.label | escape }}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </nav>
+  </header>
+  <div class="wrap layout">
+    <aside aria-labelledby="name">
+      <img width="166" height="166" alt="{{ home.sidebar.name | escape }}'s avatar" src="{{ avatar }}">
+      <div>
+        <h1 id="name">{{ home.sidebar.name | escape }}</h1>
+        <p>{{ home.sidebar.role | escape }}<br>{{ home.sidebar.affiliation | escape }}</p>
+      </div>
+      <ul class="contacts">
+        {% if author.location %}<li><svg aria-hidden="true"><use href="#pin"/></svg>{{ author.location | escape }}</li>{% endif %}
+        {% if author.email %}<li><a href="mailto:{{ author.email | escape }}"><svg aria-hidden="true"><use href="#mail"/></svg>{{ author.email | escape }}</a></li>{% endif %}
+        {% if author.googlescholar %}<li><a href="{{ author.googlescholar | escape }}"><svg aria-hidden="true"><use href="#scholar"/></svg>Google Scholar</a></li>{% endif %}
+        {% if author.github %}<li><a href="https://github.com/{{ author.github }}"><svg aria-hidden="true"><use href="#git"/></svg>GitHub</a></li>{% endif %}
+      </ul>
+    </aside>
+    <main id="bio">
+      <h2><span class="emoji" aria-hidden="true">👋</span> About Me</h2>
+      {% for paragraph in home.about %}
+        {{ paragraph | markdownify }}
+      {% endfor %}
+
+      <section id="news">
+        <h2><span class="emoji" aria-hidden="true">📢</span> News</h2>
+        <ul role="list">
+          {% for item in home.news %}
+            {% assign formatted_date = item.date | date: '%b %d, %Y' %}
+            <li><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.display_date | default: formatted_date }}</time> {{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section id="experience">
+        <h2><span class="emoji" aria-hidden="true">💼</span> Experience</h2>
+        <ul>
+          {% for item in home.experience %}
+            <li><strong>{{ item.org | escape }}</strong>, {{ item.role | escape }}{% if item.current %} <strong><span class="emoji" aria-hidden="true">💡</span>&nbsp;NOW!</strong>{% elsif item.period %} ({{ item.period | escape }}){% endif %}<br>{{ item.summary | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section id="publications">
+        <h2><span class="emoji" aria-hidden="true">📄</span> Publications</h2>
+        {% if author.googlescholar %}
+          <p>For a full list of publications, see my <a href="{{ author.googlescholar | escape }}">Google Scholar profile</a>.</p>
+        {% endif %}
+        {% for paper in papers %}
+          {% assign slug = paper.title | split: ':' | first | slugify %}
+          {% assign date_year = paper.date | date: '%Y' %}
+          {% assign display_year = paper.year | default: date_year %}
+          <article id="pub-{{ slug }}">
+            <div class="paper-preview">
+              <strong class="venue">{{ paper.venue | escape }} {{ display_year }}</strong>
+              {% if paper.figure %}
+                {% assign src = paper.figure.file | prepend: '/assets/research/figures/' | relative_url %}
+                <a class="figure" href="{{ src }}" aria-label="Enlarge figure for {{ paper.title | escape }}">
+                  <img src="{{ src }}" alt="{{ paper.figure.alt | escape }}" width="{{ paper.figure.width }}" height="{{ paper.figure.height }}" loading="lazy">
+                </a>
+              {% endif %}
+            </div>
+            <div class="paper-info">
+              <h3><button type="button" aria-expanded="false" aria-controls="abstract-{{ slug }}">{{ paper.title | escape }}</button></h3>
+              {{ paper.Authors | markdownify }}
+              <div class="metadata">
+                <button hidden aria-expanded="false" aria-controls="abstract-{{ slug }}">Abstract</button>
+                {% if paper.paperurl %}<a href="{{ paper.paperurl | escape }}">PDF</a>{% endif %}
+                {% if paper.doiurl %}<a href="{{ paper.doiurl | escape }}">DOI</a>{% endif %}
+                {% if paper.codeurl %}<a href="{{ paper.codeurl | escape }}">Code</a>{% endif %}
+                {% if paper.doi %}<button hidden aria-expanded="false" aria-controls="bib-{{ slug }}">BibTeX</button>{% endif %}
+              </div>
+            </div>
+            <div id="abstract-{{ slug }}" class="panel">{{ paper.content | markdownify | replace: '<h2 id="abstract">Abstract</h2>', '' | replace: '<h2>Abstract</h2>', '' }}</div>
+            {% if paper.doi %}
+            {% capture citation %}{% include arcade/bibtex.html paper=paper %}{% endcapture %}
+            <div id="bib-{{ slug }}" class="panel">
+              <pre><code>{{ citation | strip | escape }}</code></pre>
+              <button hidden type="button" class="copy" aria-live="polite">Copy BibTeX</button>
+            </div>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </section>
+
+      <section id="education">
+        <h2><span class="emoji" aria-hidden="true">🎓</span> Education</h2>
+        <ul>
+          {% for item in home.education %}
+            <li><strong>{{ item.school | escape }}</strong>, {{ item.degree | escape }}, {{ item.period | escape }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <footer>© {{ site.time | date: '%Y' }} {{ home.sidebar.name | escape }} <button class="theme" hidden>Dark mode</button></footer>
+    </main>
+  </div>
+  <dialog id="figure-view" aria-label="Publication figure">
+    <form method="dialog"><button aria-label="Close figure" autofocus>×</button></form>
+  </dialog>
+</body>
+</html>

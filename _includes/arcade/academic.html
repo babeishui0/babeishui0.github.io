@@ -37,9 +37,11 @@
           <h2 id="publication-label">Publications</h2>
           {% for paper in papers %}
             {% assign slug = paper.title | split: ':' | first | slugify %}
+            {% assign date_year = paper.date | date: '%Y' %}
+            {% assign pub_year = paper.year | default: date_year %}
             {% capture citation %}{% include arcade/bibtex.html paper=paper %}{% endcapture %}
             <article class="publication" id="paper-{{ slug }}">
-              <div class="academic-stamp"><span>{{ paper.venue | escape }}</span> {{ paper.date | date: '%Y' }}</div>
+              <div class="academic-stamp"><span>{{ paper.venue | escape }}</span> {{ pub_year }}</div>
               <div>
                 <h3><a href="#read-{{ slug }}">{{ paper.title | escape }}</a></h3>
                 <div class="authors">{{ paper.Authors | markdownify }}</div>
@@ -71,14 +73,16 @@
             </div>
           {% endfor %}
         </section>
-        <footer><span>Jing Zhang · Macau</span><a href="{{ prefix }}station/#station">Juice Station</a><a href="{{ prefix }}station/#pocket">Juice Pocket</a></footer>
+        <footer><span>Jing Zhang · Macau</span><a href="{{ prefix }}">Homepage</a><a href="{{ prefix }}station/#station">Juice Station</a><a href="{{ prefix }}station/#pocket">Juice Pocket</a></footer>
       </div>
     </div>
       {% for paper in papers %}
         {% assign slug = paper.title | split: ':' | first | slugify %}
+        {% assign date_year = paper.date | date: '%Y' %}
+        {% assign pub_year = paper.year | default: date_year %}
         <article class="focus" id="read-{{ slug }}" data-path="publications/{{ slug }}" aria-labelledby="heading-{{ slug }}">
           <a class="leave" href="#paper-{{ slug }}"><svg class="i" aria-hidden="true"><use href="#left"/></svg> Publications</a>
-          <div class="academic-stamp">{{ paper.venue }} · {{ paper.date | date: '%Y' }}</div>
+          <div class="academic-stamp">{{ paper.venue }} · {{ pub_year }}</div>
           <h1 id="heading-{{ slug }}">{{ paper.title | escape }}</h1>
           <div class="authors">{{ paper.Authors | markdownify }}</div>
           <div class="prose">{{ paper.content | markdownify | remove: ' id="abstract"' }}</div>

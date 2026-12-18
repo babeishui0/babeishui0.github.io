@@ -1,0 +1,86 @@
+# ==============================================================================
+# 主页内容配置（对应 https://babeishui0.github.io/）
+# 修改简介、新增新闻 / 经历 / 教育背景时，只需要编辑本文件。
+# 论文列表统一在 `_publications/` 目录下维护（每篇论文一个 .md 文件）。
+# ==============================================================================
+
+meta:
+  title: "Jing Zhang | 张弪 | University of Macau"
+  description: "Jing Zhang, Ph.D. student at the University of Macau’s SKL AMSV. Research on model–system co-design for efficient LLMs, hardware accelerators, and compute-in-memory architectures."
+
+sidebar:
+  name: "Jing Zhang"
+  role: "Ph.D. student"
+  affiliation: "University of Macau"
+
+# 顶部导航栏：以 # 开头表示页内平滑滚动锚点，以 / 开头表示站内页面
+nav:
+  - label: "About Me"
+    href: "#about"
+  - label: "News"
+    href: "#news"
+  - label: "Experience"
+    href: "#experience"
+  - label: "Publications"
+    href: "#publications"
+  - label: "Education"
+    href: "#education"
+  - label: "Juice Station"
+    href: "/station/#station"
+
+# About Me 段落（支持 Markdown 语法与行内 HTML）
+about:
+  - >-
+    I am **Jing Zhang** (<span lang="zh-Hans">张弪</span>), a Ph.D. student in Electrical and Computer Engineering at the [University of Macau](https://www.um.edu.mo/). I work in the State Key Laboratory of Analog and Mixed-Signal VLSI (SKL AMSV) under the supervision of Prof. Jiawei Xu. I received my M.Phil. in Microelectronics from [The Hong Kong University of Science and Technology (Guangzhou)](https://www.hkust-gz.edu.cn/), where I was advised by Prof. Shanshi Huang and Prof. Hongwu Jiang. I earned my B.E. in Electronic Science and Technology from Beijing Institute of Technology.
+  - >-
+    My research focuses on **model–system co-design for efficient large language models (LLMs)**, **hardware accelerators**, and **compute-in-memory architectures**. I study how to make LLM training and inference faster and more energy-efficient, from personal devices to large-scale computing systems. I’m particularly interested in how models and hardware can work together to make better use of limited memory and computing resources.
+  - >-
+    Outside the lab, I enjoy skiing&nbsp;<span class="emoji" aria-hidden="true">⛷️</span>, playing tennis&nbsp;<span class="emoji" aria-hidden="true">🎾</span>, and singing&nbsp;<span class="emoji" aria-hidden="true">🎤</span>.
+
+# News（按时间倒序排列，支持 Markdown；新增新闻只需在最上方加一项）
+news:
+  - date: 2026-12-18
+    text: >-
+      Our paper [SSP: Self-Speculative Prefill](#pub-ssp) was accepted at **ICLR 2027**!<span class="emoji" aria-hidden="true">&nbsp;🎉</span>
+  - date: 2026-12-14
+    text: >-
+      I launched [Juice Station](/station/#station)<span class="emoji" aria-hidden="true">&nbsp;🧃</span>, an interactive version of my homepage. Feel free to [say hello](mailto:babeishui0@gmail.com)!
+  - date: 2026-11-25
+    text: >-
+      I joined **Lenovo Research AI Lab**<span class="emoji" aria-hidden="true">&nbsp;💻</span> as an AGI Research Intern, where I’m optimizing on-device training and inference for large language models. I’d love to [exchange ideas](mailto:babeishui0@gmail.com)!
+  - date: 2026-06-19
+    text: >-
+      Both of our **ISCAS 2026** papers are now available on <span class="emoji" aria-hidden="true">🔗&nbsp;</span>IEEE Xplore.
+  - date: 2026-01-20
+    text: >-
+      Our papers on [InFP](#pub-infp) and [CIM-SIFT](#pub-cim-sift) were accepted at **ISCAS 2026**.<span class="emoji" aria-hidden="true">&nbsp;🎉</span>
+
+# Experience（按时间倒序排列；设 current: true 会自动显示 💡 NOW!）
+experience:
+  - org: "Lenovo AI Lab"
+    role: "Artificial General Intelligence Research Intern"
+    current: true
+    summary: >-
+      I work on making on-device LLM training and inference more efficient. My current research focuses on KV cache management for long-context language models and optimizing speculative decoding on edge devices with limited GPU memory. I’d love to hear your ideas and discuss these topics. Feel free to [get in touch](mailto:babeishui0@gmail.com). If you’re in Beijing, let’s have a coffee chat ☕!<span class="emoji" aria-hidden="true">&nbsp;🤗</span>
+  - org: "University of Macau"
+    role: "Research Assistant"
+    period: "Apr–Jul 2026"
+    summary: >-
+      Studied wafer-scale chips for large language models with Prof. Jiawei Xu.
+  - org: "Pony.ai"
+    role: "Hardware Design Intern"
+    period: "Dec 2023–May 2024"
+    summary: >-
+      Evaluated the functional safety of autonomous driving controllers and tested dual-Orin hardware at high temperatures.
+
+# Education（按时间倒序排列）
+education:
+  - school: "University of Macau"
+    degree: "Ph.D. student"
+    period: "2026–present"
+  - school: "The Hong Kong University of Science and Technology (Guangzhou)"
+    degree: "M.Phil. in Microelectronics"
+    period: "2026"
+  - school: "Beijing Institute of Technology"
+    degree: "B.E. in Electronic Science and Technology"
+    period: "2024"

@@ -66,7 +66,10 @@ layout: null
   {% capture portrait %}<img {% if author.avatar == 'mudie.png' %}data-fallback="{{ prefix }}images/mudie.png"{% endif %} src="{{ prefix }}{% if author.avatar == 'mudie.png' %}assets/arcade/mudie.webp{% else %}images/{{ author.avatar | escape }}{% endif %}" alt="{{ author.name | escape }}" fetchpriority="high" decoding="async">{% endcapture %}
   {% capture identity %}<div class="hud">{{ portrait }}<div><h1>Jing Zhang</h1><p>{{ role }}</p></div></div>{% endcapture %}
   <header>
-    <button class="home" aria-label="Home"><span class="pad-only"><svg class="i" aria-hidden="true"><use href="#pad"/></svg> Juice Pocket</span><span class="vend-only"><svg class="i" aria-hidden="true"><use href="#machine"/></svg> Juice Station</span><span class="academic-only"><svg class="i" aria-hidden="true"><use href="#sheet"/></svg> Academic View</span></button>
+    <div class="header-left">
+      <a class="exit-station" href="{{ prefix }}" aria-label="Back to Homepage" title="Back to Homepage"><svg class="i" aria-hidden="true"><use href="#left"/></svg><span>Homepage</span></a>
+      <button class="home" aria-label="Home"><span class="pad-only"><svg class="i" aria-hidden="true"><use href="#pad"/></svg> Juice Pocket</span><span class="vend-only"><svg class="i" aria-hidden="true"><use href="#machine"/></svg> Juice Station</span><span class="academic-only"><svg class="i" aria-hidden="true"><use href="#sheet"/></svg> Academic View</span></button>
+    </div>
     <nav class="social" aria-label="Profile links">
       <label class="lighting" title="Scene lighting">
         <svg aria-hidden="true" class="i"><use href="#sky"/></svg>
