@@ -1,0 +1,58 @@
+:root {
+  --focus-ease:cubic-bezier(.32,.035,.16,1);
+  --flight:710ms var(--focus-ease);
+}
+:root[data-reading] {--flight:890ms var(--focus-ease)}
+:root[data-lens] {overflow:hidden;overscroll-behavior:none}
+[data-lens] :is(.hud img,.glints i,.save button i) {animation-play-state:paused}
+[data-lens] main {transition:transform var(--flight);will-change:transform;transform:translate3d(0,0,0) scale(1)}
+[data-reading] main {transform:var(--dolly)}
+[data-lens] .under,[data-lens] header {transition:opacity .38s}
+[data-reading] .under,[data-reading] header {opacity:0;pointer-events:none}
+
+/* Keep the actual bezel, reflections and plastic case in the shot. */
+.grip,.device-label,.sign,.base,.vents {transition:filter .52s ease}
+[data-reading] :is(.grip,.device-label,.base,.vents,.sign) {filter:blur(2.8px) saturate(.84)}
+[data-reading] :is(.grip,.base):is(:hover,:focus-within) {filter:none;transition-duration:.22s}
+[data-reading] .machine .sign {filter:blur(3.4px) saturate(.8) brightness(.94)}
+[data-reading] :is(.grip,.base) {cursor:default}
+[data-reading] .grip button,[data-reading] .base button {cursor:pointer}
+[data-reading] main {cursor:zoom-out}
+[data-reading] .screen {cursor:auto}
+.screen {
+  position:absolute;inset:0;overflow:hidden;border-radius:inherit;
+  pointer-events:none;z-index:1;
+}
+.window .screen {inset:.79em;border-radius:.5em .5em 1.6em 1.6em}
+[data-reading] .screen {pointer-events:auto}
+.screen:not(:empty):after {
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  box-shadow:inset 0 0 .8em #0c071f80,inset 0 0 0 1px #120924aa;
+}
+.reader {
+  position:absolute;top:0;left:0;overflow:hidden;
+  width:calc(100% * var(--resolution));height:calc(100% * var(--resolution));
+  transform-origin:0 0;transform:scale(calc(1 / var(--resolution)));
+  opacity:0;transition:opacity .26s ease .15s;
+}
+[data-reading] .reader {opacity:1;transition:opacity .32s ease .13s}
+.reader .leaf {opacity:0;transition:opacity .16s .04s}
+[data-reading] .reader .leaf {opacity:1;transition:opacity .35s .29s}
+[data-reading] .start,[data-reading] .rack {opacity:0;transition:opacity .2s ease-in .03s}
+.start,.rack {transition:opacity .25s .23s}
+@media(max-width:760px) and (orientation:portrait) {
+  .console {height:clamp(143em,68svh,165em)}
+  .machine .window {height:clamp(52em,44svh,62em)}
+  [data-reading] :is(.grip,.base,.sign) {filter:blur(2px)}
+}
+@media(orientation:landscape) and (max-height:540px) {
+  .console {font-size:min(.93vw,1.48svh)}
+  .machine {font-size:min(1.1vw,1.18svh)}
+  body {gap:9px;padding-block:8px}
+  .home span {font-size:14px}
+  .social a {width:30px;height:28px}
+  .switch {top:4px}
+  .switch button {width:84px;height:26px;font-size:12px}
+  .hints {min-height:18px;font-size:11px}
+  .hints b {height:17px;min-width:17px}
+}

@@ -1,0 +1,113 @@
+[data-design=doodle]{
+  --width:1000px;--ink:#302620;--paper:#fffcf4;--accent:#fb8935;--link:#a84601;--line:#d7cebf;--dot:#e8dec970;
+  --heading:Round,system-ui,sans-serif;--font:Soft,system-ui,sans-serif;--card:#fffefb;--soft:#fff1dc;--green:#c9e5b2
+}
+[data-design=doodle][data-theme=dark]{
+  --paper:#28221e;--card:#3b322b;--ink:#fff4df;--line:#655548;--dot:#4d433a80;--accent:#ffab5c;--link:#ffb879;--soft:#4d3422;--green:#badc99
+}
+[data-design=doodle] body{background-image:radial-gradient(var(--dot) .9px,transparent 1px);background-size:20px 20px;font-weight:560}
+[data-design=doodle] header{padding:23px 0}
+[data-design=doodle] .wordmark{font-size:33px;letter-spacing:-.03em;font-weight:600}
+[data-design=doodle] .period{margin-left:-8px;color:var(--accent)}
+[data-design=doodle] .extras{margin-left:20px}
+[data-design=doodle] .theme{border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);width:38px;height:38px;background:var(--card)}
+[data-design=doodle] nav{margin-left:auto;gap:clamp(20px,3.1vw,44px);font-weight:800;font-size:16px}
+[data-design=doodle] nav a:after{position:absolute;bottom:4px;left:-4%;width:0;height:6px;content:"";background:var(--accent);border-radius:60% 30% 70% 32%;transform:rotate(-4deg);transition:width .2s}
+[data-design=doodle] nav :is(a:hover,a[aria-current]):after{width:108%}
+[data-design=doodle] .identity{
+  --size:clamp(166px,19vw,216px);grid-template-columns:var(--size) 1fr 19%;
+  grid-template-areas:"avatar bio art" "avatar social art";gap:23px clamp(22px,4vw,52px);
+  padding:58px 14px 69px
+}
+[data-design=doodle] .photo{
+  color:#352a23;border:2.5px solid;padding:11px 11px 1px;background:#fffefb;box-shadow:4px 5px 0 #352a23;
+  transform:rotate(-6deg);border-radius:5px;animation:drift 3s ease-in-out infinite alternate
+}
+[data-design=doodle] .photo:before{content:"";position:absolute;top:-15px;left:23%;height:30px;width:52%;background:repeating-linear-gradient(-48deg,#ffce53c9 0 8px,#ffe28ebf 8px 16px);transform:rotate(-5deg);clip-path:polygon(0 0,100% 0,97% 25%,100% 50%,97% 75%,100% 100%,0 100%,3% 75%,0 50%,3% 25%)}
+[data-design=doodle] img{border:2px solid;border-radius:3px}
+.caption{display:flex;align-items:center;justify-content:center;font:700 29px/1.44 Pen,cursive;gap:9px}
+.caption .ico{width:22px;transform:rotate(11deg)}
+.hello{display:inline-flex;align-items:center;font:700 34px/1 Pen,cursive;transform:rotate(-5deg);margin-bottom:8px;gap:8px}
+.hello .ico{color:var(--accent);height:.82em;width:.82em;stroke-width:3}
+[data-design=doodle] h1{font-size:clamp(47px,5.55vw,70px);font-weight:600;letter-spacing:-.035em;column-gap:14px}
+[data-design=doodle] .english{position:relative}
+.underline{position:absolute;left:0;bottom:-15%;width:100%;height:28%;stroke:var(--accent);stroke-width:6;stroke-linecap:round;fill:none}
+[data-design=doodle] [lang=zh]{font-size:.36em;font-weight:650;rotate:-4deg}
+[data-design=doodle] .role{font-size:clamp(15px,1.6vw,19px);margin-top:20px;font-weight:700}
+[data-design=doodle] .social{gap:12px}
+[data-design=doodle] .social a{font-weight:800;min-height:41px;padding:0 15px;border:2px solid var(--ink);border-radius:13px;background:var(--card);box-shadow:2px 3px 0 var(--ink)}
+[data-design=doodle] .social a:first-child{background:#ffab5c;color:#302620}
+[data-design=doodle] .social a:hover{box-shadow:3px 5px 0 var(--ink);rotate:-2deg}
+[data-design=doodle] .social a:active{translate:0 3px;box-shadow:none}
+.mascot{grid-area:art;align-self:end;position:relative;rotate:-5deg;transform-origin:50% 95%;margin-right:-10px}
+.mascot>svg{width:100%;overflow:visible;display:block}
+.mascot:hover{transform:rotate(7deg)}
+.blink{transform-origin:96px 103px;animation:blink 5s infinite}
+@keyframes blink{0%,56%,61%,100%{transform:scaleY(1)}58%{transform:scaleY(.03)}}
+[data-design=doodle] .surface{border-top:2px dashed var(--line);padding:36px 4px}
+[data-design=doodle] h2{letter-spacing:-.018em;font-size:29px;font-weight:590;margin-bottom:18px;gap:12px}
+[data-design=doodle] h2 .ico{width:36px;height:36px;stroke-width:2;padding:5px;border:2px solid;border-radius:12px;color:#302620;background:#ffd76d;transform:rotate(-7deg)}
+[data-design=doodle] .about{display:grid;grid-template-columns:1.3fr 1fr;gap:7%}
+[data-design=doodle] .about p{line-height:1.77;font-size:17px}
+[data-design=doodle] .intro a{color:var(--link);font-weight:800}
+[data-design=doodle] .research .ico{background:#bde3f7;rotate:11deg}
+[data-design=doodle] .research .tags .ico{display:none}
+[data-design=doodle] .tags{gap:12px 9px}
+[data-design=doodle] .tags li{border-radius:24px;font-size:14px;font-weight:750;padding:7px 13px;border:1.5px solid var(--ink);background:var(--soft)}
+[data-design=doodle] .tags li:nth-child(3n+2){background:var(--card)}
+[data-design=doodle] .education h2 .ico{background:var(--green)}
+[data-design=doodle] .news h2 .ico{background:#ffbfbe;rotate:14deg}
+[data-design=doodle] .education ol{display:grid;grid-template-columns:1fr 1.65fr 1fr;gap:32px;margin-top:22px}
+[data-design=doodle] .degree strong{font-size:18px;font-weight:800}
+[data-design=doodle] .date,[data-design=doodle] .news time{font:700 23px/1.4 Pen,cursive;color:var(--link);white-space:nowrap}
+[data-design=doodle] .news li{display:grid;grid-template-columns:130px 1fr;gap:16px;align-items:baseline}
+[data-design=doodle] .news a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--accent);font-weight:800}
+[data-design=doodle] .news a:hover{color:var(--link)}
+[data-design=doodle] footer{margin:0;color:var(--link);font-weight:700}
+@media(max-width:940px){
+  [data-design=doodle] .identity{grid-template-columns:22% 1fr 17%;gap:20px 4%;padding:48px 8px}
+  [data-design=doodle] .social a{padding:0 11px;font-size:13px}
+  [data-design=doodle] .social{gap:9px}
+  [data-design=doodle] .about{gap:4%;grid-template-columns:1.12fr 1fr}
+  [data-design=doodle] .tags li{padding:7px 10px}
+  [data-design=doodle] .education ol{gap:18px}
+}
+@media(max-width:760px){
+  [data-design=doodle] nav{gap:8px;margin:0;font-size:15px}
+  [data-design=doodle] header{padding:17px 4px 0}
+  [data-design=doodle] .identity{grid-template-columns:26% 1fr;grid-template-areas:"avatar bio" "avatar social";column-gap:8%;padding:44px 10px 54px}
+  [data-design=doodle] .mascot{position:absolute;grid-area:auto;top:15px;right:12px;width:72px;rotate:8deg}
+  [data-design=doodle] h1{font-size:clamp(38px,6.6vw,47px)}
+  [data-design=doodle] .role{margin-top:15px}
+  [data-design=doodle] .photo{padding:7px 7px 1px}
+  .caption{font-size:22px}
+  .caption .ico{width:17px}
+  [data-design=doodle] .surface{padding:26px 4px}
+  [data-design=doodle] .about{display:block}
+  [data-design=doodle] .research{margin-top:28px}
+  [data-design=doodle] h2{font-size:25px;margin-bottom:14px}
+  [data-design=doodle] .education ol{display:block;margin-top:0}
+  [data-design=doodle] .education li,[data-design=doodle] .news li{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:baseline}
+  [data-design=doodle] .education li+li{margin-top:14px}
+  [data-design=doodle] .date,[data-design=doodle] .news time{font-size:20px}
+}
+@media(max-width:590px){
+  [data-design=doodle] .identity{display:flex;flex-direction:column;justify-content:center;gap:18px;padding:38px 0 34px}
+  [data-design=doodle] .portrait{width:142px;margin-right:70px}
+  [data-design=doodle] .mascot{width:107px;top:94px;right:calc(50% - 115px);rotate:6deg}
+  [data-design=doodle] .bio{text-align:center;align-self:center}
+  [data-design=doodle] :is(h1,.role,.social){justify-content:center;align-self:center}
+  [data-design=doodle] .hello{font-size:24px}
+  [data-design=doodle] .role{font-size:clamp(13px,3.85vw,16px)}
+  [data-design=doodle] .social a{padding:0 10px;font-size:12px;min-height:38px}
+  [data-design=doodle] .news li{display:block}
+  [data-design=doodle] .news time{margin-bottom:6px}
+  [data-design=doodle] .education li{display:block}
+  [data-design=doodle] .about p{font-size:16px}
+  [data-design=doodle] .tags li{font-size:13px}
+}
+@media(max-width:380px){
+  [data-design=doodle] .social{gap:6px}
+  [data-design=doodle] .social a{padding:0 7px;gap:3px}
+  [data-design=doodle] nav{font-size:13px}
+}

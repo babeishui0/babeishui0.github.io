@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Jing ZHANG · Juice</title>
+  <style>@@fonts@@
+  @@css@@</style>
+</head>
+<body>
+  @@icons@@
+  <main>
+    <section class="world island" aria-label="Juice Island" hidden>
+      <div class="archipelago">
+        <div class="land">
+          <img class="scene" src="@@island@@" alt="A floating island with an orange house, an observatory, a writing studio, a stack of books and a mailbox">
+          <div class="sparkles" aria-hidden="true"></div>
+          <nav aria-label="Island destinations">@@pins@@</nav>
+        </div>
+      </div>
+      <div class="skyhead">
+        <button data-page="0" class="passport">
+          <img src="@@avatar@@" alt="">
+          <span><b>@@name@@ <span lang="zh">@@chinese@@</span></b><small>Ph.D. student · University of Macau</small></span>
+        </button>
+        <button data-page="4" class="bulletin">[icon:radio]News<span></span></button>
+      </div>
+      <div class="stamp">[icon:palm]<h1>Juice Island</h1></div>
+      <div class="skyfoot">
+        <div class="links">@@social@@</div>
+        <span class="location">[icon:pin] Macau <time></time></span>
+      </div>
+    </section>
+    <section class="world soda" aria-label="Juice vending machine" hidden>
+      <div class="rays" aria-hidden="true"></div>
+      <div class="machine">
+        <div class="metal">
+          <header>
+            <h1><span>Juice</span> Station</h1>
+            <div class="stripes" aria-hidden="true"></div>
+            <button data-page="0" class="sticker"><img src="@@avatar@@" alt=""><span>@@name@@ <small>@@chinese@@</small><em>Ph.D. student · University of Macau</em></span></button>
+          </header>
+          <nav class="shelf" aria-label="Choose a flavor">@@cans@@</nav>
+          <div class="console">
+            <div class="vents" aria-hidden="true"></div>
+            <div class="slot"><span>Choose a flavor</span></div>
+            <div class="links">@@social@@</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="world vinyl" aria-label="Juice Records" hidden>
+      <div class="print">
+        <header>
+          <h1>[icon:disc]Juice Records</h1>
+          <span class="edition">Macau &nbsp; / &nbsp; <time></time></span>
+          <div class="links">@@social@@</div>
+        </header>
+        <div class="album">
+          <div class="sleeve">
+            <div class="press">Side A <i></i> 33 ⅓ RPM</div>
+            <h2>@@name@@ <small lang="zh">@@chinese@@</small></h2>
+            <p>@@role@@</p>
+            <nav aria-label="Track list">@@tracks@@</nav>
+          </div>
+          <div class="deck">
+            <div class="turntable">
+              <div class="disc">
+                <div class="grooves"></div>
+                <button class="label" data-page="0" aria-label="About Jing Zhang">
+                  <svg viewBox="0 0 200 200" aria-hidden="true"><path id="labelcurve" fill="none" d="M100,100 m-79,0 a79,79 0 1,1 158,0 a79,79 0 1,1 -158,0"/>
+                    <text><textPath href="#labelcurve" textLength="496">JUICE RECORDS ✦ JING ZHANG ✦ JUICE RECORDS ✦ JING ZHANG ✦ </textPath></text>
+                  </svg>
+                  <img src="@@avatar@@" alt="">
+                </button>
+              </div>
+              <div class="arm" aria-hidden="true"><i></i></div>
+            </div>
+            <div class="player">
+              <button class="play" aria-label="Play music" aria-pressed="false">[icon:play][icon:pause]</button>
+              <span>Orange Hours <small>Juice Records</small></span>
+              <div class="soundwave" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="shade" hidden></div>
+    <section class="reader" aria-label="Reading view" tabindex="-1" hidden>
+      <header>
+        <button class="back" aria-label="Back to home">[icon:left]<span></span></button>
+        <small class="counter"></small>
+        <button class="close" aria-label="Close">[icon:cross]</button>
+      </header>
+      <div class="scroll" tabindex="0">
+        <div class="copy"></div>
+      </div>
+      <footer>
+        <button class="prev" aria-label="Previous section">[icon:left]</button>
+        <button class="next"><span></span>[icon:right]</button>
+      </footer>
+    </section>
+  </main>
+  <aside aria-label="Choose a design">@@controls@@</aside>
+  <span class="status" role="status"></span>
+  <template id="author"><div class="person"><img src="@@avatar@@" alt="@@name@@ avatar"><div>@@name@@ <span lang="zh">@@chinese@@</span><small>@@role@@</small></div></div></template>
+  <template id="social"><div class="links">@@social@@</div></template>
+  @@pages@@
+  <script>@@js@@</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 7 5.3q1.5 1.2 3 0l7-5.3"/></symbol>
+  <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2.13c-3.21.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.71 1.25 3.37.96.1-.74.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.15c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></symbol>
+  <symbol id="scholar" viewBox="0 0 24 24"><path d="m1.5 9 10.5-5 10.5 5-10.5 5zM5 11v5.5q7 6 14 0V11M22 10v6"/></symbol>
+  <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.2"/><path d="M3.8 20.5c.4-8.4 16-8.4 16.4 0Z"/></symbol>
+  <symbol id="radio" viewBox="0 0 24 24"><path d="M3 12v-2a2 2 0 0 1 2-2h4l11-5v16L9 14H5a2 2 0 0 1-2-2ZM6 14l2 7h4l-2-6M9 8v6M22 10v2"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 14A9 9 0 1 1 10 3a7.6 7.6 0 0 0 10.9 11Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="tech-0" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.2"/><path d="M9 9h6v6H9zM9 5V2m6 3V2M5 9H2m3 6H2m20-6h-3m3 6h-3M9 22v-3m6 3v-3"/></symbol>
+  <symbol id="tech-1" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+  <symbol id="tech-2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v3m-5 0h10"/></symbol>
+  <symbol id="tech-3" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="tech-4" viewBox="0 0 24 24"><path d="M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9ZM19 2v6m-3-3h6"/></symbol>
+  <symbol id="drop" viewBox="0 0 24 24"><path d="M12 2C9 6 4.8 10.4 4.8 14a7.2 7.2 0 0 0 14.4 0C19.2 10.4 15 6 12 2ZM8.5 14a4 4 0 0 0 2.2 3.5"/></symbol>
+  <symbol id="smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9v1m6-1v1m-7 4q4 5 8 0"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="palette" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 0-10 9c5 .4.1-5.5 4.2-5.5H18a3 3 0 0 0 3-3.5Z"/><path d="M7 12h.25m2-4h.25m4-1h.25m3 3H17" stroke-width="3"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C9 18 1 13 2.5 7 4 2 10 3 12 8c6-9 15 0 5 8Z" fill="#ff925b"/></symbol>
+  <symbol id="burst" viewBox="0 0 24 24"><path d="m4 11 4-9m2 12 8-8m-5 14 9-2"/></symbol>
+  <symbol id="slice" viewBox="0 0 40 40">
+    <circle cx="20" cy="22" r="17.4" fill="#ff9224" stroke="#fff" stroke-width="1.5"/>
+    <circle cx="20" cy="22" r="14.5" fill="#ffb42a" stroke="#fff" stroke-width="2"/>
+    <path d="M20 8v28M6 22h28M10 12l20 20m0-20L10 32" stroke="#fff" stroke-width="2"/>
+    <path d="M21 7Q24 -2 36 1Q32 10 21 7Z" fill="#6cc682" stroke="#fff" stroke-width="1.4"/>
+  </symbol>
+  <symbol id="tinyking" viewBox="0 0 40 40">
+    <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="20" cy="24" rx="17" ry="14" fill="#ff993f"/>
+      <path d="M10 14 7 4l8 4 4-7 6 7 7-4-2 10Z" fill="#ffdb4d"/>
+      <path d="M13 21v3m14-3v3M17 26q3 4 6 0" stroke="#352921" fill="none"/>
+    </g>
+  </symbol>
+  <symbol id="bit" viewBox="0 0 32 32"><path fill="currentColor" d="M1 6h5v4h4v4h3V8h2V4h3v4h2v6h3v-4h4V6h4v18H1zm0 20h30v3H1z"/></symbol>
+</svg>

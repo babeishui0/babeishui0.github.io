@@ -1,0 +1,26 @@
+*{box-sizing:border-box}
+:root{--body:"dm-sans",system-ui,sans-serif;--round:fredoka,system-ui,sans-serif;--label:space-grotesk,system-ui,sans-serif;--mono:ui-monospace,Menlo,monospace;--bottom:calc(70px + env(safe-area-inset-bottom));--spring:cubic-bezier(.22,1.36,.38,1)}
+[hidden]{display:none!important}
+body{font:16px/1.5 var(--body);margin:0;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+main{isolation:isolate;position:relative;overflow:clip}
+.world{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
+a,button{color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a{text-decoration:none}
+button{appearance:none;cursor:pointer;font:inherit;padding:0;border:0;background:none}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.i{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1,h2,h3,p{margin:0}
+[lang=zh]{font-family:"PingFang SC",system-ui,sans-serif}
+.links{display:flex;align-items:center;gap:8px}
+.links a{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;transition:transform .3s var(--spring),background .2s}
+.links a:hover{transform:translateY(-4px) rotate(-7deg)}
+.status{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+aside{position:fixed;z-index:20;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;padding:5px;gap:3px;background:#1b1d23ed;color:#fff;border:1px solid #fff3;border-radius:30px;box-shadow:0 4px 15px #07131d26;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+aside button{display:flex;align-items:center;gap:7px;border-radius:25px;min-height:37px;padding:0 16px;font:600 14px/1 var(--body);transition:background .25s,color .25s}
+aside button:hover{background:#fff2}
+aside [aria-pressed=true],aside [aria-pressed=true]:hover{color:#202026;background:white}
+body[data-mode=vinyl] aside{background:#111114}
+@media(max-width:380px){aside button{padding-inline:10px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}

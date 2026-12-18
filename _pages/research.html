@@ -1,0 +1,137 @@
+---
+layout: null
+permalink: /research/
+title: Jing Zhang | 张弪 | University of Macau
+---
+{% assign author = site.author %}
+{% assign papers = site.publications | sort: 'date' | reverse %}
+{% assign papers = site.data.research.accepted | concat: papers %}
+{% if author.avatar == 'mudie.png' %}
+  {% assign avatar = '/assets/arcade/mudie.webp' | relative_url %}
+{% else %}
+  {% assign avatar = author.avatar | prepend: '/images/' | relative_url %}
+{% endif %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }}</title>
+  <meta name="description" content="Jing Zhang, Ph.D. student at the University of Macau’s SKL AMSV. Research on model–system co-design for efficient LLMs, hardware accelerators, and compute-in-memory architectures.">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="{{ avatar }}">
+  <script>
+    try {
+      if (localStorage.getItem('research.theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="{{ '/assets/research/profile.css' | relative_url }}">
+  <script defer src="{{ '/assets/research/profile.js' | relative_url }}"></script>
+</head>
+<body id="about">
+  {% include arcade/icons.svg %}
+  <a class="skip" href="#bio">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="home" href="#about">Homepage</a>
+      <button type="button" hidden class="menu" aria-expanded="false" aria-controls="sections">Menu</button>
+      <div id="sections">
+        <a href="#about">About Me</a>
+        <a href="#news">News</a>
+        <a href="#experience">Experience</a>
+        <a href="#publications">Publications</a>
+        <a href="#education">Education</a>
+        <a href="{{ '/' | relative_url }}#station">Juice Station</a>
+      </div>
+    </nav>
+  </header>
+  <div class="wrap layout">
+    <aside aria-labelledby="name">
+      <img width="166" height="166" alt="Jing Zhang's avatar" src="{{ avatar }}">
+      <div>
+        <h1 id="name">Jing Zhang</h1>
+        <p>Ph.D. student<br>University of Macau</p>
+      </div>
+      <ul class="contacts">
+        <li><svg aria-hidden="true"><use href="#pin"/></svg>{{ author.location | escape }}</li>
+        <li><a href="mailto:{{ author.email | escape }}"><svg aria-hidden="true"><use href="#mail"/></svg>{{ author.email | escape }}</a></li>
+        <li><a href="{{ author.googlescholar | escape }}"><svg aria-hidden="true"><use href="#scholar"/></svg>Google Scholar</a></li>
+        <li><a href="https://github.com/{{ author.github }}"><svg aria-hidden="true"><use href="#git"/></svg>GitHub</a></li>
+      </ul>
+    </aside>
+    <main id="bio">
+      <h2><span class="emoji" aria-hidden="true">👋</span> About Me</h2>
+      <p>I am <strong>Jing Zhang</strong> (<span lang="zh-Hans">张弪</span>), a Ph.D. student in Electrical and Computer Engineering at the <a href="https://www.um.edu.mo/">University of Macau</a>. I work in the State Key Laboratory of Analog and Mixed-Signal VLSI (SKL AMSV) under the supervision of Prof. Jiawei Xu. I received my M.Phil. in Microelectronics from <a href="https://www.hkust-gz.edu.cn/">The Hong Kong University of Science and Technology (Guangzhou)</a>, where I was advised by Prof. Shanshi Huang and Prof. Hongwu Jiang. I earned my B.E. in Electronic Science and Technology from Beijing Institute of Technology.</p>
+      <p>My research focuses on <strong>model–system co-design for efficient large language models (LLMs)</strong>, <strong>hardware accelerators</strong>, and <strong>compute-in-memory architectures</strong>. I study how to make LLM training and inference faster and more energy-efficient, from personal devices to large-scale computing systems. I’m particularly interested in how models and hardware can work together to make better use of limited memory and computing resources.</p>
+      <p>Outside the lab, I enjoy skiing&nbsp;<span class="emoji" aria-hidden="true">⛷️</span>, playing tennis&nbsp;<span class="emoji" aria-hidden="true">🎾</span>, and singing&nbsp;<span class="emoji" aria-hidden="true">🎤</span>.</p>
+      <section id="news">
+        <h2><span class="emoji" aria-hidden="true">📢</span> News</h2>
+        <ul role="list">
+          <li><time datetime="2026-12-18">Dec 18, 2026</time> Our paper <a href="#pub-ssp">SSP: Self-Speculative Prefill</a> was accepted at <strong>ICLR 2027</strong>!<span class="emoji" aria-hidden="true">&nbsp;🎉</span></li>
+          <li><time datetime="2026-12-14">Dec 14, 2026</time> I launched <a href="{{ '/' | relative_url }}#station">Juice Station</a><span class="emoji" aria-hidden="true">&nbsp;🧃</span>, an interactive version of my homepage. Feel free to <a href="mailto:{{ author.email }}">say hello</a>!</li>
+          <li><time datetime="2026-11-25">Nov 25, 2026</time> I joined <strong>Lenovo Research AI Lab</strong><span class="emoji" aria-hidden="true">&nbsp;💻</span> as an AGI Research Intern, where I’m optimizing on-device training and inference for large language models. I’d love to <a href="mailto:{{ author.email }}">exchange ideas</a>!</li>
+          <li><time datetime="2026-06-19">Jun 19, 2026</time> Both of our <strong>ISCAS 2026</strong> papers are now available on <span class="emoji" aria-hidden="true">🔗&nbsp;</span>IEEE Xplore.</li>
+          <li><time datetime="2026-01-20">Jan 20, 2026</time> Our papers on <a href="#pub-infp">InFP</a> and <a href="#pub-cim-sift">CIM-SIFT</a> were accepted at <strong>ISCAS 2026</strong>.<span class="emoji" aria-hidden="true">&nbsp;🎉</span></li>
+        </ul>
+      </section>
+      <section id="experience">
+        <h2><span class="emoji" aria-hidden="true">💼</span> Experience</h2>
+        <ul>
+          <li><strong>Lenovo AI Lab</strong>, Artificial General Intelligence Research Intern <strong><span class="emoji" aria-hidden="true">💡</span>&nbsp;NOW!</strong><br>I work on making on-device LLM training and inference more efficient. My current research focuses on KV cache management for long-context language models and optimizing speculative decoding on edge devices with limited GPU memory. I’d love to hear your ideas and discuss these topics. Feel free to <a href="mailto:{{ author.email | escape }}">get in touch</a>. If you’re in Beijing, let’s have a coffee chat ☕!<span class="emoji" aria-hidden="true">&nbsp;🤗</span></li>
+          <li><strong>University of Macau</strong>, Research Assistant (Apr–Jul 2026)<br>Studied wafer-scale chips for large language models with Prof. Jiawei Xu.</li>
+          <li><strong>Pony.ai</strong>, Hardware Design Intern (Dec 2023–May 2024)<br>Evaluated the functional safety of autonomous driving controllers and tested dual-Orin hardware at high temperatures.</li>
+        </ul>
+      </section>
+      <section id="publications">
+        <h2><span class="emoji" aria-hidden="true">📄</span> Publications</h2>
+        <p>For a full list of publications, see my <a href="{{ author.googlescholar | escape }}">Google Scholar profile</a>.</p>
+        {% for paper in papers %}
+          {% assign slug = paper.title | split: ':' | first | slugify %}
+          {% assign figure = site.data.research.figures[slug] %}
+          {% assign year = paper.date | date: '%Y' %}
+          <article id="pub-{{ slug }}">
+            <div class="paper-preview">
+              <strong class="venue">{{ paper.venue | escape }} {{ paper.year | default: year }}</strong>
+              {% if figure %}
+                {% assign src = figure.file | prepend: '/assets/research/figures/' | relative_url %}
+                <a class="figure" href="{{ src }}" aria-label="Enlarge figure for {{ paper.title | escape }}">
+                  <img src="{{ src }}" alt="{{ figure.alt | escape }}" width="{{ figure.width }}" height="{{ figure.height }}" loading="lazy">
+                </a>
+              {% endif %}
+            </div>
+            <div class="paper-info">
+              <h3><button type="button" aria-expanded="false" aria-controls="abstract-{{ slug }}">{{ paper.title | escape }}</button></h3>
+              {{ paper.Authors | markdownify }}
+              <div class="metadata">
+                <button hidden aria-expanded="false" aria-controls="abstract-{{ slug }}">Abstract</button>
+                {% if paper.doiurl %}<a href="{{ paper.doiurl | escape }}">DOI</a>{% endif %}
+                {% if paper.doi %}<button hidden aria-expanded="false" aria-controls="bib-{{ slug }}">BibTeX</button>{% endif %}
+              </div>
+            </div>
+            <div id="abstract-{{ slug }}" class="panel">{{ paper.content | markdownify | replace: '<h2 id="abstract">Abstract</h2>', '' | replace: '<h2>Abstract</h2>', '' }}</div>
+            {% if paper.doi %}
+            {% capture citation %}{% include arcade/bibtex.html paper=paper %}{% endcapture %}
+            <div id="bib-{{ slug }}" class="panel">
+              <pre><code>{{ citation | strip | escape }}</code></pre>
+              <button hidden type="button" class="copy" aria-live="polite">Copy BibTeX</button>
+            </div>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </section>
+      <section id="education">
+        <h2><span class="emoji" aria-hidden="true">🎓</span> Education</h2>
+        <ul>
+          <li><strong>University of Macau</strong>, Ph.D. student, 2026–present</li>
+          <li><strong>The Hong Kong University of Science and Technology (Guangzhou)</strong>, M.Phil. in Microelectronics, 2026</li>
+          <li><strong>Beijing Institute of Technology</strong>, B.E. in Electronic Science and Technology, 2024</li>
+        </ul>
+      </section>
+      <footer>© {{ site.time | date: '%Y' }} Jing Zhang <button class="theme" hidden>Dark mode</button></footer>
+    </main>
+  </div>
+  <dialog id="figure-view" aria-label="Publication figure">
+    <form method="dialog"><button aria-label="Close figure" autofocus>×</button></form>
+  </dialog>
+</body>
+</html>

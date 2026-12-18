@@ -1,0 +1,104 @@
+* {box-sizing:border-box}
+:root {
+  --ease:cubic-bezier(.18,.8,.2,1);
+  --accent:#086694;--soft:#38536a;--ink:#112c45;--line:#14385626;--surface:#ffffff6e;
+  font:16px/1.42 DM,system-ui,sans-serif;background:#5aace1;color:white;-webkit-font-smoothing:antialiased;
+}
+[data-view=silicon] {--accent:#ffc39a;--soft:#b3b1ae;--ink:#fbf9f5;--surface:#ffffff12;--line:#fce4cc36;background:#000;color-scheme:dark}
+[data-view=pocket] {--accent:#663d89;--soft:#584663;--ink:#29223f;--line:#45316b32;--surface:#fff2dd;background:#dfcef5;color:#2c2145}
+body,h1,h2,p {margin:0}
+button,a {color:inherit;-webkit-tap-highlight-color:transparent}
+button {background:none;border:0;font:inherit;padding:0;cursor:pointer}
+button,a,summary {touch-action:manipulation}
+button:focus-visible,a:focus-visible,summary:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+button:active {scale:.98}
+a {text-underline-offset:.17em}
+img {display:block;object-fit:cover}
+.symbols {position:absolute}
+.i {width:1.28em;height:1.28em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
+.scene {min-height:100vh;min-height:100svh;animation:appear .65s var(--ease)}
+:root:not([data-view=station]) .station,:root:not([data-view=pocket]) .pocket,:root:not([data-view=silicon]) .silicon {display:none}
+.frosted {
+  background:linear-gradient(112deg,#eef8ff22,#edfaff04 48%,#ffffff26),#14253737;
+  border-radius:99px;border:1px solid #ffffff54;
+  -webkit-backdrop-filter:saturate(150%) blur(23px);backdrop-filter:saturate(150%) blur(23px);
+  box-shadow:inset 1px 1px 1px #fffc,inset -1px -1px 3px #fffa,0 5px 20px #09152d25;
+}
+.social,.social a,.editions,.editions button,.tools,.tools button,.person,.addresses a,.body .out,.interests {
+  display:flex;align-items:center;
+}
+.social {padding:3px}
+.social a,.tools button {height:40px;width:40px;justify-content:center;border-radius:50%}
+.social a:hover,.tools button:hover {background:#ffffff37}
+.editions {
+  position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:5;
+  color:white;background-color:#0d1428a8;padding:5px;
+  animation:appear .9s backwards;
+}
+.editions button {
+  padding:0 17px;height:36px;font-weight:550;font-size:13px;gap:7px;border-radius:32px;opacity:.85;
+  transition:opacity .25s,background .38s;
+}
+.editions button:hover {opacity:1;background:#ffffff23}
+.editions button[aria-pressed=true] {opacity:1;background:#fffffff0;color:#1e2737;box-shadow:0 1px 5px #0003}
+.sheet {
+  padding:0;width:min(660px,92vw);max-width:none;max-height:none;color:var(--ink);
+  background:linear-gradient(133deg,#fbfdfff0,#e4f5ffdb);
+  border:1px solid #fffd;border-radius:32px;box-shadow:inset 1px 1px white,0 24px 90px #0318305e;
+  -webkit-backdrop-filter:blur(28px) saturate(1.3);backdrop-filter:blur(28px) saturate(1.3);
+  --pad:clamp(20px,4vw,44px);
+}
+.sheet[open] {display:flex;flex-direction:column;animation:unfold .6s var(--ease)}
+.sheet::backdrop {background:#07183163;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);animation:appear .35s both}
+:root:has(dialog[open]) {overflow:hidden}
+.tools {padding:24px var(--pad) 12px;gap:8px}
+.tools button {border:1px solid var(--line);background:var(--surface)}
+.tools button:hover {background:#fff}
+.tools span {margin-right:auto;font-size:12px;letter-spacing:.09em;font-weight:650;margin-left:10px;text-transform:uppercase;color:var(--accent)}
+.scroll {max-height:calc(86vh - 76px);max-height:calc(86svh - 76px);overflow:auto;scrollbar-width:thin;
+  padding:12px var(--pad) var(--pad);overscroll-behavior:contain;outline-offset:-6px}
+h2 {font-size:clamp(34px,4.5vw,58px);line-height:1.05;letter-spacing:-.055em;font-weight:650;margin-bottom:.64em;outline:none}
+.body {line-height:1.65;overflow-wrap:anywhere;text-wrap:pretty}
+.body a {text-decoration-color:var(--accent)}
+.body p {margin-bottom:1em}
+.body h3 {margin:1.5em 0 .75em;line-height:1.25;letter-spacing:-.025em}
+.body b,.body strong {font-weight:650}
+.body small,.entry time {font-size:.86em;color:var(--accent);display:block;font-weight:650;margin-bottom:.5em}
+.interests {list-style:none;margin:0;padding:0;flex-wrap:wrap;gap:6px}
+.interests li,.addresses a,.body .out {background:var(--surface);border-radius:28px;border:1px solid var(--line);padding:6px 14px;font-size:.92em}
+.body .out {text-decoration:none;display:inline-flex;gap:8px;font-weight:550}
+.entry {border-bottom:1px solid var(--line);padding-bottom:1.3em;margin-bottom:1.4em}
+.entry b {font-size:1.15em;display:block;line-height:1.37;margin-bottom:.5em;letter-spacing:-.02em}
+.entry b a {text-decoration:none}
+.entry b a:hover,.addresses a:hover,.out:hover {text-decoration:underline}
+.body details {margin-top:1em}
+.body summary {cursor:pointer;color:var(--accent);font-weight:600}
+.body details p {font-size:.96em;margin:12px 0 0;animation:appear .4s}
+.body .sub {border-left:2px solid var(--line);padding-left:1em;font-size:.94em;color:var(--soft)}
+.person {gap:16px;font-size:1.14em;font-weight:600;line-height:1.4}
+.person img {height:64px;width:64px;border-radius:50%}
+.person small {font-size:.8em;font-weight:450;margin:5px 0 0}
+.addresses {display:grid;gap:9px;margin-top:25px}
+.addresses a {text-decoration:none;gap:12px;padding:12px 18px}
+.addresses a .i:last-child {margin-left:auto}
+@keyframes appear {from {opacity:0}}
+@keyframes enter {from {opacity:0;transform:translateY(28px)}}
+@keyframes unfold {from {opacity:0;transform:translateY(50px) scale(.89)}}
+@media(max-width:640px) {
+  .editions {bottom:max(12px,env(safe-area-inset-bottom))}
+  .editions button {font-size:12px;padding:0 13px}
+  .social a {width:35px;height:35px}
+  .body {font-size:15px}
+  .sheet {border-radius:24px}
+  .tools {padding-top:18px;gap:6px}
+  .tools span {font-size:10px;margin-left:4px}
+  .tools button {width:35px;height:35px}
+  .addresses a {padding:12px;font-size:.9em}
+}
+@media(max-width:350px) {
+  .editions button {padding:0 9px}
+  .addresses a {gap:6px}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}

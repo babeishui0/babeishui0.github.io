@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#e7dffa">
+  <title>Jing Zhang · Juice Pocket</title>
+  <script>
+    function edition(){return location.hash.split('/')[0]==='#station'?'station':'pocket'}
+    document.documentElement.dataset.view=edition();
+  </script>
+  <style>@@fonts@@
+  @@css@@</style>
+</head>
+<body>
+  @@icons@@
+  <header>
+    <button class="home" aria-label="Home"><span class="pad-only">[icon:pad] Juice Pocket</span><span class="vend-only">[icon:machine] Juice Station</span></button>
+    <nav class="social" aria-label="Profile links">@@social@@</nav>
+  </header>
+  <main>
+    <section class="console pad-only" aria-label="Juice Pocket">
+      <div class="lcd">
+        <div class="pixels">
+          <div class="glints" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="start">
+            <div class="hud"><img src="@@avatar@@" alt="@@name@@"><div><h1>@@display@@</h1><p>@@role@@</p></div></div>
+            <nav class="save" aria-label="Main menu"><span class="highlight" aria-hidden="true"></span>@@menu@@</nav>
+            <div class="level">[icon:pin] Macau</div>
+          </div>
+          <div class="screen"></div>
+        </div>
+      </div>
+      <div class="grip left">
+        <div class="power"><i></i>Power</div>
+        <div class="dpad">
+          <button aria-label="Up" data-dir="up">▲</button><button aria-label="Down" data-dir="down">▼</button>
+          <button aria-label="Left" data-dir="left">◀</button><button aria-label="Right" data-dir="right">▶</button>
+          <i></i>
+        </div>
+        <div class="lines"></div>
+      </div>
+      <div class="grip right">
+        <div class="soundbox"><button class="play" aria-label="Turn on sound" aria-pressed="false">[icon:mute][icon:sound]</button><span>Sound</span></div>
+        <div class="action">
+          <button class="b" aria-label="B — Back" title="Back (B or Esc)">B</button>
+          <button class="a" aria-label="A — Open" title="Open (A)">A</button>
+        </div>
+        <div class="lines"></div>
+      </div>
+      <div class="device-label">JUICE <b>Pocket</b></div>
+    </section>
+    <section class="machine vend-only" aria-label="Juice Station">
+      <div class="shell">
+        <div class="sign">
+          <div class="hud"><img src="@@avatar@@" alt="@@name@@"><div><h1>@@display@@</h1><p>@@role@@</p></div></div>
+          <div class="glints" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="window">
+          <nav class="rack" aria-label="Choose a can">@@rack@@</nav>
+          <div class="screen"></div>
+        </div>
+        <div class="base">
+          <div class="pickup"><div class="tray"></div><span>Push</span></div>
+          <div class="panel">
+            <div class="led" role="status">Select a can</div>
+            <button class="play" aria-pressed="false" aria-label="Turn on sound">[icon:mute][icon:sound]</button>
+            <button class="lucky" title="Random section (R)" aria-label="Random section">[icon:shuffle][icon:back]</button>
+          </div>
+        </div>
+        <div class="vents"><i></i><span>Juice <b>Station</b></span><i></i></div>
+      </div>
+    </section>
+  </main>
+  <div class="under">
+    <div class="hints"></div>
+    <nav class="switch" aria-label="Switch device">
+      <button data-mode="pocket">[icon:pad]Pocket</button>
+      <button data-mode="station">[icon:machine]Station</button>
+    </nav>
+  </div>
+  <div class="sr" role="status" id="notice"></div>
+  <section class="reader" aria-labelledby="title" hidden>
+    <div class="tools">
+      <button class="exit" aria-label="Return to menu" title="Menu (B)">[icon:back]</button>
+      <span class="emblem" aria-hidden="true"></span><h2 id="title"></h2>
+      <button class="play" aria-label="Turn on sound" aria-pressed="false">[icon:mute][icon:sound]</button>
+      <span class="count"></span>
+      <button class="prev" aria-label="Previous section" title="Previous (←)">[icon:left]</button>
+      <button class="next" aria-label="Next section" title="Next (→)">[icon:right]</button>
+      <button class="zoom" aria-label="Larger text" title="Larger text (A)" aria-pressed="false">Aa</button>
+    </div>
+    <div class="meter"><div></div></div>
+    <div class="leaf"></div>
+  </section>
+  @@pages@@
+  <script>@@js@@</script>
+</body>
+</html>
