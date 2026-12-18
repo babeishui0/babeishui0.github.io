@@ -58,6 +58,7 @@ redirect_from:
         <h1 id="name">{{ home.sidebar.name | escape }}</h1>
         <p>{{ home.sidebar.role | escape }}<br>{{ home.sidebar.affiliation | escape }}</p>
       </div>
+      {% if home.sidebar.tagline %}<p class="tagline">{{ home.sidebar.tagline | escape }}</p>{% endif %}
       <ul class="contacts">
         {% if author.location %}<li><svg aria-hidden="true"><use href="#pin"/></svg>{{ author.location | escape }}</li>{% endif %}
         {% if author.email %}<li><a href="mailto:{{ author.email | escape }}"><svg aria-hidden="true"><use href="#mail"/></svg>{{ author.email | escape }}</a></li>{% endif %}

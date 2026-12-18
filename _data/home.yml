@@ -12,6 +12,7 @@ sidebar:
   name: "Jing Zhang"
   role: "Ph.D. student"
   affiliation: "University of Macau"
+  tagline: "Working hard to become an impactful researcher in efficient LLMs and AI chip architecture."
 
 # 顶部导航栏：以 # 开头表示页内平滑滚动锚点，以 / 开头表示站内页面
 nav:
