@@ -7,7 +7,7 @@
     <div class="sheet-ink" tabindex="0" aria-label="Academic papers and profile">
       <div class="academic-nav">
         <nav aria-label="Primary">
-          <a class="wordmark" href="{{ prefix | default: './' }}#station" title="Back to Juice" aria-label="Back to Juice">
+          <a class="wordmark" href="{{ prefix }}station/#station" title="Back to Juice" aria-label="Back to Juice">
             <svg class="i" aria-hidden="true"><use href="#left"/></svg><span>Juice</span>
           </a>
           <div class="jump"><a href="#publications">Publications</a><a href="#background">CV</a><a href="#writing">Notes</a></div>
@@ -71,7 +71,7 @@
             </div>
           {% endfor %}
         </section>
-        <footer><span>Jing Zhang · Macau</span><a href="{{ prefix | default: './' }}#station">Juice Station</a><a href="{{ prefix | default: './' }}#pocket">Juice Pocket</a></footer>
+        <footer><span>Jing Zhang · Macau</span><a href="{{ prefix }}station/#station">Juice Station</a><a href="{{ prefix }}station/#pocket">Juice Pocket</a></footer>
       </div>
     </div>
       {% for paper in papers %}

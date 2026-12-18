@@ -1,7 +1,11 @@
 ---
 layout: null
-permalink: /research/
+permalink: /
 title: Jing Zhang | 张弪 | University of Macau
+redirect_from:
+  - /about/
+  - /about.html
+  - /research/
 ---
 {% assign author = site.author %}
 {% assign papers = site.publications | sort: 'date' | reverse %}
@@ -41,7 +45,7 @@ title: Jing Zhang | 张弪 | University of Macau
         <a href="#experience">Experience</a>
         <a href="#publications">Publications</a>
         <a href="#education">Education</a>
-        <a href="{{ '/' | relative_url }}#station">Juice Station</a>
+        <a href="{{ '/station/' | relative_url }}#station">Juice Station</a>
       </div>
     </nav>
   </header>
@@ -68,7 +72,7 @@ title: Jing Zhang | 张弪 | University of Macau
         <h2><span class="emoji" aria-hidden="true">📢</span> News</h2>
         <ul role="list">
           <li><time datetime="2026-12-18">Dec 18, 2026</time> Our paper <a href="#pub-ssp">SSP: Self-Speculative Prefill</a> was accepted at <strong>ICLR 2027</strong>!<span class="emoji" aria-hidden="true">&nbsp;🎉</span></li>
-          <li><time datetime="2026-12-14">Dec 14, 2026</time> I launched <a href="{{ '/' | relative_url }}#station">Juice Station</a><span class="emoji" aria-hidden="true">&nbsp;🧃</span>, an interactive version of my homepage. Feel free to <a href="mailto:{{ author.email }}">say hello</a>!</li>
+          <li><time datetime="2026-12-14">Dec 14, 2026</time> I launched <a href="{{ '/station/' | relative_url }}#station">Juice Station</a><span class="emoji" aria-hidden="true">&nbsp;🧃</span>, an interactive version of my homepage. Feel free to <a href="mailto:{{ author.email }}">say hello</a>!</li>
           <li><time datetime="2026-11-25">Nov 25, 2026</time> I joined <strong>Lenovo Research AI Lab</strong><span class="emoji" aria-hidden="true">&nbsp;💻</span> as an AGI Research Intern, where I’m optimizing on-device training and inference for large language models. I’d love to <a href="mailto:{{ author.email }}">exchange ideas</a>!</li>
           <li><time datetime="2026-06-19">Jun 19, 2026</time> Both of our <strong>ISCAS 2026</strong> papers are now available on <span class="emoji" aria-hidden="true">🔗&nbsp;</span>IEEE Xplore.</li>
           <li><time datetime="2026-01-20">Jan 20, 2026</time> Our papers on <a href="#pub-infp">InFP</a> and <a href="#pub-cim-sift">CIM-SIFT</a> were accepted at <strong>ISCAS 2026</strong>.<span class="emoji" aria-hidden="true">&nbsp;🎉</span></li>

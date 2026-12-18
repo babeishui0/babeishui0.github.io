@@ -3,7 +3,7 @@ layout: null
 ---
 {% assign author = site.author %}
 {% assign prefix = '' %}
-{% if page.academic %}{% assign prefix = '../' %}{% endif %}
+{% if page.url != '/' %}{% assign prefix = '../' %}{% endif %}
 <!doctype html>
 <html lang="en"{% if page.academic %} data-academic data-academic-entry{% endif %}>
 <head>
@@ -262,7 +262,7 @@ layout: null
   <noscript>
     <style>main,.under {display:none} .fallback {max-width:42rem;margin:auto;padding:1rem}</style>
     <div class="fallback">{% include arcade/profile.html %}
-      <nav><a href="publications/">Publications</a> · <a href="year-archive/">Blog Posts</a> · <a href="cv/">CV</a></nav>
+      <nav><a href="{{ prefix }}publications/">Publications</a> · <a href="{{ prefix }}year-archive/">Blog Posts</a> · <a href="{{ prefix }}cv/">CV</a></nav>
     </div>
   </noscript>
   {% endunless %}
