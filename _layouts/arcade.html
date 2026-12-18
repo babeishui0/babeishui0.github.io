@@ -84,6 +84,7 @@ layout: null
       <a href="mailto:{{ author.email }}" aria-label="Email" title="Email"><svg class="i" aria-hidden="true"><use href="#mail"/></svg></a>
       <a href="{{ author.googlescholar | escape }}" aria-label="Google Scholar" title="Google Scholar"><svg class="i" aria-hidden="true"><use href="#scholar"/></svg></a>
       <a href="https://github.com/{{ author.github }}" aria-label="GitHub" title="GitHub"><svg class="i" aria-hidden="true"><use href="#git"/></svg></a>
+      {% if author.twitter %}<a href="https://x.com/{{ author.twitter | escape }}" aria-label="X (Twitter)" title="X (Twitter)"><svg class="i" aria-hidden="true"><use href="#x"/></svg></a>{% endif %}
     </nav>
   </header>
   <main>

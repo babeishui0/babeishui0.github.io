@@ -31,6 +31,7 @@
             <a href="mailto:{{ author.email }}" title="{{ author.email | escape }}"><svg class="i" aria-hidden="true"><use href="#mail"/></svg><span class="address">{{ author.email | escape }}</span><span class="email-label">Email</span></a>
             <a href="{{ author.googlescholar | escape }}"><svg class="i" aria-hidden="true"><use href="#scholar"/></svg>Google Scholar</a>
             <a href="https://github.com/{{ author.github }}"><svg class="i" aria-hidden="true"><use href="#git"/></svg>GitHub</a>
+            {% if author.twitter %}<a href="https://x.com/{{ author.twitter | escape }}"><svg class="i" aria-hidden="true"><use href="#x"/></svg>X (Twitter)</a>{% endif %}
           </div>
         </div>
         <section id="publications" aria-labelledby="publication-label">

@@ -93,5 +93,6 @@
     <a href="mailto:{{ author.email }}"><svg class="i" aria-hidden="true"><use href="#mail"/></svg>{{ author.email }}{{ arrow }}</a>
     <a href="{{ author.googlescholar | escape }}"><svg class="i" aria-hidden="true"><use href="#scholar"/></svg>Google Scholar{{ arrow }}</a>
     <a href="https://github.com/{{ author.github }}"><svg class="i" aria-hidden="true"><use href="#git"/></svg>GitHub{{ arrow }}</a>
+    {% if author.twitter %}<a href="https://x.com/{{ author.twitter | escape }}"><svg class="i" aria-hidden="true"><use href="#x"/></svg>X (Twitter){{ arrow }}</a>{% endif %}
   </div>
 </template>

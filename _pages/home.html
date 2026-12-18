@@ -64,6 +64,7 @@ redirect_from:
         {% if author.email %}<li><a href="mailto:{{ author.email | escape }}"><svg aria-hidden="true"><use href="#mail"/></svg>{{ author.email | escape }}</a></li>{% endif %}
         {% if author.googlescholar %}<li><a href="{{ author.googlescholar | escape }}"><svg aria-hidden="true"><use href="#scholar"/></svg>Google Scholar</a></li>{% endif %}
         {% if author.github %}<li><a href="https://github.com/{{ author.github }}"><svg aria-hidden="true"><use href="#git"/></svg>GitHub</a></li>{% endif %}
+        {% if author.twitter %}<li><a href="https://x.com/{{ author.twitter | escape }}"><svg aria-hidden="true"><use href="#x"/></svg>X (Twitter)</a></li>{% endif %}
       </ul>
     </aside>
     <main id="bio">
